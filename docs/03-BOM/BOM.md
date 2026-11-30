@@ -82,7 +82,7 @@ The unit prices are Digi-Key's prices on October 30, 2026 for the quantity I am 
 | R3 | Resistor 3.3 kΩ, 1/4 W, 5 %, axial (photocell divider) | 1 | generic | — | Resistor kit | n/a |
 | R4, R6, R8, R12 | Resistor 10 kΩ, 1/4 W, 5 %, axial (gain stage, filters, button pull-up) | 4 | generic | — | Resistor kit | n/a |
 | R7 | Resistor 10 kΩ, 1/4 W, 1 %, axial (thermistor divider; 1 % keeps the temperature error small) | 1 | generic | — | Resistor kit (use a 1 % part if the kit has one; otherwise measure and note the real value) | n/a |
-| R5 | Resistor 33 kΩ, 1/4 W, 5 %, axial (gain-stage feedback) | 1 | generic | — | Resistor kit | n/a |
+| R5 | Resistor 10 kΩ, 1/4 W, 5 %, axial (gain-stage feedback; 33 kΩ in the first design, changed after testing) | 1 | generic | — | Resistor kit | n/a |
 | R9 | Resistor 100 Ω, 1/4 W, 5 %, axial (DAC output protection) | 1 | generic | — | Resistor kit | n/a |
 | R10, R11 | Resistor 330 Ω, 1/4 W, 5 %, axial (LED current limit) | 2 | generic | — | Resistor kit | n/a |
 | C1 | Ceramic capacitor 0.33 µF, 50 V, 5 mm pitch (regulator input) | 1 | generic | — | Capacitor kit | n/a |

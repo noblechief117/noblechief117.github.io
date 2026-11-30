@@ -8,12 +8,16 @@ title: Schematics
 **Team:** Team 102 – Project Aurora<br>
 **Subsystem:** Storage Environment (Board D: Temperature & Light)<br>
 **ECAD tool:** KiCad 10<br>
-**Schematic revision:** 4<br>
-**Last updated:** November 9, 2026
+**Schematic revision:** 5 (as built)<br>
+**Last updated:** November 30, 2026
 
 ## What this page is
 
-This page has the full schematic of my **Storage Environment board**. The board sits inside the storage area of Project Aurora, measures the temperature and the light level, and tells my teammates over the team ribbon cable when something is out of range. The schematic is one A3 sheet drawn in KiCad, split into eight numbered boxes so it is easy to read. Revision 4 is the version the [PCB](../06-PCB-Design/pcb-design.md) was laid out from.
+This page has the full schematic of my **Storage Environment board**. The board sits inside the storage area of Project Aurora, measures the temperature and the light level, and tells my teammates over the team ribbon cable when something is out of range. The schematic is one A3 sheet drawn in KiCad, split into eight numbered boxes so it is easy to read. Revision 4 is the version the [PCB](../06-PCB-Design/pcb-design.md) was laid out from. **Revision 5 is the board as I built and tested it**: one resistor value changed (R5, see below), everything else is the same.
+
+## What changed in revision 5 (as built)
+
+When I tested the soldered board, the light channel sat at the top of its range in normal room light. The gain stage was too strong for the real photocell. I changed **R5 from 33 kΩ to 10 kΩ**, which lowers the gain of U3B from 4.3 to **2**. The footprint is the same, so the PCB did not change. The schematic, the PDF and the image on this page show the new value. The code that runs on the board is on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page.
 
 Everything on this page comes from my earlier assignments: the parts are the ones I picked in [Component Selection](../02-Component-Selection/Component-Selection.md), the regulator circuit comes from my Power Supply Design assignment, and the photocell amplifier comes from my Sensor Design assignment (with one fix that I explain below).
 
@@ -21,7 +25,7 @@ Everything on this page comes from my earlier assignments: the parts are the one
 
 | File | What it is |
 |:--|:--|
-| [Storage_Environment_Board_SK_schematic.pdf](files/Storage_Environment_Board_SK_schematic.pdf) | High-resolution PDF of the schematic (revision 4), plotted from KiCad |
+| [Storage_Environment_Board_SK_schematic.pdf](files/Storage_Environment_Board_SK_schematic.pdf) | High-resolution PDF of the schematic (revision 5, as built), plotted from KiCad |
 | [Storage_Environment_Board_SK_schematic.png](images/Storage_Environment_Board_SK_schematic.png) | The same schematic as a PNG image (shown below) |
 
 The KiCad project zip (schematic, PCB and my libraries) is on the [PCB Design](../06-PCB-Design/pcb-design.md) page.
@@ -29,11 +33,11 @@ The KiCad project zip (schematic, PCB and my libraries) is on the [PCB Design](.
 ## The full schematic
 
 ![Full schematic of the Storage Environment board](images/Storage_Environment_Board_SK_schematic.png)
-**Figure 1:** The complete schematic (A3 sheet, revision 4). Click the image to open it full size, or use the PDF above.
+**Figure 1:** The complete schematic (A3 sheet, revision 5, as built). Click the image to open it full size, or use the PDF above.
 
 ## How the board works 
 
-A 9 V wall adapter plugs into the barrel jack J2. The current goes through a removable 500 mA fuse and into the L7805 linear regulator, which makes the 5 V rail for everything on the board. The 5 V rail powers the PIC18F57Q43 Curiosity Nano through its VTG pin, the MCP6004 quad op-amp, and the two sensor dividers. The photocell divider goes through a buffer, a gain-of-4.3 stage and a low-pass filter into ADC pin RA1. The thermistor divider goes through a buffer and a low-pass filter into ADC pin RA0. The PIC compares the readings with limits in software and drives three ribbon-cable lines (TEMP_ALERT, LIGHT_ALERT, HEARTBEAT_D), one analog line (TEMP_LEVEL, from the PIC's DAC through a buffer), and the team UART. A red LED shows a warning, a yellow LED is for debugging, and a green LED shows that the 5 V rail is up. All grounds use the **Earth** symbol, the same one I used in my Sensor Design and Power Supply Design schematics.
+A 9 V wall adapter plugs into the barrel jack J2. The current goes through a removable 500 mA fuse and into the L7805 linear regulator, which makes the 5 V rail for everything on the board. The 5 V rail powers the PIC18F57Q43 Curiosity Nano through its VTG pin, the MCP6004 quad op-amp, and the two sensor dividers. The photocell divider goes through a buffer, a gain-of-2 stage and a low-pass filter into ADC pin RA1. The thermistor divider goes through a buffer and a low-pass filter into ADC pin RA0. The PIC compares the readings with limits in software and drives three ribbon-cable lines (TEMP_ALERT, LIGHT_ALERT, HEARTBEAT_D), one analog line (TEMP_LEVEL, from the PIC's DAC through a buffer), and the team UART. A red LED shows a warning, a yellow LED is for debugging, and a green LED shows that the 5 V rail is up. All grounds use the **Earth** symbol, the same one I used in my Sensor Design and Power Supply Design schematics.
 
 ## Section by section
 
@@ -50,7 +54,11 @@ A 9 V wall adapter plugs into the barrel jack J2. The current goes through a rem
 ### 2. Microcontroller: PIC18F57Q43 Curiosity Nano
 
 * I use the **Curiosity Nano development board**, not the bare chip, as the course requires. The symbol `SK_Curiosity_Nano` is my own (initials SK in the name and inside the symbol), drawn with all 56 edge-connector pins in the order of the pinout in the hardware user guide. Pins the board does not use carry an X (no-connect) so the rules check does not complain.
-* **Power:** the board feeds 5 V into the Nano's **VTG** pin through **JP1**, and **JP2** ties **VOFF** to Earth. The hardware user guide (section 3.3.2) says that when VOFF is shorted to GND the debugger turns the Nano's own regulator off and an external 1.8–5.5 V can be put on VTG. **C4** (0.1 µF) is the bypass capacitor right at VTG, which is the only power pin on the Nano that my board drives. VBUS (USB 5 V) is left unconnected on purpose; the two jumpers are the "protection between USB and the other input source" from the checklist: with JP1 and JP2 removed the Nano runs on USB alone and my 5 V rail is disconnected from it.
+* **Power:** the board feeds 5 V into the Nano's **VTG** pin through **JP1**, and **JP2** ties **VOFF** to Earth. The hardware user guide (section 3.3.2) says that when VOFF is shorted to GND the debugger turns the Nano's own regulator off and an external 1.8–5.5 V can be put on VTG. **C4** (0.1 µF) is the bypass capacitor right at VTG, which is the only power pin on the Nano that my board drives. VBUS (USB 5 V) is left unconnected on purpose; the two jumpers are the "protection between USB and the other input source" from the checklist.
+* **Two ways to power the board**, both tested on the finished board:
+    * **Normal (JP1 on, JP2 on):** 9 V adapter → fuse → L7805 → 5 V rail → Nano VTG. The Nano's own regulator is off, so there is only one source. All signals are 0–5 V. The USB cable can stay plugged in for programming and for the serial monitor.
+    * **Bench, USB only (JP1 on, JP2 off, adapter unplugged):** the Nano's own regulator is on and feeds the whole board backwards through JP1. The rail is then the Nano's target voltage (3.3 V out of the box, 5 V if it is set in MPLAB X), and all signals swing from 0 V to that voltage. The firmware measures its own supply, so the readings stay correct. The adapter must never be plugged in while JP2 is off, because two regulators would then drive the same rail.
+    * With both jumpers removed the Nano runs on USB alone and my 5 V rail is disconnected from it.
 * **UART:** the team's upstream UART comes in on ribbon pin 1 and goes to **RC3 (UART1 RX)**; my **RC2 (UART1 TX)** goes out on ribbon pin 4. RC2/RC3 are the UART pins of the Curiosity Nano standard pinout, so no PPS surprises.
 * **Analog pins:** RA0 = TEMP_ADC, RA1 = LIGHT_ADC (ADC inputs), RA2 = DAC_OUT (DAC1 output).
 * **Digital pins:** RD1 TEMP_ALERT, RD2 LIGHT_ALERT, RD4 HEARTBEAT_D (to the ribbon cable), RC5 red LED, RD5 yellow LED, RD7 pushbutton.
@@ -80,9 +88,9 @@ J1 is the Molex 0702460801 2×4 shrouded box header for the course-standard 8-wi
 
 ### 5. Light sensor: photocell, buffer, gain stage and low-pass filter
 
-* **Divider:** the NSL-19M51 photocell (R2, custom symbol `R_Photo_US_SK`) sits between +5 V and the node, and R3 = 3.3 kΩ goes to Earth, so V = 5 V × 3.3 k / (R_LDR + 3.3 k). The photocell is about 20 MΩ in the dark, 20–100 kΩ at 10 lux and a few kΩ in room light, so the node is about 0 V dark, about 0.3 V at 10 lux and about 1 V in normal room light.
+* **Divider:** the NSL-19M51 photocell (R2, custom symbol `R_Photo_US_SK`) sits between +5 V and the node, and R3 = 3.3 kΩ goes to Earth, so V = 5 V × 3.3 k / (R_LDR + 3.3 k). The photocell is about 20 MΩ in the dark, 20–100 kΩ at 10 lux and about 10–15 kΩ in normal room light (measured on my board), so the node is about 0 V dark, about 0.3 V at 10 lux and about 1 V in normal room light.
 * **U3A** is a unity-gain buffer. It isolates the high-impedance divider from the gain stage.
-* **U3B** is a **non-inverting gain stage**: gain = 1 + R5/R4 = 1 + 33 k/10 k = **4.3**. This stretches the 0–1.16 V "dark to lit" range over the full 0–5 V range of the ADC, so dark reads near 0 and a lit box reads near 5 V. Very bright light simply sits at 5 V, which is fine for a "is the box open" sensor. If the box turns out to be brighter than I expect, R5 can be lowered (10 kΩ gives a gain of 2).
+* **U3B** is a **non-inverting gain stage**: gain = 1 + R5/R4 = 1 + 10 k/10 k = **2**. In the first design R5 was 33 kΩ (gain 4.3). On the real board the photocell measured about 12 kΩ in normal room light, which puts about 1.1 V on the divider; times 4.3 that is already at the 5 V limit, so the PIC could not tell "room light" from "very bright". With gain 2 the same room light gives about 2.2 V, the middle of the ADC range. Dark still reads near 0 V. The output only reaches the 5 V limit when the photocell drops below 3.3 kΩ (directly under strong lamps), which is fine for an "is the storage box open" sensor.
 * **R6/C5** make the low-pass filter the course asks for: fc = 1/(2π × 10 kΩ × 0.1 µF) ≈ **160 Hz**. It removes 60 Hz flicker from room lights and amplifier noise before the ADC, and the capacitor also supplies the charge the ADC sample capacitor needs. **TP4** sits right on the ADC line so the signal can be checked with a meter.
 
 
@@ -91,7 +99,7 @@ J1 is the Molex 0702460801 2×4 shrouded box header for the course-standard 8-wi
 * **Divider:** the TDK B57164K0103J000 10 kΩ NTC (RT1, custom symbol `R_NTC_US_SK`) sits between +5 V and the node, and R7 = 10 kΩ (1 %) goes to Earth. With B = 4300 K the divider gives about **1.6 V at 10 °C, 2.5 V at 25 °C and 3.3 V at 40 °C**, roughly 58 mV per °C, so no amplifier is needed. With the PIC's 12-bit ADC (1.2 mV per step) that is about 0.02 °C per step; the ±5 % thermistor tolerance is the real limit (about ±1–2 °C), which is fine for an alert and can be calibrated out once.
 * **U3C** is a unity-gain buffer so the divider is not loaded by the filter and the ADC.
 * **R8/C7** low-pass: fc = 1/(2π × 10 kΩ × 1 µF) ≈ **16 Hz**. Temperature changes slowly, so a lower cut-off than the light channel is better. **TP5** is the test point on the ADC line.
-* The PIC turns the ADC reading into degrees with the B equation in software.
+* The PIC turns the ADC reading into degrees in software, with the resistance table from the thermistor's datasheet (see [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)).
 
 ### 7. DAC output buffer and op-amp power
 
@@ -138,7 +146,7 @@ All the library parts use the **US (ANSI) symbol style** where KiCad has one: re
 | 39 | RD5 | LED_DBG | D3 yellow debug LED through R11 (330 Ω) |
 | 41 | RD7 | BTN | SW1 debug button (10 k pull-up R12, debounce C6) |
 | 43 | RA0 | TEMP_ADC | Thermistor divider → U3C buffer → R8/C7 filter |
-| 44 | RA1 | LIGHT_ADC | Photocell divider → U3A buffer → U3B gain 4.3 → R6/C5 filter |
+| 44 | RA1 | LIGHT_ADC | Photocell divider → U3A buffer → U3B gain 2 → R6/C5 filter |
 | 45 | RA2 | DAC_OUT | U3D buffer → R9 → TEMP_LEVEL → J1 pin 6 |
 | 51 | VTG | VTG | +5 V rail through JP1, bypassed by C4 |
 | 55 | VOFF | – | Earth through JP2 (turns the Nano's own regulator off) |
@@ -159,7 +167,7 @@ All the library parts use the **US (ANSI) symbol style** where KiCad has one: re
 | R2 | NSL-19M51 photocell | light sensor |
 | RT1 | B57164K0103J000 10 kΩ NTC | temperature sensor |
 | R3 | 3.3 kΩ 1/4 W | photocell divider |
-| R4, R5 | 10 kΩ, 33 kΩ 1/4 W | gain stage, gain 4.3 |
+| R4, R5 | 10 kΩ, 10 kΩ 1/4 W | gain stage, gain 2 (R5 was 33 kΩ up to revision 4) |
 | R6, R8 | 10 kΩ 1/4 W | filter resistors |
 | R7 | 10 kΩ 1 % 1/4 W | thermistor divider |
 | R9 | 100 Ω 1/4 W | DAC output protection |

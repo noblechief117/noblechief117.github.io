@@ -341,6 +341,26 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-tabs__link">
+          
+  
+    
+  
+  07 Microcontroller Code
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -538,6 +558,15 @@
   <a href="#block-diagram_1" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ribbon-cable-j1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ribbon cable J1
     </span>
   </a>
   
@@ -799,6 +828,52 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 Microcontroller Code
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -889,6 +964,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ribbon-cable-j1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ribbon cable J1
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -913,13 +997,86 @@
 
 
 <h1 id="block-diagram">Block Diagram</h1>
-<p><strong>Name:</strong> Sam Kholmunov<br>
+<p><strong>Name:</strong> Sam Kholmuminov<br>
 <strong>Team:</strong> Team 102 – Project Aurora<br>
-<strong>Subsystem:</strong> Storage Environment</p>
+<strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
+<strong>Last updated:</strong> November 30, 2026 (as built)</p>
 <h2 id="my-role">My Role</h2>
-<p>I am responsible for the Storage Environment subsystem. This board monitors temperature and light conditions using a thermistor and photodiode. The signals are conditioned using an MCP6002 dual op-amp and processed by the PIC18F57Q43 Curiosity Nano.</p>
+<p>I am responsible for the Storage Environment subsystem. This board watches the temperature and the light inside the storage area. It uses a 10 kΩ NTC thermistor and a photocell (light-dependent resistor). The two signals are cleaned up by an MCP6004 quad op-amp (buffers, a gain-of-2 stage for the light, and low-pass filters) and read by the PIC18F57Q43 Curiosity Nano. The PIC tells the rest of the team what it sees over the 8-pin ribbon cable: two alert lines, a heartbeat line, one analog temperature level, and the team UART.</p>
+<p>The board normally runs on a 9 V wall adapter through a fuse and a 5 V linear regulator (L7805), so all signals are 0–5 V. For bench work it can also run from the Curiosity Nano's USB cable alone; the signals are then 0–3.3 V.</p>
 <h2 id="block-diagram_1">Block Diagram</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/individual-block-diagram_SK.png" data-desc-position="bottom"><img alt="Storage Environment Block Diagram" src="../images/individual-block-diagram_SK.png"></a></p>
+<p>This diagram matches the board as it was built and checked off. The matching circuit is on the <a href="../../04-Schematic/schematic/">Schematics</a> page.</p>
+<h2 id="ribbon-cable-j1">Ribbon cable J1</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">J1 pin</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">PIC pin</th>
+<th style="text-align: left;">Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Digital</td>
+<td style="text-align: left;">UART in</td>
+<td style="text-align: left;">RC3</td>
+<td style="text-align: left;">into my board</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Digital</td>
+<td style="text-align: left;">TEMP_ALERT</td>
+<td style="text-align: left;">RD1</td>
+<td style="text-align: left;">out</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Digital</td>
+<td style="text-align: left;">LIGHT_ALERT</td>
+<td style="text-align: left;">RD2</td>
+<td style="text-align: left;">out</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Digital</td>
+<td style="text-align: left;">UART out</td>
+<td style="text-align: left;">RC2</td>
+<td style="text-align: left;">out</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Digital</td>
+<td style="text-align: left;">HEARTBEAT_D</td>
+<td style="text-align: left;">RD4</td>
+<td style="text-align: left;">out</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Analog</td>
+<td style="text-align: left;">TEMP_LEVEL (DAC through a buffer)</td>
+<td style="text-align: left;">RA2</td>
+<td style="text-align: left;">out</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Analog</td>
+<td style="text-align: left;">spare (not connected to the PIC)</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Ground</td>
+<td style="text-align: left;">Earth</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
 
 
 

@@ -15,7 +15,7 @@
         <link rel="prev" href="../../05-Power-Budget/Power-Budget/">
       
       
-        <link rel="next" href="../../Appendix/">
+        <link rel="next" href="../../07-Microcontroller-Code/microcontroller-code/">
       
       
       <link rel="icon" href="../../static/logo304.png">
@@ -327,6 +327,26 @@
     
   
   06 PCB Design
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-tabs__link">
+          
+  
+    
+  
+  07 Microcontroller Code
 
         </a>
       </li>
@@ -837,6 +857,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-board-as-manufactured-and-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      The board as manufactured and built
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sources-i-used" class="md-nav__link">
     <span class="md-ellipsis">
       Sources I used
@@ -856,6 +885,52 @@
             
           </ul>
         </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 Microcontroller Code
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
       
     </li>
   
@@ -1025,6 +1100,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-board-as-manufactured-and-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      The board as manufactured and built
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sources-i-used" class="md-nav__link">
     <span class="md-ellipsis">
       Sources I used
@@ -1061,10 +1145,10 @@
 <strong>Team:</strong> Team 102 – Project Aurora<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
 <strong>ECAD tool:</strong> KiCad 10<br>
-<strong>PCB revision:</strong> 1 (from schematic revision 4)<br>
-<strong>Last updated:</strong> November 9, 2026</p>
+<strong>PCB revision:</strong> 1, as manufactured (schematic revision 5 = as built)<br>
+<strong>Last updated:</strong> November 30, 2026</p>
 <h2 id="what-this-page-is">What this page is</h2>
-<p>This page has the printed circuit board layout of my <strong>Storage Environment board</strong>. It is the second step of the subsystem design: the <a href="../../04-Schematic/schematic/">Schematics</a> page says <em>what</em> is connected, this page shows <em>where</em> every part sits on the board and how the copper traces connect them. The board is made in-house on the Peralta 109 PCB mill, so the layout follows the Peralta mill rules (two copper layers, no solder mask, no silkscreen, 15 mil signal traces, 40 mil power traces, standard drill sizes).</p>
+<p>This page has the printed circuit board layout of my <strong>Storage Environment board</strong>. It is the second step of the subsystem design: the <a href="../../04-Schematic/schematic/">Schematics</a> page says <em>what</em> is connected, this page shows <em>where</em> every part sits on the board and how the copper traces connect them. I laid the board out for the Peralta 109 PCB mill, so it follows the Peralta mill rules (two copper layers, 15 mil signal traces, 40 mil power traces, standard drill sizes). In the end the mill could not make the boards, and the board was <strong>manufactured by JLCPCB</strong> as part of the Team 102 order, from exactly the Gerber files on this page. Everything here shows the board <strong>as manufactured</strong>. What I changed while building and testing it is listed in <a href="#the-board-as-manufactured-and-built">The board as manufactured and built</a>.</p>
 <h2 id="downloads">Downloads</h2>
 <table>
 <thead>
@@ -1080,11 +1164,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_KiCad.zip">Storage_Environment_Board_SK_KiCad.zip</a></td>
-<td style="text-align: left;">The whole KiCad project: schematic (rev 4), PCB, my symbol library <code>EGR304_Sam.kicad_sym</code>, my footprint library <code>EGR304_SK.pretty</code>, the library tables and the Gerber folder</td>
+<td style="text-align: left;">The whole KiCad project: schematic (rev 5, as built), PCB (rev 1, as manufactured), my symbol library <code>EGR304_Sam.kicad_sym</code>, my footprint library <code>EGR304_SK.pretty</code>, the library tables and the Gerber folder</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/SamKholmuminov102.zip">SamKholmuminov102.zip</a></td>
-<td style="text-align: left;">The manufacturing files only (Gerber layers + Excellon drill files), exactly what was sent to Peralta 109</td>
+<td style="text-align: left;">The manufacturing files only (Gerber layers + Excellon drill files). This set was first submitted to Peralta 109 and is the set JLCPCB made the board from</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_DFM_report.pdf">Storage_Environment_Board_SK_DFM_report.pdf</a></td>
@@ -1102,7 +1186,7 @@
 </table>
 <h2 id="the-layout">The layout</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_pcb_top.png" data-desc-position="bottom"><img alt="Top copper layer of the Storage Environment board" src="../images/Storage_Environment_Board_SK_pcb_top.png"></a>
-<strong>Figure 1:</strong> Top copper layer (red = copper, white = no copper). The large "SK" and the words TOP / TEAM 102 / AURORA are cut into the copper on the right, as the assignment asks. The yellow outlines are the part bodies (silkscreen), which the mill does not print but which are still in the files.</p>
+<strong>Figure 1:</strong> Top copper layer (red = copper, white = no copper). The large "SK" and the words TOP / TEAM 102 / AURORA are cut into the copper on the right, as the assignment asks. The yellow outlines are the part bodies (silkscreen).</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_pcb_bottom.png" data-desc-position="bottom"><img alt="Bottom copper layer of the Storage Environment board, mirrored" src="../images/Storage_Environment_Board_SK_pcb_bottom.png"></a>
 <strong>Figure 2:</strong> Bottom copper layer, shown from the bottom side. The text (BOTTOM / TEAM 102 / AURORA / SK) reads normally from this side.</p>
 <h2 id="the-board-in-numbers">The board in numbers</h2>
@@ -1121,7 +1205,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Copper layers</td>
-<td style="text-align: left;">2 (top and bottom), 0.5 oz/ft² copper, no solder mask, no silkscreen</td>
+<td style="text-align: left;">2 (top and bottom). As manufactured by JLCPCB: FR-4, 1.6 mm thick, 1 oz copper, green solder mask, silkscreen</td>
 </tr>
 <tr>
 <td style="text-align: left;">Parts</td>
@@ -1162,7 +1246,7 @@
 <ul>
 <li><strong>Curiosity Nano (U1)</strong> runs top to bottom on the left of the board, USB connector at the top edge so the cable can be plugged in without touching anything else. It plugs into two 1×28 female headers (my <code>Curiosity_Nano_2x28_P2.54mm_SK</code> footprint), so the Nano can be pulled off and used elsewhere. Nothing is mounted under it; only traces run there.</li>
 <li><strong>All connectors on the left edge:</strong> J1 (team ribbon cable, top), J3 (spare GPIO) and J4 (power / analog spare) below it. The ten J3 traces come straight across from the Nano's left row without crossing each other. J4 is turned so its +5 V pin is at the bottom, next to the 40 mil +5 V trace that comes along the bottom edge.</li>
-<li><strong>Power input in the top right corner:</strong> barrel jack J2 at the top edge (the plug points up, away from the board), then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.3 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.</li>
+<li><strong>Power input in the top right corner:</strong> barrel jack J2 near the top edge, then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.3 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.</li>
 <li><strong>Nano power jumpers JP1, JP2 and C4</strong> are directly beside the Nano's VTG, VOFF and GND pins (top of the right row) so the bypass capacitor is as close to VTG as possible.</li>
 <li><strong>Op-amp U3</strong> sits in the middle of the right half. Its bypass capacitor C8 is right at pin 4 (VDD). The light channel parts (R4, R5, R6, C5, TP4) are on the left of U3, between U3 and the Nano, because that signal goes to the Nano. The temperature channel parts (R8, C7, TP5) are below and left of U3 for the same reason. The DAC buffer resistor R9 is above U3, where the TEMP_LEVEL trace leaves for the ribbon cable.</li>
 <li><strong>Sensors on the right edge:</strong> the photocell R2 with its divider resistor R3, and the thermistor RT1 with R7, are on the outer edge so they see the light and the air in the storage area and are not shaded by the Nano or the regulator.</li>
@@ -1323,12 +1407,12 @@
 <tr>
 <td style="text-align: left;">Solder mask clearance</td>
 <td style="text-align: left;">5 mil (0.127 mm)</td>
-<td style="text-align: left;">course page (no mask on the Peralta board, but set anyway)</td>
+<td style="text-align: left;">course page</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Design Rules Check:</strong> Inspect → Design Rules Checker in KiCad reports <strong>0 errors and 0 unconnected items</strong>. The only messages are silkscreen warnings (part outlines from the KiCad library touching their own pads), which do not matter because the silkscreen is not printed on the Peralta board. The screenshot of the DRC window with the board is submitted to Canvas as a separate PDF.</p>
-<p><strong>DFM check (jlcdfm.com):</strong> the Gerber zip was also uploaded to the free JLCPCB online DFM tool, with the order settings from the assignment page (FR-4, 2 layers, 1.6 mm, 1 oz copper). Every copper (routing) check passes with 0 errors: trace width, trace spacing, pad spacing, annular ring, hole spacing, trace and pad to board edge. The tool lists two kinds of warnings, and both come from the copper lettering, not from traces: <em>sharp trace corner</em> (the pointed corners inside the letters SK, TOP, BOTTOM, TEAM 102 and AURORA) and <em>unconnected trace end</em> (the free ends of the letter strokes – every real trace ends on a pad, a via or another trace). The silkscreen and solder-mask rows report JLCPCB's own factory limits (silkscreen lines at least 0.153 mm wide, no silkscreen on pads), which do not apply to this board because the Peralta mill makes neither layer. The exported report is in the downloads table.</p>
+<p><strong>Design Rules Check:</strong> Inspect → Design Rules Checker in KiCad reports <strong>0 errors and 0 unconnected items</strong>. The only messages are silkscreen warnings (part outlines from the KiCad library touching their own pads). They are cosmetic: the manufacturer removes silkscreen that lies on a pad. The screenshot of the DRC window with the board is submitted to Canvas as a separate PDF.</p>
+<p><strong>DFM check (jlcdfm.com):</strong> the Gerber zip was also uploaded to the free JLCPCB online DFM tool, with the order settings from the assignment page (FR-4, 2 layers, 1.6 mm, 1 oz copper). Every copper (routing) check passes with 0 errors: trace width, trace spacing, pad spacing, annular ring, hole spacing, trace and pad to board edge. The tool lists two kinds of warnings, and both come from the copper lettering, not from traces: <em>sharp trace corner</em> (the pointed corners inside the letters SK, TOP, BOTTOM, TEAM 102 and AURORA) and <em>unconnected trace end</em> (the free ends of the letter strokes – every real trace ends on a pad, a via or another trace). The silkscreen rows report JLCPCB's own factory limits (silkscreen lines at least 0.153 mm wide, no silkscreen on pads). They are cosmetic: JLCPCB clips silkscreen that overlaps a pad, and no copper is affected. The exported report is in the downloads table.</p>
 <p><em>Table 4: Course PCB checklist</em></p>
 <table>
 <thead>
@@ -1348,11 +1432,11 @@
 </tr>
 <tr>
 <td style="text-align: left;">Power and ground traces ≥ 40 mil, sized with a trace width calculator</td>
-<td style="text-align: left;">40 mil; at 75 mA (0.5 A fuse worst case) a 0.5 oz 40 mil trace stays below 10 °C rise</td>
+<td style="text-align: left;">40 mil; at 75 mA (0.5 A fuse worst case) a 40 mil trace stays below 10 °C rise even in 0.5 oz copper (the manufactured board has 1 oz)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Board space for mechanical constraints</td>
-<td style="text-align: left;">the Nano, the jack, the ribbon header and the button are all at the edges; the plug and the cable leave the board at the top and left</td>
+<td style="text-align: left;">the Nano, the ribbon header and the button are all at the edges; the USB cable leaves the board at the top and the ribbon cable at the left. The jack is the exception in revision 1 (see Table 6)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Top and bottom copper labeled with "top", "bottom" and the group name</td>
@@ -1401,11 +1485,11 @@
 </tr>
 <tr>
 <td style="text-align: left;">Storage_Environment_Board_SK-F_Mask.gbr, -B_Mask.gbr</td>
-<td style="text-align: left;">top and bottom solder mask (not used on the Peralta board)</td>
+<td style="text-align: left;">top and bottom solder mask</td>
 </tr>
 <tr>
 <td style="text-align: left;">Storage_Environment_Board_SK-F_Silkscreen.gbr, -B_Silkscreen.gbr</td>
-<td style="text-align: left;">top and bottom silkscreen (submitted, not used)</td>
+<td style="text-align: left;">top and bottom silkscreen</td>
 </tr>
 <tr>
 <td style="text-align: left;">Storage_Environment_Board_SK-Edge_Cuts.gbr</td>
@@ -1425,7 +1509,37 @@
 </tr>
 </tbody>
 </table>
-<p>The order request on the Peralta site (fultonapps.asu.edu/polylab) is for <strong>one board</strong>, Prof. Zane Reynolds' 10:30 AM EGR 304 section, <strong>no solder mask</strong>, <strong>no rub-out area</strong> (there is no RF antenna on the board), <strong>0.5 oz copper</strong>.</p>
+<p>The first order request went to the Peralta site (fultonapps.asu.edu/polylab): one board, Prof. Zane Reynolds' 10:30 AM EGR 304 section, no solder mask, 0.5 oz copper. Peralta could not make the boards, so the same zip went into the Team 102 order at JLCPCB (FR-4, 2 layers, 1.6 mm, 1 oz copper, green solder mask).</p>
+<h2 id="the-board-as-manufactured-and-built">The board as manufactured and built</h2>
+<p>The copper, the holes and the outline of the finished board are exactly the files above (PCB revision 1). Nothing was cut or re-routed. Two things are different on the built board, and both are also on the <a href="../../04-Schematic/schematic/">Schematics</a> page:</p>
+<p><em>Table 6: Differences between the design files and the built board</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">In the design files</th>
+<th style="text-align: left;">On the built board</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Barrel jack J2</td>
+<td style="text-align: left;">Soldered flat on the board</td>
+<td style="text-align: left;">Mounted <strong>on two short wires</strong>: the square pad (pad 1) goes to the jack's center pin (+), the round pad next to it (pad 2) goes to the sleeve pin (−). The third hole is empty</td>
+<td style="text-align: left;">In revision 1 the jack footprint is turned the wrong way: the plug opening faces into the board, and R1 and D1 sit in front of it, so a plug cannot go in. Turning the jack around is not possible because that would swap + and −</td>
+</tr>
+<tr>
+<td style="text-align: left;">R5 (light gain stage)</td>
+<td style="text-align: left;">33 kΩ, gain 4.3</td>
+<td style="text-align: left;"><strong>10 kΩ, gain 2</strong> (same footprint)</td>
+<td style="text-align: left;">With the real photocell the gain of 4.3 hit the top of the range in normal room light</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else is built as drawn: the Curiosity Nano plugs into its two 1×28 sockets, the MCP6004 sits in its DIP socket, and the fuse sits in its clips.</p>
+<p><strong>What a revision 2 would change:</strong> rotate J2 by 180° so the plug opening points off the top edge of the board, and print 10 kΩ for R5. No other change is needed.</p>
+<p><strong>How it was checked:</strong> before the Nano and the op-amp were plugged in, I checked that +5 V and Earth were not shorted and that the regulator gives 5 V at TP2. The board then went through the hardware check-off: regulated power, programming the Nano over USB, the ribbon cable pins, and both sensor channels before and after the amplifier. The program used for this is on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page.</p>
 <h2 id="sources-i-used">Sources I used</h2>
 <ul>
 <li><a href="https://embedded-systems-design.bitbucket.io/304/individual-assignments/pcb-design/">Individual – Subsystem PCB Design assignment</a> and the <a href="https://embedded-systems-design.github.io/pcb-design-checklist/">PCB design checklist</a></li>
@@ -1434,7 +1548,7 @@
 <li><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/UserGuides/PIC18F57Q43-Curiosity-Nano-HW-UserGuide-DS40002186B.pdf">PIC18F57Q43 Curiosity Nano Hardware User Guide</a> (pinout figure 4-1) and the <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/BoardDesignFiles/PIC18F57Q43-Curiosity-Nano-Schematics.pdf">Curiosity Nano schematics and assembly drawing</a> (board 83.82 mm × 20.32 mm, 2.54 mm pitch, 15.24 mm between the pin rows)</li>
 <li>Part drawings on my <a href="../../03-BOM/BOM/">BOM</a> page: Keystone 3517 clips, Molex 0702460801 header, NSL-19M51 photocell, B57164K thermistor, L7805CV, MCP6004</li>
 <li><a href="https://www.4pcb.com/trace-width-calculator.html">Trace width calculator (Advanced Circuits)</a></li>
-<li>My <a href="../../04-Schematic/schematic/">Schematics</a> page (revision 4) and my Sensor Design PCB from earlier in the semester (same design rules, same zone settings)</li>
+<li>My <a href="../../04-Schematic/schematic/">Schematics</a> page and my Sensor Design PCB from earlier in the semester (same design rules, same zone settings)</li>
 </ul>
 
 
@@ -1491,13 +1605,13 @@
         
         
           
-          <a href="../../Appendix/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix - Main Page">
+          <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-footer__link md-footer__link--next" aria-label="Next: Microcontroller Code">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Appendix - Main Page
+                Microcontroller Code
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -665,9 +705,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#parts-to-buy-digi-key" class="md-nav__link">
+  <a href="#parts-bought-from-digi-key" class="md-nav__link">
     <span class="md-ellipsis">
-      Parts to buy (Digi-Key)
+      Parts bought from Digi-Key
     </span>
   </a>
   
@@ -946,15 +986,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1046,9 +1170,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#parts-to-buy-digi-key" class="md-nav__link">
+  <a href="#parts-bought-from-digi-key" class="md-nav__link">
     <span class="md-ellipsis">
-      Parts to buy (Digi-Key)
+      Parts bought from Digi-Key
     </span>
   </a>
   
@@ -1144,15 +1268,17 @@
 <p><strong>Name:</strong> Sam Kholmuminov<br>
 <strong>Team:</strong> Team 102 – Project Aurora<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
-<strong>Schematic revision:</strong> 3 (40 reference designators)<br>
+<strong>Schematic revision:</strong> 6, final as built (40 reference designators)<br>
 <strong>Prices and stock checked:</strong> October 30, 2026 (Digi-Key)<br>
-<strong>Last updated:</strong> October 30, 2026</p>
+<strong>Last updated:</strong> December 7, 2026 (final bill of materials)</p>
 <h2 id="what-this-page-is">What this page is</h2>
-<p>This page lists every part on my <strong>Storage Environment board</strong>, where each one comes from, and what it costs. The list comes straight from the Rev 3 KiCad schematic on my <a href="../../04-Schematic/schematic/">Schematics</a> page (all 40 reference designators), plus the things the schematic does not show as separate symbols: the fuse clips that hold F1, the shunts that go on JP1 and JP2, the female headers the Curiosity Nano plugs into, and the wall adapter that plugs into J2.</p>
+<p>This page lists every part on my <strong>Storage Environment board</strong>, where each one comes from, and what it costs. This is the final bill of materials: it matches the finished board and the final schematic (revision 6) on my <a href="../../04-Schematic/schematic/">Schematics</a> page, all 40 reference designators, plus the things the schematic does not show as separate symbols: the fuse clips that hold F1, the shunts that go on JP1 and JP2, the female headers the Curiosity Nano plugs into, and the wall adapter that plugs into J2.</p>
+<p>The list did not change between the order in October and the finished board, with one exception: <strong>R5 is 10 kΩ</strong> on the final board (it was 33 kΩ in the first design), which lowered the gain of the light amplifier from 4.3 to 2. Both values were already in my resistor kit, so the cost did not change.</p>
+<p>Two things on my bench are not in the BOM because they are not parts of the board design: the bare PCB itself (ordered from JLCPCB in the team order, paid by the course) and the jumper wires that connect the Curiosity Nano to the board in the final build (lab stock).</p>
 <p>The parts fall into three groups:</p>
 <ul>
 <li><strong>Buy from Digi-Key</strong> – the sensors, the op-amp, the regulator, the ribbon-cable header, the fuse clips and the jumper shunts. These are the only parts that cost money from my $60 budget.</li>
-<li><strong>Peralta 109 general stock</strong> – the 500 mA fuse and the 14-pin DIP socket. The lab keeps both in stock, so I do not need to order them.</li>
+<li><strong>Peralta 109 general stock</strong> – the 500 mA fuse and the 14-pin DIP socket. The lab keeps both in stock, so I did not need to order them.</li>
 <li><strong>Already on hand</strong> – the Curiosity Nano (issued by the course), the wall adapter, the barrel jack, resistors, capacitors, LEDs, headers and the pushbutton, which I have from the course supply kit and my own stock.</li>
 </ul>
 <h2 id="downloads">Downloads</h2>
@@ -1222,8 +1348,8 @@
 </tr>
 </tbody>
 </table>
-<p>Digi-Key notes on its product pages that a tariff may be added at checkout for some parts; if that happens the business office will see it in the cart. Even if it added a few dollars, the order stays far below the budget.</p>
-<h2 id="parts-to-buy-digi-key">Parts to buy (Digi-Key)</h2>
+<p>These are the prices on my purchase request of October 30, 2026. Digi-Key notes on its product pages that a tariff may be added at checkout for some parts. Even with a few dollars added, the order stays far below the budget.</p>
+<h2 id="parts-bought-from-digi-key">Parts bought from Digi-Key</h2>
 <p><em>Table 2: Purchase list. "Qty on board" is how many one board uses; "Order qty" is what is on the purchase request.</em></p>
 <table>
 <thead>
@@ -1339,7 +1465,7 @@
 </tr>
 </tbody>
 </table>
-<p>The unit prices are Digi-Key's prices on October 30, 2026 for the quantity I am ordering. The fuse clips and the shunts hit a price break at 10 pieces, so 10 of each is cheaper than 8 (clips: 10 for $2.87 instead of 8 for $3.04; shunts: 10 for $0.29 instead of 8 for $0.80).</p>
+<p>The unit prices are Digi-Key's prices on October 30, 2026 for the quantity I ordered. The fuse clips and the shunts hit a price break at 10 pieces, so 10 of each is cheaper than 8 (clips: 10 for $2.87 instead of 8 for $3.04; shunts: 10 for $0.29 instead of 8 for $0.80).</p>
 <h2 id="parts-from-peralta-109">Parts from Peralta 109</h2>
 <p><em>Table 3: Parts I take from the lab's general stock instead of ordering</em></p>
 <table>
@@ -1588,7 +1714,7 @@
 <li><strong>4 of each main part</strong> (photocell, thermistor, MCP6004, L7805, Molex header): 1 for the breadboard, 1 for the PCB and 2 spares. The sensors are the parts most likely to be bent, overheated or lost, so two spares is cheap insurance.</li>
 <li><strong>10 fuse clips</strong> (2 per board) and <strong>10 shunts</strong> (2 per board): 10 is the first price break on both, and it costs less than ordering 8.</li>
 <li><strong>Fuse and DIP socket from Peralta 109</strong>: the lab has a selection of 5 × 20 mm fuses and 14-pin DIP sockets, so ordering them would only add cost and shipping weight.</li>
-<li><strong>Everything else on hand</strong>: resistors, capacitors, LEDs, headers, the pushbutton, the barrel jack and the wall adapter came with the course supply kit or are in my parts box, so I am not ordering them. If one of the less common values (3.3 kΩ, 33 kΩ, 100 Ω, 0.33 µF, 1 µF, 10 µF) turns out to be missing, it is a cheap add-on to a later order and the $30 left in the budget covers it.</li>
+<li><strong>Everything else on hand</strong>: resistors, capacitors, LEDs, headers, the pushbutton, the barrel jack and the wall adapter came with the course supply kit or are in my parts box, so I did not order them.</li>
 </ul>
 <p>Headers come from 1 × 40 strips: the 1 × 10, 1 × 8 and 1 × 2 male headers and the two 1 × 28 female headers for the Nano are snapped or cut to length. All of them are 2.54 mm (0.1 in) pitch, the same as a breadboard.</p>
 <h2 id="debugging-expansion-and-error-proofing-hardware">Debugging, expansion and error-proofing hardware</h2>
@@ -1639,7 +1765,8 @@
 <ul>
 <li><strong>Vendor:</strong> everything comes from Digi-Key, so there is one purchase request (course template, one vendor per form). It has 7 lines, so no shopping-cart link is needed (that is only required above 10 lines).</li>
 <li><strong>Sent to:</strong> Zane Reynolds (10:30 AM section) for approval on October 30, 2026. The business office needs about five business days to place and receive the order, so I sent it as soon as the BOM was done.</li>
-<li><strong>Stock:</strong> every part was in stock at Digi-Key on October 30, 2026 (Table 6), so nothing is on back order and the order should ship the same day it is placed.</li>
+<li><strong>Stock:</strong> every part was in stock at Digi-Key on October 30, 2026 (Table 6), so nothing was on back order.</li>
+<li><strong>Received:</strong> the parts arrived, and they are the parts soldered on the finished board (photos on the <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> page).</li>
 </ul>
 <p><em>Table 6: Digi-Key stock on October 30, 2026</em></p>
 <table>
@@ -1647,7 +1774,7 @@
 <tr>
 <th style="text-align: left;">Part</th>
 <th style="text-align: left;">Digi-Key stock (October 30, 2026)</th>
-<th style="text-align: center;">I am ordering</th>
+<th style="text-align: center;">Ordered</th>
 </tr>
 </thead>
 <tbody>
@@ -1689,7 +1816,7 @@
 </tbody>
 </table>
 <h2 id="datasheets">Datasheets</h2>
-<p>The datasheet of every part I am buying is saved in this repository (folder <code>docs/03-BOM/datasheets/</code>), so the links keep working even if a manufacturer moves its files. Table 7 lists the copies and where they came from.</p>
+<p>The datasheet of every part I bought is saved in this repository (folder <code>docs/03-BOM/datasheets/</code>), so the links keep working even if a manufacturer moves its files. Table 7 lists the copies and where they came from.</p>
 <p><em>Table 7: Datasheets stored in the repository</em></p>
 <table>
 <thead>
@@ -1839,7 +1966,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1851,8 +1978,8 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

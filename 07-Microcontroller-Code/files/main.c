@@ -1,6 +1,6 @@
 /*
  * =====================================================================
- *  Board D (Storage Environment) - subsystem verification program
+ *  Board D (Storage Environment) - final program
  *  Team 102, Project Aurora - Sam Kholmuminov (SK)
  *  PIC18F57Q43 Curiosity Nano, MPLAB X + XC8, single file, no MCC
  * =====================================================================
@@ -8,34 +8,36 @@
  *  What it does (once per second, printed in PuTTY at 9600 baud over the
  *  Nano's USB serial port):
  *    - VDD      : the PIC's own supply, measured with the chip's internal
- *                 2.048 V reference. About 5.0 V on the 9 V adapter (7805),
- *                 3.3 V or 5.0 V on USB (the Nano's target voltage setting).
- *                 Every other voltage is worked out from this number, so
- *                 the readings are right on either supply.
- *    - TEMP     : voltage on RA0 (TEMP_ADC) and the temperature in deg C
+ *                 2.048 V reference. 3.3 V on USB (the final system),
+ *                 5.0 V on the 9 V adapter. Every other voltage is worked
+ *                 out from this number, so the readings are right on
+ *                 either supply.
+ *    - TEMP     : voltage on RA4 (TEMP_ADC) and the temperature in deg C
  *                 worked out from the NTC table (TDK B57164K 10k, curve 2904).
  *    - LIGHT    : voltage on RA1 (LIGHT_ADC), the photocell voltage before
- *                 the x2 gain stage, the photocell resistance and a word
- *                 (dark / dim / room light / bright). Says MAX when the gain
- *                 stage hits the supply rail (R5 = 10k, gain 2).
- *    - BTN      : pressed / released (SW1 on RD7 with the 10k pull-up R12).
- *    - DAC      : DAC1 on RA2 steps through 0, 1/4, 1/2, 3/4 and full supply
- *                 every 3 s. It comes out, buffered by U3D, as TEMP_LEVEL on
- *                 ribbon pin 6. With a jumper wire from J1 pin 6 to J4 pin 5
- *                 (RA5) the program reads it back itself ("RA5 reads").
- *    - LEDs     : yellow LED D3 (RD5) blinks once a second, red LED D2 (RC5)
- *                 is on while the button is pressed, LED0 on the Nano blinks.
- *    - RIBBON   : J1 pin 2 TEMP_ALERT (RD1), pin 3 LIGHT_ALERT (RD2),
- *                 pin 5 HEARTBEAT_D (RD4), pin 4 UART out (RC2) driven as
- *                 plain outputs; pin 1 UART in (RC3) read as a plain input
- *                 (weak pull-up, so it reads 1 when nothing is connected).
- *                 Automatic mode: TEMP_ALERT high above TEMP_ALERT_C,
- *                 LIGHT_ALERT high when the photocell is not dark,
- *                 HEARTBEAT flips every 2 s, UART out idles high.
+ *                 the x2 gain stage (R5 = 10k), the photocell resistance
+ *                 and a word (dark / dim / room light / bright). Says MAX
+ *                 when the gain stage hits the supply rail.
+ *    - BTN      : pressed / released (SW1 on RA5; the 10k pull-up R12 is on
+ *                 the board, the PIC's weak pull-up is on too).
+ *    - TEMP_LEVEL: DAC1 on RA2 steps through 0, 1/4, 1/2, 3/4 and full
+ *                 supply every 3 s. It goes through op-amp U3D and R9 to
+ *                 ribbon pin 6.
+ *    - LEDs     : yellow LED D3 (RD5) blinks once a second. Red LED D2 (RC5)
+ *                 is on while the temperature is above TEMP_ALERT_C (27 C).
+ *    - RIBBON   : J1 pin 2 TEMP_ALERT on RF2 (high above 27 C),
+ *                 pin 3 LIGHT_ALERT on RF3 (high while the light input on
+ *                 RA1 is above LIGHT_ALERT_V = 2.5 V),
+ *                 pin 5 HEARTBEAT_D on RD4 (changes every 2 s).
+ *                 RD1 and RD2 (the pins the PCB routes to J1 pins 2 and 3)
+ *                 carry copies of the two alerts, so the program also works
+ *                 with the Nano plugged into the PCB sockets.
+ *                 J1 pin 4 (RC2) is held high and pin 1 (RC3) is read with
+ *                 a weak pull-up; the team does not use these two pins.
  *
  *  Keys in PuTTY (read once a second):
  *    p = pause / continue printing      l = block / one-line log mode
- *    1 = all four ribbon outputs high   0 = all low   a = automatic
+ *    1 = ribbon outputs high            0 = low        a = automatic
  *    any other key, or SW0 on the Nano  = help text
  * =====================================================================
  */
@@ -95,12 +97,11 @@ static void delay_ms(uint16_t ms)
 #define R_LDR_PULLDOWN   3300.0f    /* R3                                 */
 #define LIGHT_GAIN       2.0f       /* U3B: 1 + R5/R4 = 1 + 10k/10k       */
 #define TEMP_ALERT_C     27.0f      /* TEMP_ALERT (J1 pin 2) goes high above */
-#define LIGHT_DARK_OHM   100000.0f  /* photocell above this = dark = box shut */
+#define LIGHT_ALERT_V     2.5f       /* LIGHT_ALERT (J1 pin 3) goes high while the light input (RA1) is above this */
 
 /* ---- ADC channels (ADPCH codes) ---- */
-#define CH_TEMP   0x00   /* RA0 / ANA0  TEMP_ADC                  */
+#define CH_TEMP   0x04   /* RA4 / ANA4  TEMP_ADC (was RA0)        */
 #define CH_LIGHT  0x01   /* RA1 / ANA1  LIGHT_ADC                 */
-#define CH_RA5    0x05   /* RA5 / ANA5  optional DAC read-back    */
 #define CH_FVR    0x3E   /* FVR buffer 1 (2.048 V) -> gives VDD   */
 
 #define ADC_SAMPLES 16
@@ -247,13 +248,18 @@ static uint16_t adc_read_avg(uint8_t ch)
  * ------------------------------------------------------------------- */
 static void pins_init(void)
 {
-    /* analog inputs: RA0 TEMP_ADC, RA1 LIGHT_ADC, RA5 optional read-back */
-    ANSELA |= 0x23;
-    TRISA  |= 0x23;
+    /* analog inputs: RA4 TEMP_ADC, RA1 LIGHT_ADC (RA0, the old TEMP pin, is
+       left as an unused analog input) */
+    ANSELA |= 0x13;
+    TRISA  |= 0x13;
     /* RA2 = DAC output: leave it as analog input, the DAC drives it   */
     ANSELA |= 0x04;
     TRISA  |= 0x04;
-    /* RD7 = button (external 10k pull-up R12) */
+    /* RA5 = button: digital input, weak pull-up on (R12 on the board pulls
+       it up as well). RD7, the old button pin, is left as an unused input. */
+    ANSELA &= (uint8_t)~0x20;
+    TRISA  |= 0x20;
+    WPUA   |= 0x20;
     ANSELD &= (uint8_t)~0x80;
     TRISD  |= 0x80;
     /* RD5 = yellow LED, RC5 = red LED: outputs, off */
@@ -263,9 +269,11 @@ static void pins_init(void)
     ANSELC &= (uint8_t)~0x20;
     LATC   &= (uint8_t)~0x20;
     TRISC  &= (uint8_t)~0x20;
-    /* Nano LED0 on RF3 (active low) and SW0 on RB4 (pull-up) */
-    /* Ribbon J1: RD1 (pin 2), RD2 (pin 3), RD4 (pin 5), RC2 (pin 4) = outputs, low;
-       RC3 (pin 1) = input with weak pull-up */
+    /* Ribbon J1: RF2 (pin 2), RF3 (pin 3), RD4 (pin 5), RC2 (pin 4) = outputs, low;
+       RD1 and RD2 (the old pin 2 / pin 3) are outputs too and copy RF2 / RF3;
+       RC3 (pin 1) = input with weak pull-up.
+       RF3 is also LED0 on the Nano (active low): LED0 lights while LIGHT_ALERT is 0.
+       SW0 on RB4 (pull-up) still shows the help text. */
     ANSELD &= (uint8_t)~0x16;
     LATD   &= (uint8_t)~0x16;
     TRISD  &= (uint8_t)~0x16;
@@ -274,9 +282,9 @@ static void pins_init(void)
     TRISC  &= (uint8_t)~0x04;
     TRISC  |= 0x08;
     WPUC   |= 0x08;
-    ANSELF &= (uint8_t)~0x08;
-    LATF   |= 0x08;
-    TRISF  &= (uint8_t)~0x08;
+    ANSELF &= (uint8_t)~0x0C;       /* RF2, RF3 digital                 */
+    LATF   &= (uint8_t)~0x0C;       /* both low                         */
+    TRISF  &= (uint8_t)~0x0C;       /* both outputs                     */
     ANSELB &= (uint8_t)~0x10;
     TRISB  |= 0x10;
     WPUB   |= 0x10;
@@ -287,10 +295,9 @@ static void pins_init(void)
 #define YELLOW_TOGGLE() (LATD ^= 0x20)
 #define RED_ON()       (LATC |= 0x20)
 #define RED_OFF()      (LATC &= (uint8_t)~0x20)
-#define LED0_TOGGLE()  (LATF ^= 0x08)
-#define BTN_PRESSED()  (!(PORTD & 0x80))
-#define TEMP_ALERT(x)  do { if (x) LATD |= 0x02; else LATD &= (uint8_t)~0x02; } while (0)
-#define LIGHT_ALERT(x) do { if (x) LATD |= 0x04; else LATD &= (uint8_t)~0x04; } while (0)
+#define BTN_PRESSED()  (!(PORTA & 0x20))      /* RA5, 0 = pressed */
+#define TEMP_ALERT(x)  do { if (x) { LATF |= 0x04; LATD |= 0x02; } else { LATF &= (uint8_t)~0x04; LATD &= (uint8_t)~0x02; } } while (0)   /* RF2 (+ RD1) */
+#define LIGHT_ALERT(x) do { if (x) { LATF |= 0x08; LATD |= 0x04; } else { LATF &= (uint8_t)~0x08; LATD &= (uint8_t)~0x04; } } while (0)   /* RF3 (+ RD2) */
 #define HEARTBEAT(x)   do { if (x) LATD |= 0x10; else LATD &= (uint8_t)~0x10; } while (0)
 #define UART_OUT(x)    do { if (x) LATC |= 0x04; else LATC &= (uint8_t)~0x04; } while (0)
 #define UART_IN()      ((PORTC & 0x08) ? 1 : 0)
@@ -354,9 +361,11 @@ static uint8_t paused = 0;          /* 'p': stop printing, keep measuring */
 static void help(void)
 {
     uart_puts("\r\n=== Board D test ===\r\n");
-    uart_puts("TEMP = RA0, LIGHT = RA1, BTN = RD7, DAC = RA2 (steps every 3 s)\r\n");
-    uart_puts("Yellow LED blinks each second, red LED = button held.\r\n");
-    uart_puts("Ribbon J1: 2 TEMP_ALERT, 3 LIGHT_ALERT, 5 HEARTBEAT, 4 UART out, 1 UART in, 6 DAC, 8 GND\r\n");
+    uart_puts("TEMP = RA4, LIGHT = RA1, BTN = RA5, DAC = RA2 (steps every 3 s)\r\n");
+    uart_puts("Yellow LED blinks each second, red LED = hotter than 27 C.\r\n");
+    uart_puts("LIGHT_ALERT (pin 3) = high while the LIGHT voltage is above 2.5 V.\r\n");
+    uart_puts("Ribbon J1: 2 TEMP_ALERT (RF2), 3 LIGHT_ALERT (RF3), 5 HEARTBEAT (RD4),\r\n");
+    uart_puts("           4 UART out (RC2), 1 UART in (RC3), 6 TEMP_LEVEL (DAC RA2), 8 GND\r\n");
     uart_puts("Keys: p = pause/continue printing, l = block/log mode,\r\n");
     uart_puts("      1 = ribbon outputs high, 0 = low, a = automatic, any other key = help.\r\n");
     uart_puts("(keys are read once a second - press once and wait)\r\n\r\n");
@@ -375,8 +384,8 @@ void main(void)
 {
     uint8_t  tick = 0, dac_i = 0;
     uint16_t reading = 0;
-    float    vdd, v_temp, v_light, v_ra5, r_ntc, v_raw, r_ldr, t_c;
-    uint16_t a_fvr, a_temp, a_light, a_ra5;
+    float    vdd, v_temp, v_light, r_ntc, v_raw, r_ldr, t_c;
+    uint16_t a_fvr, a_temp, a_light;
 
     pins_init();
     adc_init();
@@ -420,12 +429,10 @@ void main(void)
         a_fvr   = adc_read_avg(CH_FVR);
         a_temp  = adc_read_avg(CH_TEMP);
         a_light = adc_read_avg(CH_LIGHT);
-        a_ra5   = adc_read_avg(CH_RA5);
 
         vdd = (a_fvr > 100) ? (2.048f * 4095.0f / (float)a_fvr) : 0.0f;
         v_temp  = vdd * (float)a_temp  / 4095.0f;
         v_light = vdd * (float)a_light / 4095.0f;
-        v_ra5   = vdd * (float)a_ra5   / 4095.0f;
 
         /* ---- work out the numbers ---- */
         t_c = -99.0f; r_ntc = 0.0f; r_ldr = 0.0f;
@@ -445,7 +452,7 @@ void main(void)
             else if (ribbon_mode == '0') { ta = la = hb = uo = 0; }
             else {
                 ta = (t_c > -98.0f && t_c > TEMP_ALERT_C) ? 1 : 0;
-                la = (a_light >= 4000 || (a_light > 20 && r_ldr < LIGHT_DARK_OHM)) ? 1 : 0;
+                la = (v_light > LIGHT_ALERT_V) ? 1 : 0;
                 hb = (uint8_t)((tick / 2) & 1);
                 uo = 1;
             }
@@ -467,13 +474,11 @@ void main(void)
             uart_puts(BTN_PRESSED() ? "down" : "up");
             uart_puts("  DAC ");
             uart_put_f2(vdd * (float)DAC1DATL / 256.0f);
-            uart_puts("V  RA5 ");
-            uart_put_f2(v_ra5);
             uart_puts("V  VDD ");
             uart_put_f2(vdd);
             uart_puts("V  RIB ");
-            uart_putc((LATD & 0x02) ? '1' : '0');
-            uart_putc((LATD & 0x04) ? '1' : '0');
+            uart_putc((LATF & 0x04) ? '1' : '0');
+            uart_putc((LATF & 0x08) ? '1' : '0');
             uart_putc((LATD & 0x10) ? '1' : '0');
             uart_putc((LATC & 0x04) ? '1' : '0');
             uart_puts(" in ");
@@ -519,12 +524,13 @@ void main(void)
 
             uart_puts(" DAC out ");
             uart_put_f2(vdd * (float)DAC1DATL / 256.0f);
-            uart_puts(" V    (RA5 reads ");
-            uart_put_f2(v_ra5);
-            uart_puts(" V, needs the jumper wire)\r\n");
+            uart_puts(" V    (TEMP_LEVEL, ribbon pin 6)\r\n");
 
-            uart_puts(" RIBBON  pin2 TEMP_ALERT ");  uart_putc((LATD & 0x02) ? '1' : '0');
-            uart_puts("   pin3 LIGHT_ALERT ");      uart_putc((LATD & 0x04) ? '1' : '0');
+            uart_puts(" RED LED ");
+            uart_puts((t_c > -98.0f && t_c > TEMP_ALERT_C) ? "ON  (hotter than 27 C)" : "off (27 C or cooler)");
+            uart_puts("\r\n");
+            uart_puts(" RIBBON  pin2 TEMP_ALERT ");  uart_putc((LATF & 0x04) ? '1' : '0');
+            uart_puts("   pin3 LIGHT_ALERT ");      uart_putc((LATF & 0x08) ? '1' : '0');
             uart_puts("   pin5 HEARTBEAT ");        uart_putc((LATD & 0x10) ? '1' : '0');
             uart_puts("\r\n         pin4 UART out ");   uart_putc((LATC & 0x04) ? '1' : '0');
             uart_puts("     pin1 UART in ");        uart_putc(UART_IN() ? '1' : '0');
@@ -535,9 +541,8 @@ void main(void)
 
         /* ---- LEDs ---- */
         YELLOW_TOGGLE();
-        LED0_TOGGLE();
-        if (BTN_PRESSED()) {
-            RED_ON();
+        if (t_c > -98.0f && t_c > TEMP_ALERT_C) {   /* red = too hot (real temperature, */
+            RED_ON();                               /* not the 1 / 0 test keys)         */
         } else {
             RED_OFF();
         }

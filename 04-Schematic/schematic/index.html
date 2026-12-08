@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -693,9 +733,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-changed-in-revision-5-as-built" class="md-nav__link">
+  <a href="#what-changed-after-the-pcb-was-ordered" class="md-nav__link">
     <span class="md-ellipsis">
-      What changed in revision 5 (as built)
+      What changed after the PCB was ordered
     </span>
   </a>
   
@@ -1015,15 +1055,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1097,9 +1221,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-changed-in-revision-5-as-built" class="md-nav__link">
+  <a href="#what-changed-after-the-pcb-was-ordered" class="md-nav__link">
     <span class="md-ellipsis">
-      What changed in revision 5 (as built)
+      What changed after the PCB was ordered
     </span>
   </a>
   
@@ -1283,13 +1407,54 @@
 <strong>Team:</strong> Team 102 – Project Aurora<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
 <strong>ECAD tool:</strong> KiCad 10<br>
-<strong>Schematic revision:</strong> 5 (as built)<br>
-<strong>Last updated:</strong> November 30, 2026</p>
+<strong>Schematic revision:</strong> 6 (final, as built)<br>
+<strong>Last updated:</strong> December 7, 2026</p>
 <h2 id="what-this-page-is">What this page is</h2>
-<p>This page has the full schematic of my <strong>Storage Environment board</strong>. The board sits inside the storage area of Project Aurora, measures the temperature and the light level, and tells my teammates over the team ribbon cable when something is out of range. The schematic is one A3 sheet drawn in KiCad, split into eight numbered boxes so it is easy to read. Revision 4 is the version the <a href="../../06-PCB-Design/pcb-design/">PCB</a> was laid out from. <strong>Revision 5 is the board as I built and tested it</strong>: one resistor value changed (R5, see below), everything else is the same.</p>
-<h2 id="what-changed-in-revision-5-as-built">What changed in revision 5 (as built)</h2>
-<p>When I tested the soldered board, the light channel sat at the top of its range in normal room light. The gain stage was too strong for the real photocell. I changed <strong>R5 from 33 kΩ to 10 kΩ</strong>, which lowers the gain of U3B from 4.3 to <strong>2</strong>. The footprint is the same, so the PCB did not change. The schematic, the PDF and the image on this page show the new value. The code that runs on the board is on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page.</p>
-<p>Everything on this page comes from my earlier assignments: the parts are the ones I picked in <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a>, the regulator circuit comes from my Power Supply Design assignment, and the photocell amplifier comes from my Sensor Design assignment (with one fix that I explain below).</p>
+<p>This page has the full schematic of my <strong>Storage Environment board</strong>. The board sits inside the storage area of Project Aurora, measures the temperature and the light level, and tells the team's hub board over the ribbon cable when something is out of range. The schematic is one A3 sheet drawn in KiCad, split into eight numbered boxes so it is easy to read. Revision 4 is the version the <a href="../../06-PCB-Design/pcb-design/">PCB</a> was laid out from. <strong>Revision 6 is the final version.</strong> The circuit on the sheet is the circuit on the PCB copper, with the one part value I changed while testing (R5). The few things that are wired differently on the final hardware are listed in the next section and in the title block of the sheet.</p>
+<h2 id="what-changed-after-the-pcb-was-ordered">What changed after the PCB was ordered</h2>
+<p><strong>Revision 5 (hardware check-off).</strong> When I tested the soldered board, the light channel sat at the top of its range in normal room light. The gain stage was too strong for the real photocell. I changed <strong>R5 from 33 kΩ to 10 kΩ</strong>, which lowers the gain of U3B from 4.3 to <strong>2</strong>. The footprint is the same, so the PCB did not change.</p>
+<p><strong>Revision 6 (final, team integration).</strong> No part and no trace changed. Three things about how the board is connected and used changed, and the title block of the sheet lists them:</p>
+<ol>
+<li><strong>The Curiosity Nano sits on a breadboard next to the board and is connected to it with jumper wires.</strong> With the Nano plugged into the two sockets on the PCB, some of its pins did not make reliable contact. On wires every connection is solid.</li>
+<li><strong>Four signals go to different Nano pins</strong> (Table 1). The firmware uses the new pins.</li>
+<li><strong>The final system runs on USB power at 3.3 V</strong>, not on the 9 V adapter. The Nano's own regulator feeds the board, so every signal is 0–3.3 V. That is the logic level Team 102 uses for all board-to-board signals. The adapter, the fuse and the 5 V regulator were tested at the hardware check-off and work.</li>
+</ol>
+<p><em>Table 1: Final as-built wiring. Every connection that is not in this table is wired as drawn on the sheet.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Signal (net name on the sheet)</th>
+<th style="text-align: left;">Nano pin on the sheet and on the PCB</th>
+<th style="text-align: left;">Nano pin on the final hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TEMP_ADC (temperature channel, TP5)</td>
+<td style="text-align: left;">RA0</td>
+<td style="text-align: left;"><strong>RA4</strong> (ADC channel ANA4)</td>
+</tr>
+<tr>
+<td style="text-align: left;">BTN (pushbutton SW1)</td>
+<td style="text-align: left;">RD7</td>
+<td style="text-align: left;"><strong>RA5</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">TEMP_ALERT (ribbon cable J1 pin 2)</td>
+<td style="text-align: left;">RD1</td>
+<td style="text-align: left;"><strong>RF2</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">LIGHT_ALERT (ribbon cable J1 pin 3)</td>
+<td style="text-align: left;">RD2</td>
+<td style="text-align: left;"><strong>RF3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>I did not redraw these four nets on the sheet. The schematic has to stay the same as the copper on the manufactured PCB, because the KiCad board file is checked against it. On the PIC18F57Q43 every port A pin can be an ADC input and every port pin can be a digital input or output, so the move needed no extra parts. What I would change on a next board because of this is on the <a href="../../08-Hardware-V2.0/hardware-v2/">Hardware V2.0</a> page.</p>
+<p>The team uses five of the eight ribbon wires: pin 2 TEMP_ALERT, pin 3 LIGHT_ALERT, pin 5 HEARTBEAT_D, pin 6 TEMP_LEVEL and pin 8 ground. The UART pair on pins 1 and 4 is on the sheet and on the PCB, but the team does not use it.</p>
+<p>The code that runs on the board is on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page.</p>
+<p>Everything on this page comes from my earlier assignments: the parts are the ones I picked in <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a>, the regulator circuit comes from my Power Supply Design assignment, and the photocell amplifier comes from my Sensor Design assignment (with the gain change explained in section 5).</p>
 <h2 id="downloads">Downloads</h2>
 <table>
 <thead>
@@ -1301,27 +1466,30 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_schematic.pdf">Storage_Environment_Board_SK_schematic.pdf</a></td>
-<td style="text-align: left;">High-resolution PDF of the schematic (revision 5, as built), plotted from KiCad</td>
+<td style="text-align: left;">High-resolution PDF of the schematic (revision 6, final), plotted from KiCad</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../images/Storage_Environment_Board_SK_schematic.png">Storage_Environment_Board_SK_schematic.png</a></td>
 <td style="text-align: left;">The same schematic as a PNG image (shown below)</td>
 </tr>
+<tr>
+<td style="text-align: left;"><a href="../../06-PCB-Design/files/Storage_Environment_Board_SK_KiCad.zip">Storage_Environment_Board_SK_KiCad.zip</a></td>
+<td style="text-align: left;">The complete KiCad project as a zip: this schematic (revision 6), the PCB, my symbol library, my footprint library and the Gerber files. The same zip is linked on the <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> page</td>
+</tr>
 </tbody>
 </table>
-<p>The KiCad project zip (schematic, PCB and my libraries) is on the <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> page.</p>
 <h2 id="the-full-schematic">The full schematic</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_schematic.png" data-desc-position="bottom"><img alt="Full schematic of the Storage Environment board" src="../images/Storage_Environment_Board_SK_schematic.png"></a>
-<strong>Figure 1:</strong> The complete schematic (A3 sheet, revision 5, as built). Click the image to open it full size, or use the PDF above.</p>
+<strong>Figure 1:</strong> The complete schematic (A3 sheet, revision 6, final). Click the image to open it full size, or use the PDF above.</p>
 <h2 id="how-the-board-works">How the board works</h2>
-<p>A 9 V wall adapter plugs into the barrel jack J2. The current goes through a removable 500 mA fuse and into the L7805 linear regulator, which makes the 5 V rail for everything on the board. The 5 V rail powers the PIC18F57Q43 Curiosity Nano through its VTG pin, the MCP6004 quad op-amp, and the two sensor dividers. The photocell divider goes through a buffer, a gain-of-2 stage and a low-pass filter into ADC pin RA1. The thermistor divider goes through a buffer and a low-pass filter into ADC pin RA0. The PIC compares the readings with limits in software and drives three ribbon-cable lines (TEMP_ALERT, LIGHT_ALERT, HEARTBEAT_D), one analog line (TEMP_LEVEL, from the PIC's DAC through a buffer), and the team UART. A red LED shows a warning, a yellow LED is for debugging, and a green LED shows that the 5 V rail is up. All grounds use the <strong>Earth</strong> symbol, the same one I used in my Sensor Design and Power Supply Design schematics.</p>
+<p>A 9 V wall adapter plugs into the barrel jack J2. The current goes through a removable 500 mA fuse and into the L7805 linear regulator, which makes the 5 V rail for everything on the board. The 5 V rail powers the PIC18F57Q43 Curiosity Nano through its VTG pin, the MCP6004 quad op-amp, and the two sensor dividers. The photocell divider goes through a buffer, a gain-of-2 stage and a low-pass filter into ADC pin RA1. The thermistor divider goes through a buffer and a low-pass filter into the ADC (net TEMP_ADC: pin RA0 on the sheet, RA4 on the final hardware). The PIC compares the readings with limits in software and drives three digital ribbon-cable lines (TEMP_ALERT, LIGHT_ALERT, HEARTBEAT_D) and one analog line (TEMP_LEVEL, from the PIC's DAC through a buffer). A red LED shows the temperature warning, a yellow LED blinks to show that the program is running, and a green LED shows that the supply rail is up. In the final team system the same circuit runs from the Nano's USB supply at 3.3 V instead of the adapter (section 2). All grounds use the <strong>Earth</strong> symbol, the same one I used in my Sensor Design and Power Supply Design schematics.</p>
 <h2 id="section-by-section">Section by section</h2>
 <h3 id="1-power-input-and-5-v-linear-regulator">1. Power input and 5 V linear regulator</h3>
 <ul>
 <li><strong>J2</strong> is a PJ-102A barrel jack for the 9 V (up to 12 V) wall adapter, 2.1 mm center positive. Pins 2 and 3 (the sleeve and the insertion switch) both go to Earth, so the ground contact is solid.</li>
-<li><strong>F1</strong> is a 500 mA fast-acting 5 × 20 mm fuse in two Keystone 3517 clips, so it can be pulled out and replaced. The board only needs about 75 mA (see below), so the fuse never blows in normal use, but it is far below what the 670 mA adapter can push into a short circuit.</li>
+<li><strong>F1</strong> is a 500 mA fast-acting 5 × 20 mm fuse in two Keystone 3517 clips, so it can be pulled out and replaced. The board only needs about 65 mA (see below), so the fuse never blows in normal use, but it is far below what the 670 mA adapter can push into a short circuit.</li>
 <li><strong>U2</strong> is the L7805CV in a TO-220 package. C1 (0.33 µF) and C2 (0.1 µF) are the two capacitors the L78xx datasheet asks for. C3 (10 µF, 25 V) adds some bulk storage on the input so the rail does not dip when the LEDs switch or the adapter cable is long.</li>
-<li><strong>Current and heat:</strong> the worst case load is about 60 mA (Curiosity Nano about 25 mA, three LEDs about 27 mA, op-amp 0.4 mA, sensor dividers under 1 mA). With the 25 % margin the course asks for I plan for <strong>75 mA</strong>. The regulator then burns (9 V − 5 V) × 0.075 A = <strong>0.3 W</strong> (0.5 W with a 12 V adapter). A bare TO-220 in free air rises roughly 50 °C per watt, so that is a 15–25 °C rise and no heat sink is needed.</li>
+<li><strong>Current and heat:</strong> the worst-case load is about 52 mA (Curiosity Nano 25 mA, red and yellow LEDs 20 mA, green power LED 3 mA, op-amp 0.7 mA, sensor dividers 2 mA, other small loads 1 mA). With the 25 % margin the course asks for I plan for <strong>about 65 mA</strong>. The regulator then burns (9 V − 5 V) × 0.065 A = <strong>0.26 W</strong> (0.45 W with a 12 V adapter). A bare TO-220 in free air rises roughly 50 °C per watt, so that is a 13–23 °C rise and no heat sink is needed. The full list is on the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> page.</li>
 <li><strong>Capacitor voltage margin:</strong> the input side sees at most 12 V, so C3 is rated 25 V (more than double). All the 0.1 µF / 0.33 µF / 1 µF ceramics are 50 V parts on a 5 V rail.</li>
 <li><strong>D1</strong> (green, 1 kΩ, about 3 mA) shows that the 5 V rail is alive. <strong>TP1, TP2, TP3</strong> are test points for VIN, +5V and Earth, so a meter or scope probe has somewhere to clip.</li>
 <li>The two <strong>PWR_FLAG</strong> symbols tell KiCad's electrical rules check that VIN and Earth really are power nets (they come in through a connector, not from a regulator output).</li>
@@ -1331,63 +1499,70 @@
 <li>I use the <strong>Curiosity Nano development board</strong>, not the bare chip, as the course requires. The symbol <code>SK_Curiosity_Nano</code> is my own (initials SK in the name and inside the symbol), drawn with all 56 edge-connector pins in the order of the pinout in the hardware user guide. Pins the board does not use carry an X (no-connect) so the rules check does not complain.</li>
 <li><strong>Power:</strong> the board feeds 5 V into the Nano's <strong>VTG</strong> pin through <strong>JP1</strong>, and <strong>JP2</strong> ties <strong>VOFF</strong> to Earth. The hardware user guide (section 3.3.2) says that when VOFF is shorted to GND the debugger turns the Nano's own regulator off and an external 1.8–5.5 V can be put on VTG. <strong>C4</strong> (0.1 µF) is the bypass capacitor right at VTG, which is the only power pin on the Nano that my board drives. VBUS (USB 5 V) is left unconnected on purpose; the two jumpers are the "protection between USB and the other input source" from the checklist.</li>
 <li><strong>Two ways to power the board</strong>, both tested on the finished board:<ul>
-<li><strong>Normal (JP1 on, JP2 on):</strong> 9 V adapter → fuse → L7805 → 5 V rail → Nano VTG. The Nano's own regulator is off, so there is only one source. All signals are 0–5 V. The USB cable can stay plugged in for programming and for the serial monitor.</li>
-<li><strong>Bench, USB only (JP1 on, JP2 off, adapter unplugged):</strong> the Nano's own regulator is on and feeds the whole board backwards through JP1. The rail is then the Nano's target voltage (3.3 V out of the box, 5 V if it is set in MPLAB X), and all signals swing from 0 V to that voltage. The firmware measures its own supply, so the readings stay correct. The adapter must never be plugged in while JP2 is off, because two regulators would then drive the same rail.</li>
+<li><strong>9 V adapter (JP1 on, JP2 on):</strong> 9 V adapter → fuse → L7805 → 5 V rail → Nano VTG. The Nano's own regulator is off, so there is only one source. All signals are 0–5 V. The USB cable can stay plugged in for programming and for the serial monitor.</li>
+<li><strong>USB only (JP1 on, JP2 off, adapter unplugged). This is the mode of the final team system:</strong> the Nano's own regulator is on and feeds the whole board backwards through its VTG pin. The rail (still named +5V on the sheet) is then the Nano's target voltage, 3.3 V, and all signals swing from 0 V to 3.3 V. The firmware measures its own supply, so the readings stay correct. Both sensor dividers and the ADC use the same supply, so the ADC counts are the same as on 5 V; every voltage given in sections 4 to 7 is simply multiplied by 3.3/5. The adapter must never be plugged in while JP2 is off, because two regulators would then drive the same rail.</li>
 <li>With both jumpers removed the Nano runs on USB alone and my 5 V rail is disconnected from it.</li>
 </ul>
 </li>
-<li><strong>UART:</strong> the team's upstream UART comes in on ribbon pin 1 and goes to <strong>RC3 (UART1 RX)</strong>; my <strong>RC2 (UART1 TX)</strong> goes out on ribbon pin 4. RC2/RC3 are the UART pins of the Curiosity Nano standard pinout, so no PPS surprises.</li>
-<li><strong>Analog pins:</strong> RA0 = TEMP_ADC, RA1 = LIGHT_ADC (ADC inputs), RA2 = DAC_OUT (DAC1 output).</li>
-<li><strong>Digital pins:</strong> RD1 TEMP_ALERT, RD2 LIGHT_ALERT, RD4 HEARTBEAT_D (to the ribbon cable), RC5 red LED, RD5 yellow LED, RD7 pushbutton.</li>
-<li><strong>Spare pins:</strong> 14 more I/O pins go to headers J3 and J4 (section 8), so there is room for changes after the PCB is made. The remaining pins belong to the on-board debugger (CDC, DBG, ID, VBUS), to the Nano's own LED (RF3), or are simply not needed, so they stay unconnected.</li>
+<li><strong>UART (not used in the final system):</strong> ribbon pin 1 goes to <strong>RC3 (UART1 RX)</strong> and <strong>RC2 (UART1 TX)</strong> goes out on ribbon pin 4. RC2/RC3 are the UART pins of the Curiosity Nano standard pinout. In the team's final cable plan pins 1 and 4 are spare: the boards talk to the hub with simple high/low lines, not with UART messages. The final firmware does not send or read any data on these two pins.</li>
+<li><strong>Analog pins:</strong> RA0 = TEMP_ADC, RA1 = LIGHT_ADC (ADC inputs), RA2 = DAC_OUT (DAC1 output). On the final hardware TEMP_ADC is wired to RA4 (Table 1).</li>
+<li><strong>Digital pins:</strong> RD1 TEMP_ALERT, RD2 LIGHT_ALERT, RD4 HEARTBEAT_D (to the ribbon cable), RC5 red LED, RD5 yellow LED, RD7 pushbutton. On the final hardware TEMP_ALERT is wired to RF2, LIGHT_ALERT to RF3 and the pushbutton to RA5 (Table 1).</li>
+<li><strong>Spare pins:</strong> 14 more I/O pins go to headers J3 and J4 (section 8), so there is room for changes after the PCB is made. The remaining pins belong to the on-board debugger (CDC, DBG, ID, VBUS), to the Nano's own LED (RF3), or are simply not needed, so they stay unconnected on the PCB.</li>
 </ul>
 <h3 id="3-team-ribbon-cable-j1">3. Team ribbon cable J1</h3>
 <p>J1 is the Molex 0702460801 2×4 shrouded box header for the course-standard 8-wire ribbon cable: pins 1–5 digital, 6–7 analog, <strong>pin 8 ground (Earth)</strong>.</p>
-<p><em>Table 1: Ribbon cable J1</em></p>
+<p><em>Table 2: Ribbon cable J1 (to the hub's connector J3). Outputs are active high: 0 V = no, supply voltage = yes (3.3 V in the final system).</em></p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">J1 pin</th>
 <th style="text-align: left;">Course standard</th>
-<th style="text-align: left;">My use</th>
-<th style="text-align: left;">PIC pin</th>
+<th style="text-align: left;">Signal in the final system</th>
+<th style="text-align: left;">PIC pin on the sheet / PCB</th>
+<th style="text-align: left;">PIC pin on the final hardware</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">UART in from the upstream board</td>
+<td style="text-align: left;">not used by the team (UART in on the sheet)</td>
 <td style="text-align: left;">RC3 (RX)</td>
+<td style="text-align: left;">RC3, not used</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">TEMP_ALERT out</td>
+<td style="text-align: left;"><strong>TEMP_ALERT</strong> out: high while the temperature is above 27 °C</td>
 <td style="text-align: left;">RD1</td>
+<td style="text-align: left;"><strong>RF2</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">LIGHT_ALERT out</td>
+<td style="text-align: left;"><strong>LIGHT_ALERT</strong> out: high while there is too much light (light signal above 2.5 V)</td>
 <td style="text-align: left;">RD2</td>
+<td style="text-align: left;"><strong>RF3</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">UART out to the downstream board</td>
+<td style="text-align: left;">not used by the team (UART out on the sheet)</td>
 <td style="text-align: left;">RC2 (TX)</td>
+<td style="text-align: left;">RC2, not used</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">HEARTBEAT_D out</td>
+<td style="text-align: left;"><strong>HEARTBEAT_D</strong> out: keeps changing while the program runs</td>
+<td style="text-align: left;">RD4</td>
 <td style="text-align: left;">RD4</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">Analog</td>
-<td style="text-align: left;">TEMP_LEVEL out, 0–5 V, buffered</td>
+<td style="text-align: left;"><strong>TEMP_LEVEL</strong> out: analog voltage from the DAC, 0 V to the supply voltage, buffered</td>
+<td style="text-align: left;">RA2 (DAC) via U3D</td>
 <td style="text-align: left;">RA2 (DAC) via U3D</td>
 </tr>
 <tr>
@@ -1395,10 +1570,12 @@
 <td style="text-align: left;">Analog</td>
 <td style="text-align: left;">spare, brought out on J4 pin 6</td>
 <td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
 <td style="text-align: left;">Ground</td>
+<td style="text-align: left;">Earth (common ground with the hub)</td>
 <td style="text-align: left;">Earth</td>
 <td style="text-align: left;">Earth</td>
 </tr>
@@ -1406,14 +1583,14 @@
 </table>
 <h3 id="4-debug-leds-and-pushbutton">4. Debug LEDs and pushbutton</h3>
 <ul>
-<li><strong>D2 (red)</strong> on RC5 is the warning LED: it turns on when the temperature or the light is out of range. <strong>D3 (yellow)</strong> on RD5 is the debug LED; the firmware blinks it as a heartbeat so I can see the PIC is alive. Each LED has a 330 Ω resistor: (5 V − 2 V) / 330 Ω ≈ 9 mA, which the PIC pins can drive easily and which uses 27 mW in the resistor (a 1/4 W resistor has about 9× margin).</li>
-<li><strong>SW1</strong> is a 6 mm tactile button on RD7 with a <strong>10 kΩ pull-up (R12)</strong> and a <strong>0.1 µF capacitor (C6)</strong> across it. The RC pair debounces the switch in hardware: the time constant 10 kΩ × 0.1 µF = 1 ms is longer than the contact bounce, so the PIC sees one clean edge.</li>
+<li><strong>D2 (red)</strong> on RC5 is the warning LED: the final firmware turns it on while the temperature is above 27 °C, the same rule as TEMP_ALERT. <strong>D3 (yellow)</strong> on RD5 is the debug LED; the firmware switches it on and off once a second so I can see the PIC is alive. Each LED has a 330 Ω resistor: (5 V − 2 V) / 330 Ω ≈ 9 mA, which the PIC pins can drive easily and which uses 27 mW in the resistor (a 1/4 W resistor has about 9× margin). On the 3.3 V USB supply the current is about 4 mA and the LEDs are still easy to see.</li>
+<li><strong>SW1</strong> is a 6 mm tactile button on RD7 (RA5 on the final hardware) with a <strong>10 kΩ pull-up (R12)</strong> and a <strong>0.1 µF capacitor (C6)</strong> across it. The RC pair debounces the switch in hardware: the time constant 10 kΩ × 0.1 µF = 1 ms is longer than the contact bounce, so the PIC sees one clean edge. The final firmware reads the button and prints "pressed" or "released" in the serial monitor; it is a test input and does not change the outputs.</li>
 </ul>
 <h3 id="5-light-sensor-photocell-buffer-gain-stage-and-low-pass-filter">5. Light sensor: photocell, buffer, gain stage and low-pass filter</h3>
 <ul>
 <li><strong>Divider:</strong> the NSL-19M51 photocell (R2, custom symbol <code>R_Photo_US_SK</code>) sits between +5 V and the node, and R3 = 3.3 kΩ goes to Earth, so V = 5 V × 3.3 k / (R_LDR + 3.3 k). The photocell is about 20 MΩ in the dark, 20–100 kΩ at 10 lux and about 10–15 kΩ in normal room light (measured on my board), so the node is about 0 V dark, about 0.3 V at 10 lux and about 1 V in normal room light.</li>
 <li><strong>U3A</strong> is a unity-gain buffer. It isolates the high-impedance divider from the gain stage.</li>
-<li><strong>U3B</strong> is a <strong>non-inverting gain stage</strong>: gain = 1 + R5/R4 = 1 + 10 k/10 k = <strong>2</strong>. In the first design R5 was 33 kΩ (gain 4.3). On the real board the photocell measured about 12 kΩ in normal room light, which puts about 1.1 V on the divider; times 4.3 that is already at the 5 V limit, so the PIC could not tell "room light" from "very bright". With gain 2 the same room light gives about 2.2 V, the middle of the ADC range. Dark still reads near 0 V. The output only reaches the 5 V limit when the photocell drops below 3.3 kΩ (directly under strong lamps), which is fine for an "is the storage box open" sensor.</li>
+<li><strong>U3B</strong> is a <strong>non-inverting gain stage</strong>: gain = 1 + R5/R4 = 1 + 10 k/10 k = <strong>2</strong>. In the first design R5 was 33 kΩ (gain 4.3). On the real board the photocell measured about 12 kΩ in normal room light, which puts about 1.1 V on the divider; times 4.3 that is already at the 5 V limit, so the PIC could not tell "room light" from "very bright". With gain 2 the same room light gives about 2.2 V, the middle of the ADC range. Dark still reads near 0 V. The output only reaches the supply limit when the photocell drops below 3.3 kΩ (directly under strong lamps), which is fine for an "is the storage box open" sensor.</li>
 <li><strong>R6/C5</strong> make the low-pass filter the course asks for: fc = 1/(2π × 10 kΩ × 0.1 µF) ≈ <strong>160 Hz</strong>. It removes 60 Hz flicker from room lights and amplifier noise before the ADC, and the capacitor also supplies the charge the ADC sample capacitor needs. <strong>TP4</strong> sits right on the ADC line so the signal can be checked with a meter.</li>
 </ul>
 <h3 id="6-temperature-sensor-thermistor-buffer-and-low-pass-filter">6. Temperature sensor: thermistor, buffer and low-pass filter</h3>
@@ -1425,8 +1602,8 @@
 </ul>
 <h3 id="7-dac-output-buffer-and-op-amp-power">7. DAC output buffer and op-amp power</h3>
 <ul>
-<li>The PIC's DAC1 output (RA2) is a 0–5 V level that tracks the temperature, so my teammates can read it on ribbon pin 6 with their own ADC. The DAC pin can only drive a few microamps, so <strong>U3D</strong> buffers it (unity gain) and <strong>R9 = 100 Ω</strong> protects the op-amp output if the ribbon cable is ever shorted.</li>
-<li><strong>U3E</strong> is the power part of the MCP6004 symbol: pin 4 = VDD to +5 V with its 0.1 µF bypass <strong>C8</strong>, pin 11 = VSS to Earth. The MCP6004 is rail-to-rail, so on a single 5 V supply the outputs really reach about 0 V and 5 V. All four amplifiers in the package are used, so there are no unused inputs to tie off.</li>
+<li>The PIC's DAC1 output (RA2) is an analog level between 0 V and the supply voltage (0–5 V on the adapter, 0–3.3 V in the final system) that the hub can read on ribbon pin 6 with its own ADC. The final firmware steps this output through five fixed levels so the analog path can be checked with a meter (see <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a>). The DAC pin can only drive a few microamps, so <strong>U3D</strong> buffers it (unity gain) and <strong>R9 = 100 Ω</strong> protects the op-amp output if the ribbon cable is ever shorted.</li>
+<li><strong>U3E</strong> is the power part of the MCP6004 symbol: pin 4 = VDD to +5 V with its 0.1 µF bypass <strong>C8</strong>, pin 11 = VSS to Earth. The MCP6004 is rail-to-rail and works from 1.8 V to 6 V, so on a single 5 V supply the outputs really reach about 0 V and 5 V, and on the 3.3 V USB supply about 0 V and 3.3 V. All four amplifiers in the package are used, so there are no unused inputs to tie off.</li>
 </ul>
 <h3 id="8-spare-header-and-power-header">8. Spare header and power header</h3>
 <ul>
@@ -1436,7 +1613,7 @@
 </ul>
 <h2 id="custom-symbols">Custom symbols</h2>
 <p>All custom symbols live in the project library <code>EGR304_Sam.kicad_sym</code> (in the zip) and carry my initials <strong>SK</strong>.</p>
-<p><em>Table 2: Custom symbols</em></p>
+<p><em>Table 3: Custom symbols</em></p>
 <table>
 <thead>
 <tr>
@@ -1481,7 +1658,7 @@
 <p>Every symbol also has its footprint from my custom footprint library <code>EGR304_SK.pretty</code> (all 17 footprints carry my initials; the list is on the <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> page).</p>
 <p>All the library parts use the <strong>US (ANSI) symbol style</strong> where KiCad has one: resistors are <code>Device:R_US</code> (zigzag), the electrolytic capacitor is <code>Device:C_Polarized_US</code>, and my photocell and thermistor symbols are drawn in the same zigzag style. Parts with only one style in the library (plain capacitor, LED, fuse, switch, jumpers, connectors, test points) use the normal KiCad symbol.</p>
 <h2 id="pin-table">Pin table</h2>
-<p><em>Table 3: Curiosity Nano pins used by this board</em></p>
+<p><em>Table 4: Curiosity Nano pins as drawn on the sheet and routed on the PCB. The last column shows what is different on the final hardware (Table 1).</em></p>
 <table>
 <thead>
 <tr>
@@ -1489,6 +1666,7 @@
 <th style="text-align: left;">PIC pin</th>
 <th style="text-align: left;">Net</th>
 <th style="text-align: left;">Connected to</th>
+<th style="text-align: left;">Final hardware</th>
 </tr>
 </thead>
 <tbody>
@@ -1496,108 +1674,126 @@
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">RC2</td>
 <td style="text-align: left;">UART_TX</td>
-<td style="text-align: left;">J1 pin 4 (downstream UART)</td>
+<td style="text-align: left;">J1 pin 4</td>
+<td style="text-align: left;">not used by the team</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
 <td style="text-align: left;">RC3</td>
 <td style="text-align: left;">UART_RX</td>
-<td style="text-align: left;">J1 pin 1 (upstream UART)</td>
+<td style="text-align: left;">J1 pin 1</td>
+<td style="text-align: left;">not used by the team</td>
 </tr>
 <tr>
 <td style="text-align: left;">12</td>
 <td style="text-align: left;">RC5</td>
 <td style="text-align: left;">LED_ALERT</td>
 <td style="text-align: left;">D2 red warning LED through R10 (330 Ω)</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">14</td>
 <td style="text-align: left;">RD4</td>
 <td style="text-align: left;">HEARTBEAT_D</td>
 <td style="text-align: left;">J1 pin 5</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">21</td>
 <td style="text-align: left;">RD1</td>
 <td style="text-align: left;">TEMP_ALERT</td>
 <td style="text-align: left;">J1 pin 2</td>
+<td style="text-align: left;">wired to <strong>RF2</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">22</td>
 <td style="text-align: left;">RD2</td>
 <td style="text-align: left;">LIGHT_ALERT</td>
 <td style="text-align: left;">J1 pin 3</td>
+<td style="text-align: left;">wired to <strong>RF3</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">39</td>
 <td style="text-align: left;">RD5</td>
 <td style="text-align: left;">LED_DBG</td>
 <td style="text-align: left;">D3 yellow debug LED through R11 (330 Ω)</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">41</td>
 <td style="text-align: left;">RD7</td>
 <td style="text-align: left;">BTN</td>
 <td style="text-align: left;">SW1 debug button (10 k pull-up R12, debounce C6)</td>
+<td style="text-align: left;">wired to <strong>RA5</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">43</td>
 <td style="text-align: left;">RA0</td>
 <td style="text-align: left;">TEMP_ADC</td>
 <td style="text-align: left;">Thermistor divider → U3C buffer → R8/C7 filter</td>
+<td style="text-align: left;">wired to <strong>RA4</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">44</td>
 <td style="text-align: left;">RA1</td>
 <td style="text-align: left;">LIGHT_ADC</td>
 <td style="text-align: left;">Photocell divider → U3A buffer → U3B gain 2 → R6/C5 filter</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">45</td>
 <td style="text-align: left;">RA2</td>
 <td style="text-align: left;">DAC_OUT</td>
 <td style="text-align: left;">U3D buffer → R9 → TEMP_LEVEL → J1 pin 6</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">51</td>
 <td style="text-align: left;">VTG</td>
 <td style="text-align: left;">VTG</td>
 <td style="text-align: left;">+5 V rail through JP1, bypassed by C4</td>
+<td style="text-align: left;">the Nano's 3.3 V feeds the rail (USB power)</td>
 </tr>
 <tr>
 <td style="text-align: left;">55</td>
 <td style="text-align: left;">VOFF</td>
 <td style="text-align: left;">–</td>
 <td style="text-align: left;">Earth through JP2 (turns the Nano's own regulator off)</td>
+<td style="text-align: left;">left open, so the Nano's regulator stays on</td>
 </tr>
 <tr>
 <td style="text-align: left;">15, 24, 33, 42, 52</td>
 <td style="text-align: left;">GND</td>
 <td style="text-align: left;">Earth</td>
 <td style="text-align: left;">Ground</td>
+<td style="text-align: left;">same</td>
 </tr>
 <tr>
 <td style="text-align: left;">9, 10, 11, 13, 18, 19, 20, 23, 27, 40</td>
 <td style="text-align: left;">RB2, RB1, RC4, RC6, RE2, RC7, RD0, RD3, RF2, RD6</td>
 <td style="text-align: left;">spare</td>
 <td style="text-align: left;">J3 pins 1–10 (spare GPIO)</td>
+<td style="text-align: left;">RF2 is now used for TEMP_ALERT</td>
 </tr>
 <tr>
 <td style="text-align: left;">17, 16, 47, 48</td>
 <td style="text-align: left;">RA4, RA3, RB3, RA5</td>
 <td style="text-align: left;">spare</td>
 <td style="text-align: left;">J4 pins 2–5 (power / analog spare)</td>
+<td style="text-align: left;">RA4 is now used for TEMP_ADC and RA5 for BTN</td>
 </tr>
 <tr>
 <td style="text-align: left;">1–6, 25, 26, 28–32, 34–38, 46, 49, 50, 53, 54, 56</td>
 <td style="text-align: left;">NC, ID, CDC, DBG, RF0, RF1, RF3, RC0, RC1, RE0, RE1, RF4–RF7, RB5, RB0, RA6, RA7, VBUS</td>
 <td style="text-align: left;">not used</td>
 <td style="text-align: left;">marked no-connect (debugger pins, Nano LED, USB 5 V, and port pins the board does not need)</td>
+<td style="text-align: left;">RF3 is now used for LIGHT_ALERT</td>
 </tr>
 </tbody>
 </table>
+<p>The complete list of the microcontroller modules and pins the final firmware uses is in the pin table on the <a href="../../02-Component-Selection/Component-Selection/#microcontroller-configuration-and-pin-table-final">Component Selection</a> page.</p>
 <h2 id="parts-on-the-schematic">Parts on the schematic</h2>
-<p><em>Table 4: Reference designators. The schematic shows the plain values; the wattage and voltage ratings below are listed in one note on the sheet.</em></p>
+<p><em>Table 5: Reference designators. The schematic shows the plain values; the wattage and voltage ratings below are listed in one note on the sheet.</em></p>
 <table>
 <thead>
 <tr>
@@ -1610,7 +1806,7 @@
 <tr>
 <td style="text-align: left;">U1</td>
 <td style="text-align: left;">PIC18F57Q43 Curiosity Nano (DM164150)</td>
-<td style="text-align: left;">custom symbol SK_Curiosity_Nano, already owned</td>
+<td style="text-align: left;">custom symbol SK_Curiosity_Nano</td>
 </tr>
 <tr>
 <td style="text-align: left;">U2</td>
@@ -1739,13 +1935,14 @@
 </tr>
 </tbody>
 </table>
-<p>All of the parts are through-hole. The parts I still have to buy are the ones on the shopping list of my <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a> page; resistors, capacitors, LEDs, headers, the button, the barrel jack and the wall adapter I already have.</p>
+<p>All of the parts are through-hole. The manufacturers, part numbers and prices are in the final <a href="../../03-BOM/BOM/">Bill of Materials</a>.</p>
 <h2 id="sources-i-used">Sources I used</h2>
 <ul>
 <li><a href="https://embedded-systems-design.bitbucket.io/304/individual-assignments/schematic-design/">Individual – Subsystem Schematic Design assignment</a> and its checklist, <a href="https://embedded-systems-design.github.io/schematic-checklist/">Schematic Checklist</a>, <a href="https://embedded-systems-design.github.io/keeping-a-schematic-tidy/">Keeping a Schematic Tidy</a>, <a href="https://embedded-systems-design.github.io/packaging-kicad-files-for-submission/">Packaging KiCad files for submission</a> and <a href="https://embedded-systems-design.github.io/bypass-capacitor-basics/">Bypass capacitor basics</a></li>
 <li><a href="https://ww1.microchip.com/downloads/en/DeviceDoc/PIC18F57Q43-Curiosity-Nano-HW-UserG-DS40002186A.pdf">PIC18F57Q43 Curiosity Nano Hardware User Guide (DS40002186A)</a>: pinout, VTG/VOFF external power (section 3.3.2), CDC and debug pins</li>
 <li>Datasheets: <a href="https://www.st.com/resource/en/datasheet/l78.pdf">L78xx</a>, <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf">MCP6004</a>, <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6165/nsl-19m51.pdf">NSL-19M51</a>, <a href="https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_Leaded_disks_K164.pdf">B57164K NTC</a>, <a href="https://www.digikey.com/en/products/detail/molex/0702460801/760165">Molex 0702460801</a></li>
 <li>My <a href="../../02-Component-Selection/Component-Selection/">Component Selection</a>, <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> and <a href="../../01-Block-Diagram/06-block-diagram/">Block Diagram</a> pages, and my earlier Sensor Design and Power Supply Design KiCad projects</li>
+<li>Team 102 block diagram and message structure (cable 3, hub J3 to my J1): signal names, 3.3 V active-high logic</li>
 </ul>
 
 
@@ -1825,7 +2022,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1837,8 +2034,8 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

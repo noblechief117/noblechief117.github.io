@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -564,9 +604,36 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ribbon-cable-j1" class="md-nav__link">
+  <a href="#how-each-block-helps-meet-the-team-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
-      Ribbon cable J1
+      How each block helps meet the team product requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ribbon-cable-j1-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ribbon cable J1 (final)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-since-the-first-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      What changed since the first version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source files
     </span>
   </a>
   
@@ -874,15 +941,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -965,9 +1116,36 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ribbon-cable-j1" class="md-nav__link">
+  <a href="#how-each-block-helps-meet-the-team-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
-      Ribbon cable J1
+      How each block helps meet the team product requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ribbon-cable-j1-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ribbon cable J1 (final)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-since-the-first-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      What changed since the first version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source files
     </span>
   </a>
   
@@ -998,16 +1176,86 @@
 
 <h1 id="block-diagram">Block Diagram</h1>
 <p><strong>Name:</strong> Sam Kholmuminov<br>
-<strong>Team:</strong> Team 102 – Project Aurora<br>
+<strong>Team:</strong> Team 102 – Project Aurora (Natalia Castillo-Diaz, Taylor Callo, Arya Padiyar, Sam Kholmuminov)<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
-<strong>Last updated:</strong> November 30, 2026 (as built)</p>
+<strong>Last updated:</strong> December 7, 2026 (final design)</p>
 <h2 id="my-role">My Role</h2>
-<p>I am responsible for the Storage Environment subsystem. This board watches the temperature and the light inside the storage area. It uses a 10 kΩ NTC thermistor and a photocell (light-dependent resistor). The two signals are cleaned up by an MCP6004 quad op-amp (buffers, a gain-of-2 stage for the light, and low-pass filters) and read by the PIC18F57Q43 Curiosity Nano. The PIC tells the rest of the team what it sees over the 8-pin ribbon cable: two alert lines, a heartbeat line, one analog temperature level, and the team UART.</p>
-<p>The board normally runs on a 9 V wall adapter through a fuse and a 5 V linear regulator (L7805), so all signals are 0–5 V. For bench work it can also run from the Curiosity Nano's USB cable alone; the signals are then 0–3.3 V.</p>
+<p>I am responsible for the Storage Environment subsystem. This board watches the temperature and the light inside the medication storage area. It uses a 10 kΩ NTC thermistor and a photocell (light-dependent resistor). The two signals are cleaned up by an MCP6004 quad op-amp (buffers, a gain-of-2 stage for the light, and low-pass filters) and read by the PIC18F57Q43 Curiosity Nano. The PIC decides whether the storage conditions are safe and tells the hub (the Reminder &amp; Alerts board) over the 8-pin ribbon cable: two alert lines, a heartbeat line and one analog level.</p>
 <h2 id="block-diagram_1">Block Diagram</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/individual-block-diagram_SK.png" data-desc-position="bottom"><img alt="Storage Environment Block Diagram" src="../images/individual-block-diagram_SK.png"></a></p>
-<p>This diagram matches the board as it was built and checked off. The matching circuit is on the <a href="../../04-Schematic/schematic/">Schematics</a> page.</p>
-<h2 id="ribbon-cable-j1">Ribbon cable J1</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/individual-block-diagram_SK.png" data-desc-position="bottom"><img alt="Storage Environment Block Diagram" src="../images/individual-block-diagram_SK.png"></a>
+<strong>Figure 1:</strong> Block diagram of my board in the final system. Gray ribbon pins are spare. The matching circuit is on the <a href="../../04-Schematic/schematic/">Schematics</a> page.</p>
+<h2 id="how-each-block-helps-meet-the-team-product-requirements">How each block helps meet the team product requirements</h2>
+<p>The requirement numbers are the ones on the Product Requirements page of our <a href="https://asu-egr304-2026-f-102.github.io/">team report</a>. The requirement my board exists for is <strong>SW7</strong>: <em>"The device should measure temperature and light conditions and warn the user when the storage conditions are outside the selected safe range."</em></p>
+<p><em>Table 1: Blocks of the diagram and the requirements they serve</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Block in the diagram</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Requirement it helps meet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">10 kΩ NTC thermistor and 10 kΩ divider</td>
+<td style="text-align: left;">Turns the temperature of the storage area into a voltage</td>
+<td style="text-align: left;"><strong>SW7</strong>: this is the temperature measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">U3C voltage follower (MCP6004)</td>
+<td style="text-align: left;">Copies the thermistor voltage without loading the divider, and a low-pass filter after it removes noise</td>
+<td style="text-align: left;"><strong>SW7</strong>: a clean, steady reading, so the temperature warning does not flicker on and off</td>
+</tr>
+<tr>
+<td style="text-align: left;">Photocell and 3.3 kΩ divider</td>
+<td style="text-align: left;">Turns the light level in the storage area into a voltage (dark when the container is closed, bright when it is open or left in the light)</td>
+<td style="text-align: left;"><strong>SW7</strong>: this is the light measurement</td>
+</tr>
+<tr>
+<td style="text-align: left;">U3A voltage follower and U3B gain ×2 amplifier (MCP6004)</td>
+<td style="text-align: left;">Buffers the photocell voltage and stretches it over the ADC range, then filters it</td>
+<td style="text-align: left;"><strong>SW7</strong>: makes "dark" and "lit" far enough apart for a reliable decision</td>
+</tr>
+<tr>
+<td style="text-align: left;">PIC18F57Q43 Curiosity Nano, ADC (RA4 and RA1)</td>
+<td style="text-align: left;">Reads both voltages, works out the temperature in °C and the light level, and compares them with the selected safe range (above 27 °C is too warm; a light signal above 2.5 V is too bright)</td>
+<td style="text-align: left;"><strong>SW7</strong>: the "selected safe range" lives here. <strong>SW8</strong>: the decision is made on the board itself, so it works with no internet connection</td>
+</tr>
+<tr>
+<td style="text-align: left;">Digital I/O RF2 → TEMP_ALERT and RF3 → LIGHT_ALERT (ribbon pins 2 and 3)</td>
+<td style="text-align: left;">One on/off line for each warning, sent to the hub</td>
+<td style="text-align: left;"><strong>SW7</strong>: "warn the user". The hub is the board with the speaker and the bright LED, so it gives the warning</td>
+</tr>
+<tr>
+<td style="text-align: left;">Digital I/O RD4 → HEARTBEAT_D (ribbon pin 5)</td>
+<td style="text-align: left;">A line that keeps changing while my board is alive</td>
+<td style="text-align: left;"><strong>UX4</strong>: if the line stops, the hub knows my board has a problem and can show an error instead of trusting old readings. <strong>M4</strong>: it is part of the basic check of the sensors before the final demonstration</td>
+</tr>
+<tr>
+<td style="text-align: left;">DAC1 (RA2) and U3D voltage follower → TEMP_LEVEL (ribbon pin 6)</td>
+<td style="text-align: left;">An analog output for the hub, buffered so the cable cannot disturb the PIC. In the final program it sends a stepping test voltage, which is used to check the analog path to the hub</td>
+<td style="text-align: left;"><strong>SW7</strong>: the hardware path for sending the hub a level, not only a yes/no alert. <strong>M4</strong>: it is part of the basic check before the final demonstration</td>
+</tr>
+<tr>
+<td style="text-align: left;">Warning LED D2 (RC5)</td>
+<td style="text-align: left;">Lights on the board itself when it is too warm</td>
+<td style="text-align: left;"><strong>SW7</strong> and <strong>UX4</strong>: a warning that can be seen right at the storage area, even with the cable unplugged</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ribbon cable J1 to the hub's J3 (2×4 keyed box header, pin 8 ground)</td>
+<td style="text-align: left;">Carries the four signals and ground to the hub</td>
+<td style="text-align: left;"><strong>M1</strong>: a keyed, shrouded connector stays plugged in and cannot be put in the wrong way round</td>
+</tr>
+<tr>
+<td style="text-align: left;">Power: 3.3 V in the final system</td>
+<td style="text-align: left;">Gives every block one supply, at the team's 3.3 V logic level</td>
+<td style="text-align: left;">Keeps my signals compatible with the hub, which all the requirements above depend on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ribbon-cable-j1-final">Ribbon cable J1 (final)</h2>
+<p>This table matches Cable 3 (Hub J3 ↔ Environment board J1) on the team block diagram. All signals are 0–3.3 V and active high.</p>
+<p><em>Table 2: Ribbon cable J1</em></p>
 <table>
 <thead>
 <tr>
@@ -1016,36 +1264,41 @@
 <th style="text-align: left;">Signal</th>
 <th style="text-align: left;">PIC pin</th>
 <th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">UART in</td>
-<td style="text-align: left;">RC3</td>
-<td style="text-align: left;">into my board</td>
+<td style="text-align: left;">spare</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">not used</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">Digital</td>
 <td style="text-align: left;">TEMP_ALERT</td>
-<td style="text-align: left;">RD1</td>
+<td style="text-align: left;">RF2</td>
 <td style="text-align: left;">out</td>
+<td style="text-align: left;">high = warmer than 27 °C</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Digital</td>
 <td style="text-align: left;">LIGHT_ALERT</td>
-<td style="text-align: left;">RD2</td>
+<td style="text-align: left;">RF3</td>
 <td style="text-align: left;">out</td>
+<td style="text-align: left;">high = light signal above 2.5 V</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">Digital</td>
-<td style="text-align: left;">UART out</td>
-<td style="text-align: left;">RC2</td>
-<td style="text-align: left;">out</td>
+<td style="text-align: left;">spare</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">not used</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
@@ -1053,6 +1306,7 @@
 <td style="text-align: left;">HEARTBEAT_D</td>
 <td style="text-align: left;">RD4</td>
 <td style="text-align: left;">out</td>
+<td style="text-align: left;">keeps changing (every 2 seconds) = board alive</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
@@ -1060,13 +1314,15 @@
 <td style="text-align: left;">TEMP_LEVEL (DAC through a buffer)</td>
 <td style="text-align: left;">RA2</td>
 <td style="text-align: left;">out</td>
+<td style="text-align: left;">analog level for the hub (a stepping test voltage in the final program)</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">Analog</td>
-<td style="text-align: left;">spare (not connected to the PIC)</td>
+<td style="text-align: left;">spare</td>
 <td style="text-align: left;">–</td>
 <td style="text-align: left;">–</td>
+<td style="text-align: left;">not used</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
@@ -1074,6 +1330,29 @@
 <td style="text-align: left;">Earth</td>
 <td style="text-align: left;">–</td>
 <td style="text-align: left;">–</td>
+<td style="text-align: left;">common ground</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-changed-since-the-first-version">What changed since the first version</h2>
+<ul>
+<li>The light sensor is a <strong>photocell with a gain-of-2 amplifier</strong>. The first diagram had a photodiode with a transimpedance amplifier. I changed it during Component Selection because the photocell gives a much larger signal with a simpler circuit.</li>
+<li>The op-amp is one <strong>MCP6004</strong> (four amplifiers in one package). The first diagram had an MCP6002 and a separate MCP6001.</li>
+<li>The temperature signal goes to <strong>RA4</strong> and the two alerts come from <strong>RF2 and RF3</strong>. In the final build the Curiosity Nano is connected to the board with jumper wires, and these three signals moved to other PIC pins (see the <a href="../../04-Schematic/schematic/">Schematics</a> page).</li>
+<li>The power note shows both supplies: the on-board 9 V adapter and 5 V regulator, and the 3.3 V USB supply that the final system ran on.</li>
+</ul>
+<h2 id="source-files">Source files</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../files/individual-block-diagram_SK_source.zip">individual-block-diagram_SK_source.zip</a></td>
+<td style="text-align: left;">The draw.io source file of the diagram (<code>individual-block-diagram_SK.drawio</code>) and the exported image (<code>individual-block-diagram_SK.png</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1155,7 +1434,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1167,8 +1446,8 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

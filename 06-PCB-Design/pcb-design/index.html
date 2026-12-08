@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -803,6 +843,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#photos-of-the-real-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      Photos of the real board
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-board-in-numbers" class="md-nav__link">
     <span class="md-ellipsis">
       The board in numbers
@@ -946,15 +995,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1040,6 +1173,15 @@
   <a href="#the-layout" class="md-nav__link">
     <span class="md-ellipsis">
       The layout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#photos-of-the-real-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      Photos of the real board
     </span>
   </a>
   
@@ -1145,10 +1287,10 @@
 <strong>Team:</strong> Team 102 – Project Aurora<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
 <strong>ECAD tool:</strong> KiCad 10<br>
-<strong>PCB revision:</strong> 1, as manufactured (schematic revision 5 = as built)<br>
-<strong>Last updated:</strong> November 30, 2026</p>
+<strong>PCB revision:</strong> 1, as manufactured (schematic revision 6 = final, as built)<br>
+<strong>Last updated:</strong> December 7, 2026</p>
 <h2 id="what-this-page-is">What this page is</h2>
-<p>This page has the printed circuit board layout of my <strong>Storage Environment board</strong>. It is the second step of the subsystem design: the <a href="../../04-Schematic/schematic/">Schematics</a> page says <em>what</em> is connected, this page shows <em>where</em> every part sits on the board and how the copper traces connect them. I laid the board out for the Peralta 109 PCB mill, so it follows the Peralta mill rules (two copper layers, 15 mil signal traces, 40 mil power traces, standard drill sizes). In the end the mill could not make the boards, and the board was <strong>manufactured by JLCPCB</strong> as part of the Team 102 order, from exactly the Gerber files on this page. Everything here shows the board <strong>as manufactured</strong>. What I changed while building and testing it is listed in <a href="#the-board-as-manufactured-and-built">The board as manufactured and built</a>.</p>
+<p>This page has the printed circuit board layout of my <strong>Storage Environment board</strong>. It is the second step of the subsystem design: the <a href="../../04-Schematic/schematic/">Schematics</a> page says <em>what</em> is connected, this page shows <em>where</em> every part sits on the board and how the copper traces connect them. I laid the board out for the Peralta 109 PCB mill, so it follows the Peralta mill rules (two copper layers, 15 mil signal traces, 40 mil power traces, standard drill sizes). In the end the mill could not make the boards, and the board was <strong>manufactured by JLCPCB</strong> as part of the Team 102 order, from exactly the Gerber files on this page. Everything here shows the board <strong>as manufactured</strong>: the layout images from KiCad, photos of the bare and the finished board, and the design and manufacturing files. What I changed while building, testing and connecting it to the team system is listed in <a href="#the-board-as-manufactured-and-built">The board as manufactured and built</a>.</p>
 <h2 id="downloads">Downloads</h2>
 <table>
 <thead>
@@ -1164,11 +1306,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_KiCad.zip">Storage_Environment_Board_SK_KiCad.zip</a></td>
-<td style="text-align: left;">The whole KiCad project: schematic (rev 5, as built), PCB (rev 1, as manufactured), my symbol library <code>EGR304_Sam.kicad_sym</code>, my footprint library <code>EGR304_SK.pretty</code>, the library tables and the Gerber folder</td>
+<td style="text-align: left;"><strong>Final ECAD project (zip).</strong> The whole KiCad project: schematic (rev 6, final), PCB (rev 1, as manufactured), my symbol library <code>EGR304_Sam.kicad_sym</code>, my footprint library <code>EGR304_SK.pretty</code>, the library tables and the Gerber folder</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/SamKholmuminov102.zip">SamKholmuminov102.zip</a></td>
-<td style="text-align: left;">The manufacturing files only (Gerber layers + Excellon drill files). This set was first submitted to Peralta 109 and is the set JLCPCB made the board from</td>
+<td style="text-align: left;"><strong>Gerber files (zip).</strong> The manufacturing files only (Gerber layers + Excellon drill files). This set was first submitted to Peralta 109 and is the set JLCPCB made the board from</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_DFM_report.pdf">Storage_Environment_Board_SK_DFM_report.pdf</a></td>
@@ -1189,6 +1331,16 @@
 <strong>Figure 1:</strong> Top copper layer (red = copper, white = no copper). The large "SK" and the words TOP / TEAM 102 / AURORA are cut into the copper on the right, as the assignment asks. The yellow outlines are the part bodies (silkscreen).</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_pcb_bottom.png" data-desc-position="bottom"><img alt="Bottom copper layer of the Storage Environment board, mirrored" src="../images/Storage_Environment_Board_SK_pcb_bottom.png"></a>
 <strong>Figure 2:</strong> Bottom copper layer, shown from the bottom side. The text (BOTTOM / TEAM 102 / AURORA / SK) reads normally from this side.</p>
+<h2 id="photos-of-the-real-board">Photos of the real board</h2>
+<p>The four photos below show the board made by JLCPCB from the Gerber files on this page: first the bare board as it arrived, then the same board with every part soldered.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_photo_raw_top.jpg" data-desc-position="bottom"><img alt="Photo of the bare PCB, top side" src="../images/Storage_Environment_Board_SK_photo_raw_top.jpg"></a>
+<strong>Figure 3:</strong> Bare PCB, top (front) side, before soldering. The white silkscreen shows where each part goes. The Curiosity Nano goes in the two long rows on the left. "SK" and "TOP / TEAM 102 / AURORA" are cut into the copper on the right.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_photo_raw_bottom.jpg" data-desc-position="bottom"><img alt="Photo of the bare PCB, bottom side" src="../images/Storage_Environment_Board_SK_photo_raw_bottom.jpg"></a>
+<strong>Figure 4:</strong> Bare PCB, bottom (back) side, before soldering. "TEAM 102 / AURORA / BOTTOM / SK" is in the copper on the left.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_photo_final_top.jpg" data-desc-position="bottom"><img alt="Photo of the finished PCB, top side" src="../images/Storage_Environment_Board_SK_photo_final_top.jpg"></a>
+<strong>Figure 5:</strong> Finished PCB, top (front) side, with all parts soldered and the Curiosity Nano plugged in, as at the hardware check-off. The barrel jack J2 is not on the board itself: it hangs on the two black wires in the top right corner (Table 6). In the final team system the Nano was moved to a breadboard next to the board and connected with jumper wires (Table 6); the board itself is the same.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_photo_final_bottom.jpg" data-desc-position="bottom"><img alt="Photo of the finished PCB, bottom side" src="../images/Storage_Environment_Board_SK_photo_final_bottom.jpg"></a>
+<strong>Figure 6:</strong> Finished PCB, bottom (back) side, with all solder joints. No trace was cut and no wire was added on the copper.</p>
 <h2 id="the-board-in-numbers">The board in numbers</h2>
 <p><em>Table 1: Facts about the board</em></p>
 <table>
@@ -1246,7 +1398,7 @@
 <ul>
 <li><strong>Curiosity Nano (U1)</strong> runs top to bottom on the left of the board, USB connector at the top edge so the cable can be plugged in without touching anything else. It plugs into two 1×28 female headers (my <code>Curiosity_Nano_2x28_P2.54mm_SK</code> footprint), so the Nano can be pulled off and used elsewhere. Nothing is mounted under it; only traces run there.</li>
 <li><strong>All connectors on the left edge:</strong> J1 (team ribbon cable, top), J3 (spare GPIO) and J4 (power / analog spare) below it. The ten J3 traces come straight across from the Nano's left row without crossing each other. J4 is turned so its +5 V pin is at the bottom, next to the 40 mil +5 V trace that comes along the bottom edge.</li>
-<li><strong>Power input in the top right corner:</strong> barrel jack J2 near the top edge, then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.3 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.</li>
+<li><strong>Power input in the top right corner:</strong> barrel jack J2 near the top edge, then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.26 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.</li>
 <li><strong>Nano power jumpers JP1, JP2 and C4</strong> are directly beside the Nano's VTG, VOFF and GND pins (top of the right row) so the bypass capacitor is as close to VTG as possible.</li>
 <li><strong>Op-amp U3</strong> sits in the middle of the right half. Its bypass capacitor C8 is right at pin 4 (VDD). The light channel parts (R4, R5, R6, C5, TP4) are on the left of U3, between U3 and the Nano, because that signal goes to the Nano. The temperature channel parts (R8, C7, TP5) are below and left of U3 for the same reason. The DAC buffer resistor R9 is above U3, where the TEMP_LEVEL trace leaves for the ribbon cable.</li>
 <li><strong>Sensors on the right edge:</strong> the photocell R2 with its divider resistor R3, and the thermistor RT1 with R7, are on the outer edge so they see the light and the air in the storage area and are not shaded by the Nano or the regulator.</li>
@@ -1432,7 +1584,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Power and ground traces ≥ 40 mil, sized with a trace width calculator</td>
-<td style="text-align: left;">40 mil; at 75 mA (0.5 A fuse worst case) a 40 mil trace stays below 10 °C rise even in 0.5 oz copper (the manufactured board has 1 oz)</td>
+<td style="text-align: left;">40 mil; at 65 mA (0.5 A fuse worst case) a 40 mil trace stays below 10 °C rise even in 0.5 oz copper (the manufactured board has 1 oz)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Board space for mechanical constraints</td>
@@ -1511,7 +1663,7 @@
 </table>
 <p>The first order request went to the Peralta site (fultonapps.asu.edu/polylab): one board, Prof. Zane Reynolds' 10:30 AM EGR 304 section, no solder mask, 0.5 oz copper. Peralta could not make the boards, so the same zip went into the Team 102 order at JLCPCB (FR-4, 2 layers, 1.6 mm, 1 oz copper, green solder mask).</p>
 <h2 id="the-board-as-manufactured-and-built">The board as manufactured and built</h2>
-<p>The copper, the holes and the outline of the finished board are exactly the files above (PCB revision 1). Nothing was cut or re-routed. Two things are different on the built board, and both are also on the <a href="../../04-Schematic/schematic/">Schematics</a> page:</p>
+<p>The copper, the holes and the outline of the finished board are exactly the files above (PCB revision 1). Nothing was cut or re-routed. Five things are different on the final hardware. They are also on the <a href="../../04-Schematic/schematic/">Schematics</a> page:</p>
 <p><em>Table 6: Differences between the design files and the built board</em></p>
 <table>
 <thead>
@@ -1535,11 +1687,29 @@
 <td style="text-align: left;"><strong>10 kΩ, gain 2</strong> (same footprint)</td>
 <td style="text-align: left;">With the real photocell the gain of 4.3 hit the top of the range in normal room light</td>
 </tr>
+<tr>
+<td style="text-align: left;">Curiosity Nano U1</td>
+<td style="text-align: left;">Plugged into the two 1×28 sockets on the board</td>
+<td style="text-align: left;">In the final team system: <strong>on a breadboard next to the board, connected with jumper wires</strong></td>
+<td style="text-align: left;">With the Nano in the sockets some pins did not make reliable contact. On wires every connection is solid</td>
+</tr>
+<tr>
+<td style="text-align: left;">Four signals</td>
+<td style="text-align: left;">TEMP_ADC on RA0, BTN on RD7, TEMP_ALERT on RD1, LIGHT_ALERT on RD2</td>
+<td style="text-align: left;"><strong>TEMP_ADC on RA4, BTN on RA5, TEMP_ALERT on RF2, LIGHT_ALERT on RF3</strong></td>
+<td style="text-align: left;">Moved while rewiring the Nano with jumper wires. The firmware uses the new pins. The copper traces to the old socket pins are still there, they are just not used</td>
+</tr>
+<tr>
+<td style="text-align: left;">Power in the final system</td>
+<td style="text-align: left;">9 V adapter → fuse → L7805 → 5 V rail</td>
+<td style="text-align: left;"><strong>USB cable of the Nano, 3.3 V.</strong> The Nano's regulator feeds the board, the adapter is unplugged</td>
+<td style="text-align: left;">Team 102 uses 3.3 V logic for every board-to-board signal. The adapter and regulator were tested at the hardware check-off and work</td>
+</tr>
 </tbody>
 </table>
-<p>Everything else is built as drawn: the Curiosity Nano plugs into its two 1×28 sockets, the MCP6004 sits in its DIP socket, and the fuse sits in its clips.</p>
-<p><strong>What a revision 2 would change:</strong> rotate J2 by 180° so the plug opening points off the top edge of the board, and print 10 kΩ for R5. No other change is needed.</p>
-<p><strong>How it was checked:</strong> before the Nano and the op-amp were plugged in, I checked that +5 V and Earth were not shorted and that the regulator gives 5 V at TP2. The board then went through the hardware check-off: regulated power, programming the Nano over USB, the ribbon cable pins, and both sensor channels before and after the amplifier. The program used for this is on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page.</p>
+<p>Everything else is built as drawn: the MCP6004 sits in its DIP socket, the fuse sits in its clips, and every other part is soldered where the silkscreen shows it.</p>
+<p><strong>What I would change on a next board</strong> is on its own page: <a href="../../08-Hardware-V2.0/hardware-v2/">Hardware V2.0</a>.</p>
+<p><strong>How it was checked:</strong> before the Nano and the op-amp were plugged in, I checked that +5 V and Earth were not shorted and that the regulator gives 5 V at TP2. The board then went through the hardware check-off: regulated power, programming the Nano over USB, the ribbon cable pins, and both sensor channels before and after the amplifier. After the check-off the board was connected to the team hub through the ribbon cable with the wiring in Table 6. The final program is on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page.</p>
 <h2 id="sources-i-used">Sources I used</h2>
 <ul>
 <li><a href="https://embedded-systems-design.bitbucket.io/304/individual-assignments/pcb-design/">Individual – Subsystem PCB Design assignment</a> and the <a href="https://embedded-systems-design.github.io/pcb-design-checklist/">PCB design checklist</a></li>
@@ -1628,7 +1798,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1640,8 +1810,8 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

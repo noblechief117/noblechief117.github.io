@@ -1,0 +1,1506 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+
+<meta name="robots" content="nofollow">
+
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://noblechief117.github.io/08-Hardware-V2.0/hardware-v2/">
+      
+      
+        <link rel="prev" href="../../07-Microcontroller-Code/microcontroller-code/">
+      
+      
+        <link rel="next" href="../../09-Resources/resources/">
+      
+      
+      <link rel="icon" href="../../static/logo304.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+            
+
+    
+
+    
+      
+        <title>Hardware V2.0 - EGR 304 Sam Kholmuminov Data Sheet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hardware-v20" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EGR 304 Sam Kholmuminov Data Sheet" class="md-header__button md-logo" aria-label="EGR 304 Sam Kholmuminov Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EGR 304 Sam Kholmuminov Data Sheet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hardware V2.0
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/noblechief117/noblechief117.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Welcome
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-Block-Diagram/06-block-diagram/" class="md-tabs__link">
+          
+  
+    
+  
+  01 Block Diagram
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-Component-Selection/Component-Selection/" class="md-tabs__link">
+          
+  
+    
+  
+  02 Component Selection
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03-BOM/BOM/" class="md-tabs__link">
+          
+  
+    
+  
+  03 BOM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-Schematic/schematic/" class="md-tabs__link">
+          
+  
+    
+  
+  04 Schematic
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-Power-Budget/Power-Budget/" class="md-tabs__link">
+          
+  
+    
+  
+  05 Power Budget
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../06-PCB-Design/pcb-design/" class="md-tabs__link">
+          
+  
+    
+  
+  06 PCB Design
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-tabs__link">
+          
+  
+    
+  
+  07 Microcontroller Code
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Appendix/" class="md-tabs__link">
+          
+  
+    
+  
+  Appendix
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EGR 304 Sam Kholmuminov Data Sheet" class="md-nav__button md-logo" aria-label="EGR 304 Sam Kholmuminov Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    EGR 304 Sam Kholmuminov Data Sheet
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/noblechief117/noblechief117.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Welcome
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../01-Block-Diagram/06-block-diagram/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    01 Block Diagram
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../02-Component-Selection/Component-Selection/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    02 Component Selection
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../03-BOM/BOM/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    03 BOM
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../04-Schematic/schematic/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    04 Schematic
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../05-Power-Budget/Power-Budget/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    05 Power Budget
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../06-PCB-Design/pcb-design/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    06 PCB Design
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 Microcontroller Code
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            08 Hardware V2.0
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Hardware V2.0
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Hardware V2.0
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-this-page-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this page is
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-schematic-this-discussion-is-based-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      The schematic this discussion is based on
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-the-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of the changes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-power-input-schematic-section-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Power input (schematic section 1)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-microcontroller-connections-schematic-section-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Microcontroller connections (schematic section 2)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ribbon-cable-to-the-hub-schematic-section-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Ribbon cable to the hub (schematic section 3)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-light-sensor-range-schematic-section-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Light sensor range (schematic section 5)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-changes-on-the-pcb-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Changes on the PCB only
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-the-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      What stays the same
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-i-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sources I used
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../Appendix/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Appendix
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-this-page-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this page is
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-schematic-this-discussion-is-based-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      The schematic this discussion is based on
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-the-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary of the changes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-power-input-schematic-section-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Power input (schematic section 1)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-microcontroller-connections-schematic-section-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Microcontroller connections (schematic section 2)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ribbon-cable-to-the-hub-schematic-section-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Ribbon cable to the hub (schematic section 3)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-light-sensor-range-schematic-section-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Light sensor range (schematic section 5)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-changes-on-the-pcb-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Changes on the PCB only
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-the-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      What stays the same
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-i-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sources I used
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/noblechief117/noblechief117.github.io/edit/main/docs/08-Hardware-V2.0/hardware-v2.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-2m10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1 2.1 2.1Z"></path></svg>
+    </a>
+  
+  
+
+
+<h1 id="hardware-v20">Hardware V2.0</h1>
+<p><strong>Name:</strong> Sam Kholmuminov<br>
+<strong>Team:</strong> Team 102 – Project Aurora<br>
+<strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
+<strong>Based on:</strong> schematic revision 6 (final) and PCB revision 1 (as manufactured)<br>
+<strong>Last updated:</strong> December 7, 2026</p>
+<h2 id="what-this-page-is">What this page is</h2>
+<p>My board works: it measures the temperature and the light in the storage area and sends its warnings to the team hub. But building it, testing it and connecting it to the other boards showed me several things I would do differently. This page lists what I would change in a <strong>Version 2.0</strong> of the hardware and why. Every change points to the part of the schematic it belongs to.</p>
+<p>The first version is described on the <a href="../../04-Schematic/schematic/">Schematics</a> and <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> pages.</p>
+<h2 id="the-schematic-this-discussion-is-based-on">The schematic this discussion is based on</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../04-Schematic/images/Storage_Environment_Board_SK_schematic.png" data-desc-position="bottom"><img alt="Full schematic of the Storage Environment board, revision 6" src="../../04-Schematic/images/Storage_Environment_Board_SK_schematic.png"></a>
+<strong>Figure 1:</strong> The final schematic of version 1 (revision 6). The numbers of the boxes (1 to 8) are the section numbers I use below. A <a href="../../04-Schematic/files/Storage_Environment_Board_SK_schematic.pdf">high-resolution PDF</a> is on the Schematics page.</p>
+<h2 id="summary-of-the-changes">Summary of the changes</h2>
+<p><em>Table 1: What I would change in Version 2.0</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Schematic section</th>
+<th style="text-align: left;">Problem in version 1</th>
+<th style="text-align: left;">Change in version 2.0</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1 – Power input</td>
+<td style="text-align: left;">The board makes 5 V, but the team's signals are 3.3 V, so the final system could not use my regulator</td>
+<td style="text-align: left;">Replace the 5 V regulator with a <strong>3.3 V regulator</strong></td>
+<td style="text-align: left;">The board can then run from its own adapter and still match the team's logic level</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">1 – Power input</td>
+<td style="text-align: left;">The barrel jack footprint faces into the board, so the jack hangs on two wires</td>
+<td style="text-align: left;"><strong>Turn J2 around</strong> so the plug opening is at the board edge</td>
+<td style="text-align: left;">A plug can go in and the jack is held by the board, not by wires</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1 – Power input</td>
+<td style="text-align: left;">Nothing protects the board if + and − of the supply are swapped</td>
+<td style="text-align: left;">Add a <strong>Schottky diode</strong> in series after the fuse</td>
+<td style="text-align: left;">A wrong adapter or a wiring mistake cannot damage the regulator</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">2 – Microcontroller</td>
+<td style="text-align: left;">The Nano did not make reliable contact in its sockets, so it ended up on jumper wires</td>
+<td style="text-align: left;"><strong>Soldered pin headers, machined sockets and test pads</strong> on the used pins</td>
+<td style="text-align: left;">No loose wires in the final product</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">2 – Microcontroller</td>
+<td style="text-align: left;">Four signals are on different pins on the sheet and in the final build</td>
+<td style="text-align: left;"><strong>Draw and route the final pin map</strong> (RA4, RA5, RF2, RF3)</td>
+<td style="text-align: left;">Schematic, PCB and code agree again</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">2 – Microcontroller</td>
+<td style="text-align: left;">Two separate jumpers choose the power source and can be set wrong</td>
+<td style="text-align: left;"><strong>One slide switch</strong> "USB / ADAPTER"</td>
+<td style="text-align: left;">Two regulators can never drive the rail at the same time</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">3 – Ribbon cable</td>
+<td style="text-align: left;">The digital outputs go straight from the PIC to the cable, and they can only be measured on the connector pins</td>
+<td style="text-align: left;"><strong>Series resistors and test points</strong> on every ribbon signal; unused UART nets removed</td>
+<td style="text-align: left;">Protection against shorts, and easier testing</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">5 – Light sensor</td>
+<td style="text-align: left;">The light signal hits the top of its range in strong light</td>
+<td style="text-align: left;"><strong>Adjustable gain</strong> (trimmer for R5)</td>
+<td style="text-align: left;">The range can be set for the real place the board sits in</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">PCB only</td>
+<td style="text-align: left;">No mounting holes; sensors fixed on the board; no pin numbers at J1</td>
+<td style="text-align: left;"><strong>Mounting holes, sensor headers, better silkscreen</strong></td>
+<td style="text-align: left;">The board can be fixed inside the product and is harder to connect wrong</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-power-input-schematic-section-1">1. Power input (schematic section 1)</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_v2_power_input.png" data-desc-position="bottom"><img alt="Schematic section 1: power input and 5 V linear regulator" src="../images/Storage_Environment_Board_SK_v2_power_input.png"></a>
+<strong>Figure 2:</strong> Section 1 of the schematic: barrel jack J2, fuse F1, regulator U2 and the power LED D1.</p>
+<p><strong>Change 1: a 3.3 V rail instead of 5 V.</strong> This is the most important change. I designed the board around a 5 V rail made by U2 (L7805CV). But the team's rule is that all signals between the boards use 3.3 V logic. A PIC on a 5 V supply sends 5 V highs, so my 5 V rail did not fit the team system. In the final system I solved it without new parts: I unplugged the adapter and ran the whole board from the Nano's USB regulator at 3.3 V. That works, but it means the jack, the fuse and the regulator in Figure 2 are not used in the final product, and the board needs a USB cable.</p>
+<p>In version 2.0 I would replace U2 with a 3.3 V regulator in the same TO-220 package, for example the ST LD1117V33:</p>
+<ul>
+<li>It gives 3.3 V at up to 800 mA; the board needs about 65 mA.</li>
+<li>From a 9 V adapter it turns (9 V − 3.3 V) × 0.065 A = 0.37 W into heat. That is about a 19 °C rise for a bare TO-220 package, so it still needs no heat sink.</li>
+<li>Its pin order is different from the L7805 (ground, output, input instead of input, ground, output), so the footprint has to be drawn again and not just renamed. Its datasheet also asks for a 10 µF capacitor on the output, so C2 would change from 0.1 µF to 10 µF.</li>
+<li>Nothing else has to change. The PIC and the MCP6004 op-amp both work at 3.3 V, and both sensor dividers compare a resistor with a resistor, so their readings do not depend on the supply voltage. The final system already proved this, because it ran at 3.3 V.</li>
+<li>The LED resistors would get smaller so the LEDs stay bright: R10 and R11 from 330 Ω to 150 Ω, which gives (3.3 V − 2 V) / 150 Ω ≈ 9 mA, and R1 from 1 kΩ to 470 Ω.</li>
+<li>The rail name on the sheet would change from +5V to +3V3.</li>
+</ul>
+<p><strong>Change 2: turn the barrel jack around.</strong> On the PCB the footprint of J2 is placed the wrong way: the plug opening points into the board, and R1 and D1 sit right in front of it, so a plug cannot go in. I could not simply turn the part around, because that would swap + and −. So on my board the jack hangs on two short wires (see the photos on the <a href="../../06-PCB-Design/pcb-design/#photos-of-the-real-board">PCB Design</a> page). In version 2.0 the footprint is rotated by 180° and moved to the board edge. Before ordering I would also print the layout 1:1 on paper and put every real connector on it with its plug in. With the jack and its plug on the paper, a mistake like this is easy to see.</p>
+<p><strong>Change 3: reverse-polarity protection.</strong> In Figure 2 the 9 V goes from J2 through the fuse straight into C3 and U2. If the supply is ever connected backwards, the electrolytic capacitor C3 and the regulator see −9 V. The fuse does not help against that. This became a real risk on my board, because I had to wire + and − to the jack by hand. In version 2.0 a Schottky diode (for example a 1N5819, 40 V, 1 A) sits between F1 and the VIN net. It costs about 0.4 V, which does not matter with 9 V in and 3.3 V out, and a backwards supply then simply does nothing.</p>
+<h2 id="2-microcontroller-connections-schematic-section-2">2. Microcontroller connections (schematic section 2)</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_v2_nano.png" data-desc-position="bottom"><img alt="Schematic section 2: Curiosity Nano with the power jumpers JP1 and JP2" src="../images/Storage_Environment_Board_SK_v2_nano.png"></a>
+<strong>Figure 3:</strong> Section 2 of the schematic: the Curiosity Nano U1 with its net names, and the two power jumpers JP1 and JP2 in the top right corner.</p>
+<p><strong>Change 4: a solid connection for the Nano.</strong> The Nano plugs into two 28-pin sockets. On my board, somewhere between the Nano, its pin headers and the sockets, some pins did not make reliable contact, and some signals did not get through. I fixed it by putting the Nano on a breadboard next to the board and connecting it with jumper wires. That is fine on a lab bench, but jumper wires can pull out, and our product requirement M1 says that electrical connections need to stay connected during normal use. In version 2.0 I would solder the pin headers to the Nano, use machined (round-pin) sockets, which grip each pin much harder, and put a small test pad next to every Nano pin the board uses. With the pads a meter can check each connection from the Nano pin to the pad in a few seconds.</p>
+<p><strong>Change 5: draw the final pin map.</strong> Figure 3 shows TEMP_ADC on RA0, BTN on RD7, TEMP_ALERT on RD1 and LIGHT_ALERT on RD2. In the final build these four signals are on RA4, RA5, RF2 and RF3. Version 1 handles this with a table on the Schematics page, but a schematic that does not match the real wiring is a trap for the next person who works on the board. In version 2.0 the sheet, the copper and the code would all use the final pins, so the final program runs with the Nano plugged straight into the board.</p>
+<p><strong>Change 6: one switch instead of two jumpers.</strong> In Figure 3, JP1 connects my rail to the Nano's VTG pin, and JP2 connects VOFF to ground, which turns the Nano's own regulator off. For adapter power both must be on. For USB power JP2 must be off and the adapter must be unplugged. If JP2 is off while the adapter is plugged in, two regulators drive the same rail. Nothing on the board stops that, and the rule is not printed anywhere. In version 2.0 one two-pole slide switch marked "USB / ADAPTER" replaces both jumpers: in the ADAPTER position it grounds VOFF and connects the regulator output to the rail; in the USB position it opens both. The Nano's VTG pin stays connected to the rail all the time. One movement changes both things, so a wrong combination is not possible.</p>
+<h2 id="3-ribbon-cable-to-the-hub-schematic-section-3">3. Ribbon cable to the hub (schematic section 3)</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_v2_ribbon.png" data-desc-position="bottom"><img alt="Schematic section 3: team ribbon cable connector J1" src="../images/Storage_Environment_Board_SK_v2_ribbon.png"></a>
+<strong>Figure 4:</strong> Section 3 of the schematic: the 2×4 ribbon cable connector J1 and its eight nets.</p>
+<p><strong>Change 7: protect and expose the ribbon signals.</strong> In Figure 4, TEMP_ALERT, LIGHT_ALERT and HEARTBEAT_D go directly from PIC pins to J1. Only TEMP_LEVEL has a series resistor (R9, section 7). The ribbon cable is the one place where my board meets wiring that I do not control. If a pin is shorted there, the PIC pin takes the full current. In version 2.0 each of the three digital outputs gets a 330 Ω series resistor. A short is then limited to 3.3 V / 330 Ω = 10 mA. The hub reads these lines with 100 kΩ pull-down resistors, so the 330 Ω changes the voltage it sees by less than 1 %.</p>
+<p>I would also add a labelled test point for each of the four signals. At the hardware check-off and again during team integration I had to measure them on the pins of J1, which are only 2.54 mm apart, so a meter probe slips easily from one pin to the next.</p>
+<p>Last, the two UART nets on pins 1 and 4 would be removed. The team does not use them, so in version 2.0 pins 1, 4 and 7 are simply spare pins that go to the spare header.</p>
+<h2 id="4-light-sensor-range-schematic-section-5">4. Light sensor range (schematic section 5)</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/Storage_Environment_Board_SK_v2_light_sensor.png" data-desc-position="bottom"><img alt="Schematic section 5: photocell, buffer, gain stage and low-pass filter" src="../images/Storage_Environment_Board_SK_v2_light_sensor.png"></a>
+<strong>Figure 5:</strong> Section 5 of the schematic: photocell R2 with R3, buffer U3A, gain stage U3B with R4 and R5, and the filter R6/C5.</p>
+<p><strong>Change 8: adjustable gain.</strong> The gain of U3B is 1 + R5/R4. I first built it with R5 = 33 kΩ (gain 4.3). In normal room light the output was already at the top of its range, so the PIC could not tell room light from bright light. I changed R5 to 10 kΩ (gain 2), which fixed room light, but directly under the bright lab lights the signal still reaches the top. With a gain of 2 that happens whenever the photocell drops below the value of R3, 3.3 kΩ.</p>
+<p>The right gain depends on where the board ends up: inside a closed storage box it is dark most of the time, on an open shelf it is not. I can only find it by trying. So in version 2.0 R5 becomes a 20 kΩ trimmer, which sets the gain anywhere from 1 to 3 with a screwdriver, with no soldering. The LIGHT_ALERT limit of 2.5 V can then be put in the middle of the range for the real enclosure. This is what requirement SW7 needs: a warning when the storage conditions are outside the selected safe range, and not a signal that is stuck at its limit.</p>
+<h2 id="5-changes-on-the-pcb-only">5. Changes on the PCB only</h2>
+<p>These three changes do not alter the circuit, but they belong to a version 2.0 of the hardware:</p>
+<ul>
+<li><strong>Mounting holes.</strong> The board has no holes for screws, so it cannot be fixed inside the product. Four 3 mm holes in the corners would hold it in place, which also helps requirement M1.</li>
+<li><strong>Sensors on headers.</strong> The photocell and the thermistor are soldered to the edge of the board, so the whole 96 mm × 90 mm board has to sit where the temperature and the light are measured. With a 2-pin header for each sensor, the two small sensors could sit inside the storage area on short cables and the board could sit next to the hub.</li>
+<li><strong>Better silkscreen.</strong> I would print the pin numbers next to J1, the signal name next to each test point, and the meaning of the two switch positions. While wiring the board to the hub I had to look up the pin order of the 2×4 connector more than once.</li>
+</ul>
+<h2 id="what-stays-the-same">What stays the same</h2>
+<p>The sensor circuits themselves worked well and would not change: the 10 kΩ thermistor with its 10 kΩ divider, the buffers, the two low-pass filters, the MCP6004 op-amp, the DAC buffer with R9, the fuse, the debug LEDs and the pushbutton. The Curiosity Nano, the ribbon connector and the through-hole parts also stay, so version 2.0 can be built and tested with the same tools and the same program.</p>
+<h2 id="sources-i-used">Sources I used</h2>
+<ul>
+<li>My <a href="../../04-Schematic/schematic/">Schematics</a>, <a href="../../06-PCB-Design/pcb-design/">PCB Design</a>, <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> and <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> pages</li>
+<li>Team 102 product requirements (SW7, M1) and the team block diagram and message structure (3.3 V active-high signals, 100 kΩ pull-downs on the hub inputs), on our <a href="https://asu-egr304-2026-f-102.github.io/">team report</a></li>
+<li><a href="https://www.st.com/resource/en/datasheet/ld1117.pdf">ST LD1117 datasheet</a>: fixed 3.3 V version, pin order, output capacitor</li>
+<li><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/UserGuides/PIC18F57Q43-Curiosity-Nano-HW-UserGuide-DS40002186B.pdf">PIC18F57Q43 Curiosity Nano Hardware User Guide</a>: VTG and VOFF, external supply</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../../07-Microcontroller-Code/microcontroller-code/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Microcontroller Code">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Microcontroller Code
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../09-Resources/resources/" class="md-footer__link md-footer__link--next" aria-label="Next: Resources">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Resources
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

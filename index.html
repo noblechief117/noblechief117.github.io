@@ -359,6 +359,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="Appendix/" class="md-tabs__link">
           
   
@@ -500,6 +540,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-find-things" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where to find things
+    </span>
+  </a>
   
 </li>
       
@@ -843,15 +892,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -946,6 +1079,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#where-to-find-things" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where to find things
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -977,31 +1119,66 @@ as part of<br>
 <font size="8"> Project Aurora</font><br>
 for<br>
 <font size="5"> Team 102 </font><br><p></p>
-<p><strong>Submission: September, 2, 2026</strong>
+<p><strong>Final report: December 2026</strong>
 </p></center><p></p>
 <h2 id="introduction">Introduction</h2>
-<ul>
-<li>This individual datasheet documents my design process, technical work, calculations, testing, and contributions to Project Aurora for EGR 304. It explains how my individual work supports Team 102's embedded-systems project.</li>
-</ul>
+<p>This individual datasheet documents my design process, technical work, calculations, testing, and contributions to Project Aurora for EGR 304. It explains how my individual work supports Team 102's embedded-systems project. Everything on this site describes the board as I finally built and tested it.</p>
 <h3 id="project-summary">Project Summary</h3>
-<ul>
-<li>This needs to be updated to reflect <ins>your version</ins> of the team project, so when shared not via the team's report, the reader gets an idea of the direction of the project and how your work will contribute to the overall success.</li>
-<li>Add context that ties into the link to your <a href="https://embedded-systems-design.github.io/EGR304TeamTemplate/">team report.</a></li>
-</ul>
+<p>Project Aurora is a smart medication storage device. It helps a person take the right medication at the right time: it reminds the user with sound and light, notices when the medication is taken out and when the cap is opened, and watches the conditions the medication is stored in. The system is built from four circuit boards, one per teammate, each around a PIC18F57Q43 Curiosity Nano. The boards are connected in a hub-and-spoke layout with 8-wire ribbon cables: the Reminder &amp; Alerts board is the hub, and the three sensing boards (weight, cap/lid, and storage environment) each have their own cable to it.</p>
+<p>The full project is described in our <a href="https://asu-egr304-2026-f-102.github.io/">team report</a>.</p>
 <h3 id="my-contribution">My Contribution</h3>
-<ul>
-<li>This needs to be updated to reflect a team introduction</li>
-<li>Content should also help an unfamiliar reader navigate to areas of interest. Information like:</li>
-</ul>
-<p>To review the details of the material used to build my subsystem, see the <a href="03-BOM/BOM/">Bill of Materials</a> section of this datasheet.</p>
-<p>For all the sections
-- <a href="01-Block-Diagram/06-block-diagram/">Block Diagram</a> — the blocks of my board as built, the signals between them and the ribbon cable pins
-- <a href="02-Component-Selection/Component-Selection/">Component Selection</a> — the parts I compared for every block of my Storage Environment board, which ones I picked and why, plus the shopping list
-- <a href="03-BOM/BOM/">Bill of Materials</a> — every part on the board (all 40 reference designators), where each one comes from, what it costs, and the Digi-Key order
-- <a href="04-Schematic/schematic/">Schematics</a> — the full KiCad schematic of my Storage Environment board (revision 5, as built), explained section by section, with the PDF to download
-- <a href="06-PCB-Design/pcb-design/">PCB Design</a> — the printed circuit board as manufactured: top and bottom copper images, the design rules, my footprint library, the Gerber files and the KiCad project to download, and what changed when I built it
-- <a href="07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> — the program that runs on the PIC of my board (the zipped MPLAB X project), what it does and how I used it to check the board
-- <a href="05-Power-Budget/Power-Budget/">Power Budget</a> — how much current the board needs and whether the regulator and wall adapter can supply it</p>
+<p>I designed, built and programmed the <strong>Storage Environment board</strong> (Board D). It measures the temperature and the light inside the storage area with a thermistor and a photocell, cleans up both signals with an op-amp, reads them with the PIC, and tells the hub when the storage conditions are outside the safe range. This is the board that answers the team requirement "the device should measure temperature and light conditions and warn the user when the storage conditions are outside the selected safe range".</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="06-PCB-Design/images/Storage_Environment_Board_SK_photo_final_top.jpg" data-desc-position="bottom"><img alt="My finished Storage Environment board" src="06-PCB-Design/images/Storage_Environment_Board_SK_photo_final_top.jpg"></a>
+<strong>Figure 1:</strong> My finished Storage Environment board.</p>
+<p><em>Table 1: The board in short</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Final design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sensors</td>
+<td style="text-align: left;">10 kΩ NTC thermistor (temperature) and CdS photocell (light)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Signal conditioning</td>
+<td style="text-align: left;">MCP6004 quad op-amp: buffers, a gain-of-2 stage for the light signal, low-pass filters</td>
+</tr>
+<tr>
+<td style="text-align: left;">Microcontroller</td>
+<td style="text-align: left;">PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td style="text-align: left;">Signals to the hub (ribbon cable)</td>
+<td style="text-align: left;">TEMP_ALERT (pin 2), LIGHT_ALERT (pin 3), HEARTBEAT_D (pin 5), TEMP_LEVEL (pin 6), ground (pin 8)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alert rules</td>
+<td style="text-align: left;">TEMP_ALERT above 27 °C; LIGHT_ALERT when the light signal is above 2.5 V</td>
+</tr>
+<tr>
+<td style="text-align: left;">Power</td>
+<td style="text-align: left;">Designed for a 9 V wall adapter and a 5 V linear regulator; the final system ran from the Curiosity Nano's USB supply at 3.3 V, the team's logic level</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-to-find-things">Where to find things</h2>
+<p>The pages are in the order the work was done. Each one opens from the tabs at the top of the site.</p>
+<ol>
+<li><a href="01-Block-Diagram/06-block-diagram/">Block Diagram</a> — the blocks of my board, the signals between them, the ribbon cable pins, and how each block helps meet the team's product requirements</li>
+<li><a href="02-Component-Selection/Component-Selection/">Component Selection</a> — the parts I compared for every block, which ones I picked and why, the final major components, and the microcontroller configuration and pin table</li>
+<li><a href="03-BOM/BOM/">Bill of Materials</a> — every part on the board, where each one comes from and what it costs</li>
+<li><a href="04-Schematic/schematic/">Schematics</a> — the full KiCad schematic (revision 6, as built) with the image, the PDF and the ECAD project to download</li>
+<li><a href="05-Power-Budget/Power-Budget/">Power Budget</a> — how much current the board needs, and what I concluded from it</li>
+<li><a href="06-PCB-Design/pcb-design/">PCB Design</a> — photos of the bare and the finished board, the layout images from KiCad, the Gerber files and the KiCad project</li>
+<li><a href="07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> — the final program that runs on the PIC, what it does and how to check the board with it</li>
+<li><a href="08-Hardware-V2.0/hardware-v2/">Hardware V2.0</a> — what I would change in a second version of the hardware, and why</li>
+<li><a href="09-Resources/resources/">Resources</a> — the final MPLAB X code project and every other file to download, in one place</li>
+<li><a href="Appendix/">Appendix</a> — the full source code listing</li>
+</ol>
 
 
 
@@ -1064,7 +1241,7 @@ for<br>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1076,8 +1253,8 @@ for<br>
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

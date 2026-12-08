@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2.0
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -601,9 +641,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#major-components-on-my-board" class="md-nav__link">
+  <a href="#final-major-components" class="md-nav__link">
     <span class="md-ellipsis">
-      Major components on my board
+      Final major components
     </span>
   </a>
   
@@ -664,9 +704,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-table" class="md-nav__link">
+  <a href="#microcontroller-configuration-and-pin-table-final" class="md-nav__link">
     <span class="md-ellipsis">
-      Pin table
+      Microcontroller configuration and pin table (final)
     </span>
   </a>
   
@@ -946,15 +986,99 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2.0/hardware-v2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2.0
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1028,9 +1152,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#major-components-on-my-board" class="md-nav__link">
+  <a href="#final-major-components" class="md-nav__link">
     <span class="md-ellipsis">
-      Major components on my board
+      Final major components
     </span>
   </a>
   
@@ -1091,9 +1215,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-table" class="md-nav__link">
+  <a href="#microcontroller-configuration-and-pin-table-final" class="md-nav__link">
     <span class="md-ellipsis">
-      Pin table
+      Microcontroller configuration and pin table (final)
     </span>
   </a>
   
@@ -1144,9 +1268,10 @@
 <p><strong>Name:</strong> Sam Kholmuminov<br>
 <strong>Team:</strong> Team 102 – Project Aurora<br>
 <strong>Subsystem:</strong> Storage Environment (Board D: Temperature &amp; Light)<br>
-<strong>Last updated:</strong> October 13, 2026</p>
+<strong>Last updated:</strong> December 7, 2026 (final design)</p>
 <h2 id="what-this-page-is">What this page is</h2>
-<p>My board is the <strong>Storage Environment</strong> board in Project Aurora. It watches the temperature and the light level inside the storage area, cleans up the sensor signals with an op-amp, converts them with the ADC on the PIC18F57Q43 Curiosity Nano, and sends alerts to my teammates over the team's 8-wire ribbon cable.</p>
+<p>My board is the <strong>Storage Environment</strong> board in Project Aurora. It watches the temperature and the light level inside the storage area, cleans up the sensor signals with an op-amp, converts them with the ADC on the PIC18F57Q43 Curiosity Nano, and sends alerts to the team's hub board over the 8-wire ribbon cable.</p>
+<p>This is the final version of the page. The parts I chose in October are the parts on the finished board; nothing had to be replaced by a different part. What changed after building and testing is small and is marked where it applies: the gain of the light amplifier went from 4.3 to 2, the current estimate was redone in the course power budget template (about 52 mA, 65 mA with margin), and the pin table at the end shows the pins the final board really uses.</p>
 <p>For every major block in my <a href="../../01-Block-Diagram/06-block-diagram/">block diagram</a> I looked at at least three real parts, listed the good and bad points of each, and then picked one.</p>
 <p>How I chose (the rules I had to follow):</p>
 <ul>
@@ -1156,43 +1281,65 @@
 <li>My board needs a <strong>5 V linear regulator</strong>, a <strong>barrel jack</strong> for a 9 V wall adapter, and a <strong>removable fuse</strong>.</li>
 <li>No daughter boards or breakout boards.</li>
 </ul>
-<h2 id="major-components-on-my-board">Major components on my board</h2>
+<h2 id="final-major-components">Final major components</h2>
+<p><em>Table A: Major components of the final board (no passive parts)</em></p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Block in my block diagram</th>
-<th style="text-align: left;">Part type</th>
-<th style="text-align: left;">Why it is "major"</th>
+<th style="text-align: left;">Final part</th>
+<th style="text-align: left;">Manufacturer and part number</th>
+<th style="text-align: left;">Why this part</th>
+<th style="text-align: left;">Product requirement it serves</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">Light sensor</td>
-<td style="text-align: left;">Resistive light sensor + amplifier</td>
-<td style="text-align: left;">Sensor (the main analog sensor of my subsystem)</td>
+<td style="text-align: left;">CdS photocell (light-dependent resistor)</td>
+<td style="text-align: left;">Advanced Photonix NSL-19M51</td>
+<td style="text-align: left;">Largest signal with the simplest circuit; a divider and a small gain are enough</td>
+<td style="text-align: left;">SW7: measures the light in the storage area</td>
 </tr>
 <tr>
 <td style="text-align: left;">Temperature sensor</td>
-<td style="text-align: left;">Resistive temperature sensor + buffer</td>
-<td style="text-align: left;">Sensor</td>
+<td style="text-align: left;">10 kΩ NTC thermistor</td>
+<td style="text-align: left;">TDK B57164K0103J000</td>
+<td style="text-align: left;">About 58 mV per °C from a plain divider, so no gain stage is needed</td>
+<td style="text-align: left;">SW7: measures the temperature in the storage area</td>
 </tr>
 <tr>
 <td style="text-align: left;">Signal conditioning</td>
-<td style="text-align: left;">Op-amp IC</td>
-<td style="text-align: left;">Integrated circuit on the board</td>
+<td style="text-align: left;">Quad rail-to-rail op-amp, 14-pin DIP</td>
+<td style="text-align: left;">Microchip MCP6004-I/P</td>
+<td style="text-align: left;">Four amplifiers in one chip, outputs reach both supply rails, works from 1.8 V to 6 V</td>
+<td style="text-align: left;">SW7: clean, full-range signals for a reliable warning</td>
+</tr>
+<tr>
+<td style="text-align: left;">Microcontroller</td>
+<td style="text-align: left;">PIC18F57Q43 Curiosity Nano</td>
+<td style="text-align: left;">Microchip DM164150</td>
+<td style="text-align: left;">Required by the course; has the 12-bit ADC and the DAC the board needs</td>
+<td style="text-align: left;">SW7, SW8: reads the sensors and decides on the board itself; UX4: heartbeat to the hub</td>
 </tr>
 <tr>
 <td style="text-align: left;">5 V regulator</td>
-<td style="text-align: left;">Linear regulator IC</td>
-<td style="text-align: left;">Power</td>
+<td style="text-align: left;">5 V linear regulator, TO-220</td>
+<td style="text-align: left;">STMicroelectronics L7805CV</td>
+<td style="text-align: left;">More than 20 times the current the board needs, stays cool without a heat sink</td>
+<td style="text-align: left;">M4: a power system that passes the basic check</td>
 </tr>
 <tr>
 <td style="text-align: left;">External power</td>
-<td style="text-align: left;">9 V wall adapter</td>
-<td style="text-align: left;">Power source</td>
+<td style="text-align: left;">9 V, 670 mA regulated wall adapter</td>
+<td style="text-align: left;">Bel Power Solutions SWI6-9-N-P5</td>
+<td style="text-align: left;">A storage monitor runs all day, so a wall supply and not a battery</td>
+<td style="text-align: left;">SW7: monitoring that never runs out</td>
 </tr>
 </tbody>
 </table>
+<p>The requirement numbers are from the Product Requirements page of our <a href="https://asu-egr304-2026-f-102.github.io/">team report</a>. The main one for my board is <strong>SW7</strong>: <em>"The device should measure temperature and light conditions and warn the user when the storage conditions are outside the selected safe range."</em> The sections below show the options I compared for each block and how I decided.</p>
+<p>In the final system the board was powered from the Curiosity Nano's USB supply at 3.3 V, because the team's boards use 3.3 V signals. All the parts above work at 3.3 V: the op-amp is rated from 1.8 V, the PIC from 1.8 V, and both sensors are plain resistors.</p>
 <hr>
 <h2 id="1-light-sensor-storage-environment-subsystem-light-sensing">1. Light sensor — <strong>Storage Environment subsystem (light sensing)</strong></h2>
 <p><strong>What it has to do:</strong> tell the difference between "lights off / box closed" and "lights on / box open" inside the storage area, and give the PIC a smooth analog voltage it can read with its ADC. The light changes slowly (someone opens a door), so speed is not important.</p>
@@ -1224,7 +1371,7 @@
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1, the NSL-19M51 CdS photocell.</p>
-<p><strong>Rationale:</strong> My job is a simple one: "is the storage area lit or dark, and roughly how bright is it." The photocell gives the biggest signal with the simplest circuit. In the dark its resistance is in the megaohms; under room light it drops to tens of kilohms. That means the divider output (photocell from 5 V, 3.3 kΩ to ground) moves by volts, not millivolts, so the op-amp stage only needs a small gain (about 4) to spread the interesting part of the range across the full 0–5 V ADC input. The photodiode (Option 2) is the more precise sensor, but it would force me to build a transimpedance amplifier with a megaohm feedback resistor, and a circuit like that is sensitive to board leakage, noise and layout mistakes, which is a real risk on a first PCB. The phototransistor (Option 3) is a good middle ground, but its 6 V rating leaves no margin on a 5 V rail and its part-to-part spread is large, so I would have to calibrate every board anyway. The photocell is also the part I already breadboarded and drew in my Sensor Design schematic, so choosing it keeps my schematic, symbol library and footprint library unchanged.</p>
+<p><strong>Rationale:</strong> My job is a simple one: "is the storage area lit or dark, and roughly how bright is it." The photocell gives the biggest signal with the simplest circuit. In the dark its resistance is in the megaohms; under room light it drops to tens of kilohms. That means the divider output (photocell from 5 V, 3.3 kΩ to ground) moves by volts, not millivolts, so the op-amp stage only needs a small gain (2 on the final board; I first planned about 4, which turned out to be too much for normal room light) to spread the interesting part of the range across the full 0–5 V ADC input. The photodiode (Option 2) is the more precise sensor, but it would force me to build a transimpedance amplifier with a megaohm feedback resistor, and a circuit like that is sensitive to board leakage, noise and layout mistakes, which is a real risk on a first PCB. The phototransistor (Option 3) is a good middle ground, but its 6 V rating leaves no margin on a 5 V rail and its part-to-part spread is large, so I would have to calibrate every board anyway. The photocell is also the part I already breadboarded and drew in my Sensor Design schematic, so choosing it keeps my schematic, symbol library and footprint library unchanged.</p>
 <hr>
 <h2 id="2-temperature-sensor-storage-environment-subsystem-temperature-sensing">2. Temperature sensor — <strong>Storage Environment subsystem (temperature sensing)</strong></h2>
 <p><strong>What it has to do:</strong> report the temperature inside the storage area (roughly 0–50 °C) well enough to raise a temperature alert when it drifts out of range. One degree of accuracy is plenty.</p>
@@ -1256,7 +1403,7 @@
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1, the TDK B57164K0103J000 10 kΩ NTC thermistor.</p>
-<p><strong>Rationale:</strong> The thermistor wins on signal size and on price. With a plain 10 kΩ divider on the 5 V rail, its output changes about 58 mV for every degree, which is almost six times more than the 10 mV per degree from the two IC sensors. That big swing means I do not need any gain for this channel, just one op-amp wired as a unity-gain buffer plus an RC low-pass filter, and the PIC's ADC still gets good resolution (about 0.02 °C per ADC step with the 12-bit ADC). The thermistor's non-linear curve is handled by the B-equation in software (B = 4300 K from the datasheet), which is a few lines of C. Its ±5 % tolerance gives roughly ±1–2 °C of error; that is fine for an alert that triggers when a storage area gets too warm or too cold, and I can calibrate the offset once against a thermometer. Because it is a plain resistor it also cannot be damaged by reversed power and does not need a supply pin or a bypass capacitor.</p>
+<p><strong>Rationale:</strong> The thermistor wins on signal size and on price. With a plain 10 kΩ divider on the 5 V rail, its output changes about 58 mV for every degree, which is almost six times more than the 10 mV per degree from the two IC sensors. That big swing means I do not need any gain for this channel, just one op-amp wired as a unity-gain buffer plus an RC low-pass filter, and the PIC's ADC still gets good resolution (about 0.02 °C per ADC step with the 12-bit ADC). The thermistor's non-linear curve is handled in software with the resistance table from the datasheet (B = 4300 K), which is a few lines of C. Its ±5 % tolerance gives roughly ±1–2 °C of error; that is fine for an alert that triggers when a storage area gets too warm or too cold, and I can calibrate the offset once against a thermometer. Because it is a plain resistor it also cannot be damaged by reversed power and does not need a supply pin or a bypass capacitor.</p>
 <hr>
 <h2 id="3-signal-conditioning-op-amp-storage-environment-subsystem-amplifier-for-both-sensors-and-the-dac-output-buffer">3. Signal-conditioning op-amp — <strong>Storage Environment subsystem (amplifier for both sensors and the DAC output buffer)</strong></h2>
 <p><strong>What it has to do:</strong> I need four op-amp sections: (A) a buffer for the photocell divider, (B) the gain stage for the light signal, (C) a buffer for the thermistor divider, and (D) a buffer for the PIC's DAC output that sends the analog temperature level signal to my teammates on ribbon-cable pin 6. All of them run from the single 5 V rail and must swing close to 0 V and 5 V so the PIC's ADC and my teammates' ADCs see the full range.</p>
@@ -1297,7 +1444,7 @@
 <hr>
 <h2 id="4-5-v-voltage-regulator-power">4. 5 V voltage regulator — <strong>Power</strong></h2>
 <p><strong>What it has to do:</strong> take 9 V (up to 12 V) from the barrel jack and make a clean 5 V rail for the Curiosity Nano, the op-amp, the sensors and the LEDs. The course requires a linear regulator, through-hole, that accepts 9–12 V in and gives 5 V out.</p>
-<p>How much current does my board need? Worst case, everything on: Curiosity Nano with the PIC running at full speed about 25 mA, three LEDs on at once about 30 mA, op-amp 0.4 mA, sensor dividers under 1 mA. That is about 60 mA; with the 25 % safety margin the course asks for, I plan for <strong>75 mA</strong>. The regulator will then dissipate (9 V − 5 V) × 0.075 A = 0.3 W from the 9 V adapter, or about 0.5 W if a 12 V adapter is used. A TO-220 package in free air rises roughly 50–65 °C per watt (datasheet junction-to-ambient figure), so that is a 15–35 °C rise and no heat sink is needed.</p>
+<p>How much current does my board need? Worst case, everything on: Curiosity Nano with the PIC running at full speed about 25 mA, three LEDs on at once about 23 mA, op-amp under 1 mA, sensor dividers and other small loads about 3 mA. That is about 52 mA; with the 25 % safety margin the course asks for, I plan for <strong>65 mA</strong> (the full list is on the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> page). The regulator then dissipates (9 V − 5 V) × 0.065 A = 0.26 W from the 9 V adapter, or about 0.45 W if a 12 V adapter is used. A TO-220 package in free air rises roughly 50–65 °C per watt (datasheet junction-to-ambient figure), so that is a 13–30 °C rise and no heat sink is needed.</p>
 <p><em>Table 4: Voltage regulator options</em></p>
 <table>
 <thead>
@@ -1310,7 +1457,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/l7805cv.jpg" data-desc-position="bottom"><img alt="" src="../images/l7805cv.jpg"></a><br><strong>Option 1.</strong><br>L7805CV 5 V linear regulator, TO-220<br>STMicroelectronics<br><strong>$1.08 each</strong><br><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964">Product page at Digi-Key</a> · <a href="https://www.st.com/resource/en/datasheet/l78.pdf">Datasheet</a></td>
-<td style="text-align: left;">* 1.5 A rating, about 20 times my 75 mA need, so it runs cool and I can add features later<br>* Accepts up to 35 V in, so 9 V or 12 V adapters both work with margin<br>* Built-in thermal shutdown and short-circuit protection<br>* Needs only two capacitors<br>* TO-220 tab can take a heat sink if ever needed</td>
+<td style="text-align: left;">* 1.5 A rating, more than 20 times my 65 mA need, so it runs cool and I can add features later<br>* Accepts up to 35 V in, so 9 V or 12 V adapters both work with margin<br>* Built-in thermal shutdown and short-circuit protection<br>* Needs only two capacitors<br>* TO-220 tab can take a heat sink if ever needed</td>
 <td style="text-align: left;">* Needs at least 7 V in (2 V dropout), so it could not run from a tired 9 V battery<br>* Wastes the extra voltage as heat (all linear regulators do)</td>
 </tr>
 <tr>
@@ -1321,12 +1468,12 @@
 <tr>
 <td style="text-align: left;"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/l78l05acz.jpg" data-desc-position="bottom"><img alt="" src="../images/l78l05acz.jpg"></a><br><strong>Option 3.</strong><br>L78L05ACZ 5 V linear regulator, TO-92<br>STMicroelectronics<br><strong>$0.27 each</strong><br><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/L78L05ACZ/634716">Product page at Digi-Key</a> · <a href="https://www.st.com/resource/en/datasheet/l78l.pdf">Datasheet</a></td>
 <td style="text-align: left;">* Least expensive and tiny<br>* Same protections as the L7805 and up to 30 V input</td>
-<td style="text-align: left;">* Only 100 mA maximum, so my 75 mA plan leaves almost no margin and any new feature would overload it<br>* TO-92 package has no tab and heats up fast: 0.3 W gives roughly a 50 °C rise with no way to add a heat sink</td>
+<td style="text-align: left;">* Only 100 mA maximum, so my 65 mA plan leaves little margin and any new feature would overload it<br>* TO-92 package has no tab and heats up fast: 0.26 W gives roughly a 50 °C rise with no way to add a heat sink</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1, the L7805CV.</p>
-<p><strong>Rationale:</strong> The L7805CV is the safe, boring choice, and for a power supply that is exactly what I want. It can deliver 20 times the current my board needs, so it never gets near its limit, and the TO-220 tab lets me bolt on a heat sink if I ever add a motor or a bigger load. Its 2 V dropout is not a problem because the course requires a 9 V (or 12 V) wall adapter, which always leaves at least 2 V of headroom; the low-dropout LM2940 would cost twice as much to solve a problem I do not have, and it is pickier about its output capacitor. The small L78L05 is tempting at 27 cents, but 100 mA is too close to my 75 mA plan, and the TO-92 package would run hot with nothing to cool it. The 7805 circuit is also the one shown in the course examples, so it is easy to review and debug.</p>
+<p><strong>Rationale:</strong> The L7805CV is the safe, boring choice, and for a power supply that is exactly what I want. It can deliver 20 times the current my board needs, so it never gets near its limit, and the TO-220 tab lets me bolt on a heat sink if I ever add a motor or a bigger load. Its 2 V dropout is not a problem because the course requires a 9 V (or 12 V) wall adapter, which always leaves at least 2 V of headroom; the low-dropout LM2940 would cost twice as much to solve a problem I do not have, and it is pickier about its output capacitor. The small L78L05 is tempting at 27 cents, but 100 mA is too close to my 65 mA plan, and the TO-92 package would run hot with nothing to cool it. The 7805 circuit is also the one shown in the course examples, so it is easy to review and debug.</p>
 <hr>
 <h2 id="5-external-power-source-power">5. External power source — <strong>Power</strong></h2>
 <p><strong>What it has to do:</strong> supply 9–12 V DC into the barrel jack, with enough current for the whole board, for as long as the device needs to run (a storage monitor should run all day, every day).</p>
@@ -1348,17 +1495,17 @@
 <tr>
 <td style="text-align: left;"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/swi6_9.jpg" data-desc-position="bottom"><img alt="" src="../images/swi6_9.jpg"></a><br><strong>Option 2.</strong><br>SWI6-12-N-P5 12 V, 600 mA regulated wall adapter, same plug<br>Bel Power Solutions (CUI)<br><strong>$15.21 each</strong><br><a href="https://www.digikey.com/en/products/detail/bel-power-solutions/SWI6-12-N-P5/5415068">Product page at Digi-Key</a> · <a href="https://belfuse.com/media/datasheets/products/power-supplies/SWI6-N.pdf">Datasheet</a></td>
 <td style="text-align: left;">* Also regulated and within the 9–12 V range the course allows<br>* Extra headroom if a teammate's board or a future actuator needs 12 V<br>* Slightly less expensive than the 9 V unit</td>
-<td style="text-align: left;">* The regulator must drop 7 V instead of 4 V, so it dissipates 70 % more heat for the same load (about 0.5 W at 75 mA)<br>* No benefit for my board, which only needs 5 V<br>* Would be a new purchase ($15.21 of the $60 budget)</td>
+<td style="text-align: left;">* The regulator must drop 7 V instead of 4 V, so it dissipates 75 % more heat for the same load (about 0.45 W at 65 mA)<br>* No benefit for my board, which only needs 5 V<br>* Would be a new purchase ($15.21 of the $60 budget)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/battery9v.jpg" data-desc-position="bottom"><img alt="" src="../images/battery9v.jpg"></a><br><strong>Option 3.</strong><br>6LR61-1B 9 V alkaline battery (about 480 mAh) with a snap connector<br>PKCELL<br><strong>$2.00 each</strong><br><a href="https://www.digikey.com/en/products/detail/pkcell/6LR61-1B/11629991">Product page at Digi-Key</a> · <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2393/6LR61%209V%20%281%29.pdf">Datasheet</a></td>
 <td style="text-align: left;">* Portable, no outlet needed<br>* Very inexpensive<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> to try<br>* Nominal 9 V matches the regulator input</td>
-<td style="text-align: left;">* Runs out fast: 480 mAh ÷ 60 mA is only about 8 hours, so it would die during one day of use<br>* Voltage sags from 9 V to about 7 V as it drains, which is right at the 7 V minimum the L7805 needs, so the 5 V rail would start to droop near end of life<br>* Ongoing cost and waste; needs a holder or snap<br>* Does not fit a "monitor that runs all the time"</td>
+<td style="text-align: left;">* Runs out fast: 480 mAh ÷ 73 mA is only about 6.5 hours, so it would die during one day of use<br>* Voltage sags from 9 V to about 7 V as it drains, which is right at the 7 V minimum the L7805 needs, so the 5 V rail would start to droop near end of life<br>* Ongoing cost and waste; needs a holder or snap<br>* Does not fit a "monitor that runs all the time"</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Choice:</strong> Option 1, the 9 V regulated wall adapter (already owned).</p>
-<p><strong>Rationale:</strong> My subsystem is a monitor that should run continuously, so a wall adapter is the only option that makes sense; the 9 V battery would last about 8 hours and its voltage would sag below the regulator's 7 V minimum before it is even empty. Between 9 V and 12 V, 9 V is better for my board because the L7805 has to burn the difference between the input and 5 V as heat, and 4 V of difference makes 0.3 W while 7 V makes 0.5 W at the same 75 mA. Either would work, but cooler is better and there is nothing on my board that needs 12 V. I already have a 9 V adapter from the course supply kit, so this choice costs $0 of my $60 budget, and it plugs straight into the PJ-102A barrel jack with a fuse in series as the schematic assignment requires.</p>
+<p><strong>Rationale:</strong> My subsystem is a monitor that should run continuously, so a wall adapter is the only option that makes sense; the 9 V battery would last about 6.5 hours and its voltage would sag below the regulator's 7 V minimum before it is even empty. Between 9 V and 12 V, 9 V is better for my board because the L7805 has to burn the difference between the input and 5 V as heat, and 4 V of difference makes 0.26 W while 7 V makes 0.45 W at the same 65 mA. Either would work, but cooler is better and there is nothing on my board that needs 12 V. I already have a 9 V adapter from the course supply kit, so this choice costs $0 of my $60 budget, and it plugs straight into the PJ-102A barrel jack with a fuse in series as the schematic assignment requires.</p>
 <hr>
 <h2 id="shopping-list">Shopping list</h2>
 <p>Everything below is from Digi-Key. Parts I already have from the course supply kit or the lab (the 9 V wall adapter, the barrel jack, LEDs, the pushbutton, pin headers, resistors and capacitors) are not listed because they cost $0 of my budget.</p>
@@ -1489,14 +1636,68 @@
 </tr>
 </tbody>
 </table>
+<p>This was the plan in October. The order I actually placed (four of each main part, $29.23 with shipping) is on the <a href="../../03-BOM/BOM/">Bill of Materials</a> page.</p>
 <hr>
-<h2 id="pin-table">Pin table</h2>
-<p>How my board connects to the Curiosity Nano and to the team ribbon cable (from my block diagram). The Curiosity Nano has a 56-pin edge connector (two rows of 28, 0.1 in pitch), which is why it needs two female header strips (already on hand).</p>
-<p><em>Table 7: Pin assignments</em></p>
+<h2 id="microcontroller-configuration-and-pin-table-final">Microcontroller configuration and pin table (final)</h2>
+<p>This section replaces the pin table from my first submission. It lists every part of the PIC18F57Q43 that the final program uses and every pin, as the board was finally wired.</p>
+<p>I did not use the MPLAB Code Configurator (MCC). The program sets every register by hand in one file, <code>main.c</code>, so the configuration below is taken straight from the code on the <a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a> page. The table has the same information an MCC pin and peripheral setup would show.</p>
+<p><em>Table 7: PIC18F57Q43 modules used</em></p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">PIC18F57Q43 pin</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Oscillator</td>
+<td style="text-align: left;">Internal high-frequency oscillator, 64 MHz</td>
+<td style="text-align: left;">System clock</td>
+</tr>
+<tr>
+<td style="text-align: left;">Configuration bits</td>
+<td style="text-align: left;">Watchdog timer off, low-voltage programming on, external MCLR</td>
+<td style="text-align: left;">Needed for programming through the Curiosity Nano's on-board debugger</td>
+</tr>
+<tr>
+<td style="text-align: left;">ADC (12-bit)</td>
+<td style="text-align: left;">Reference = the supply (VDD), 16 readings averaged per measurement</td>
+<td style="text-align: left;">Channels ANA4 (temperature), ANA1 (light) and the internal 2.048 V reference</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fixed voltage reference (FVR)</td>
+<td style="text-align: left;">2.048 V to the ADC</td>
+<td style="text-align: left;">Measuring the PIC's own supply, so the readings are right at 3.3 V and at 5 V</td>
+</tr>
+<tr>
+<td style="text-align: left;">DAC1 (8-bit)</td>
+<td style="text-align: left;">Reference = the supply, output on RA2</td>
+<td style="text-align: left;">TEMP_LEVEL, the analog line to the hub</td>
+</tr>
+<tr>
+<td style="text-align: left;">UART1</td>
+<td style="text-align: left;">9600 baud, 8 data bits, no parity; TX on RF0 and RX on RF1 through pin select (PPS)</td>
+<td style="text-align: left;">Text to the computer through the Curiosity Nano's USB serial port</td>
+</tr>
+<tr>
+<td style="text-align: left;">Digital I/O</td>
+<td style="text-align: left;">Five outputs and one input in use (Table 8)</td>
+<td style="text-align: left;">Alerts, heartbeat, LEDs, button</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weak pull-ups</td>
+<td style="text-align: left;">On RA5, RC3 and RB4</td>
+<td style="text-align: left;">The button input, the unused ribbon input and the Nano's own button never float</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 8: Pin table of the final board</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">PIC pin</th>
 <th style="text-align: left;">Function</th>
 <th style="text-align: left;">Direction</th>
 <th style="text-align: left;">Connected to</th>
@@ -1504,37 +1705,49 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">RA0</td>
-<td style="text-align: left;">ADC input, temperature</td>
+<td style="text-align: left;">RA4</td>
+<td style="text-align: left;">ADC input (ANA4), TEMP_ADC</td>
 <td style="text-align: left;">in</td>
-<td style="text-align: left;">Thermistor divider through buffer U1C</td>
+<td style="text-align: left;">Thermistor divider through buffer U3C and its filter</td>
 </tr>
 <tr>
 <td style="text-align: left;">RA1</td>
-<td style="text-align: left;">ADC input, light</td>
+<td style="text-align: left;">ADC input (ANA1), LIGHT_ADC</td>
 <td style="text-align: left;">in</td>
-<td style="text-align: left;">Photocell divider through buffer U1A and gain stage U1B</td>
+<td style="text-align: left;">Photocell divider through buffer U3A, gain stage U3B and its filter</td>
 </tr>
 <tr>
 <td style="text-align: left;">RA2</td>
 <td style="text-align: left;">DAC1 output, TEMP_LEVEL</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">Buffer U1D, then ribbon cable J1 pin 6 (analog)</td>
+<td style="text-align: left;">Buffer U3D, then ribbon cable J1 pin 6</td>
+</tr>
+<tr>
+<td style="text-align: left;">RA5</td>
+<td style="text-align: left;">Digital input, button</td>
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Pushbutton SW1 with its 10 kΩ pull-up</td>
 </tr>
 <tr>
 <td style="text-align: left;">RC5</td>
 <td style="text-align: left;">Digital output</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">Red warning LED through 330 Ω</td>
+<td style="text-align: left;">Red warning LED D2 through 330 Ω (on above 27 °C)</td>
 </tr>
 <tr>
-<td style="text-align: left;">RD1</td>
+<td style="text-align: left;">RD5</td>
+<td style="text-align: left;">Digital output</td>
+<td style="text-align: left;">out</td>
+<td style="text-align: left;">Yellow LED D3 through 330 Ω (blinks while the program runs)</td>
+</tr>
+<tr>
+<td style="text-align: left;">RF2</td>
 <td style="text-align: left;">Digital output, TEMP_ALERT</td>
 <td style="text-align: left;">out</td>
 <td style="text-align: left;">Ribbon cable J1 pin 2</td>
 </tr>
 <tr>
-<td style="text-align: left;">RD2</td>
+<td style="text-align: left;">RF3</td>
 <td style="text-align: left;">Digital output, LIGHT_ALERT</td>
 <td style="text-align: left;">out</td>
 <td style="text-align: left;">Ribbon cable J1 pin 3</td>
@@ -1546,26 +1759,33 @@
 <td style="text-align: left;">Ribbon cable J1 pin 5</td>
 </tr>
 <tr>
-<td style="text-align: left;">Spare GPIO (one each)</td>
-<td style="text-align: left;">Debug LED, debug pushbutton</td>
+<td style="text-align: left;">RF0, RF1</td>
+<td style="text-align: left;">UART1 TX and RX</td>
 <td style="text-align: left;">out / in</td>
-<td style="text-align: left;">Debug LED through 330 Ω; pushbutton with 10 kΩ pull-up</td>
+<td style="text-align: left;">The Curiosity Nano's own USB serial port (not on my PCB)</td>
 </tr>
 <tr>
-<td style="text-align: left;">UART TX / RX</td>
-<td style="text-align: left;">Team upstream / downstream UART</td>
-<td style="text-align: left;">out / in</td>
-<td style="text-align: left;">To be assigned on the team block diagram, brought to spare header pins for now</td>
-</tr>
-<tr>
-<td style="text-align: left;">VTG (5 V) and GND</td>
-<td style="text-align: left;">Power to the Nano</td>
+<td style="text-align: left;">VTG and GND</td>
+<td style="text-align: left;">Power</td>
 <td style="text-align: left;">in</td>
-<td style="text-align: left;">5 V rail from the L7805; VOFF tied low so the Nano's own regulator is off</td>
+<td style="text-align: left;">The board's supply rail and ground</td>
+</tr>
+<tr>
+<td style="text-align: left;">RD1, RD2, RC2, RC3</td>
+<td style="text-align: left;">Set up by the program, not wired in the final build</td>
+<td style="text-align: left;">out / in</td>
+<td style="text-align: left;">RD1 and RD2 repeat the two alerts, RC2 is held high and RC3 is read with a pull-up. These are the pins the PCB routes to ribbon pins 2, 3, 4 and 1, so the same program also works with the Nano plugged into the PCB sockets</td>
+</tr>
+<tr>
+<td style="text-align: left;">RB4</td>
+<td style="text-align: left;">Digital input</td>
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Button SW0 on the Curiosity Nano itself (shows the help text)</td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 8: Team ribbon cable J1 (2×4 IDC, course standard)</em></p>
+<p>Four of these pins are different from my PCB layout. The PCB routes the temperature signal to RA0, the button to RD7 and the two alerts to RD1 and RD2. In the final build the Curiosity Nano is connected to the board with jumper wires, and these four signals go to RA4, RA5, RF2 and RF3. The <a href="../../04-Schematic/schematic/">Schematics</a> page has the full wiring table.</p>
+<p><em>Table 9: Team ribbon cable J1 (2×4 IDC, course standard), final use</em></p>
 <table>
 <thead>
 <tr>
@@ -1578,7 +1798,7 @@
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Digital I/O</td>
-<td style="text-align: left;">spare (team can assign)</td>
+<td style="text-align: left;">spare</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -1593,7 +1813,7 @@
 <tr>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">Digital I/O</td>
-<td style="text-align: left;">spare (team can assign)</td>
+<td style="text-align: left;">spare</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
@@ -1603,7 +1823,7 @@
 <tr>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">Analog I/O</td>
-<td style="text-align: left;">TEMP_LEVEL out (0–5 V, buffered)</td>
+<td style="text-align: left;">TEMP_LEVEL out (buffered)</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
@@ -1617,9 +1837,10 @@
 </tr>
 </tbody>
 </table>
+<p>All signals on the cable are 0–3.3 V in the final system.</p>
 <hr>
 <h2 id="power-budget">Power budget</h2>
-<p>The full power budget (course Excel template) is on the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> page. Short version: one 5 V rail, about 60 mA worst case, 75 mA with the 25 % margin, supplied by the L7805CV from the 9 V wall adapter, which can source 670 mA.</p>
+<p>The full power budget (course Excel template) is on the <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> page. Short version: one 5 V rail, about 52 mA worst case, 65 mA with the 25 % margin, supplied by the L7805CV from the 9 V wall adapter, which can source 670 mA.</p>
 <h2 id="sources-i-used">Sources I used</h2>
 <ul>
 <li><a href="https://embedded-systems-design.bitbucket.io/304/individual-assignments/component-selection/">Individual – Component Selection assignment</a> and the <a href="https://embedded-systems-design.bitbucket.io/304/course-info/project-description/">EGR 304 project description</a> (budget, required microcontroller, 5 V linear regulator, ribbon-cable pinout)</li>
@@ -1714,7 +1935,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)
     </div>
   
   
@@ -1726,8 +1947,8 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 464c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h160v80c0 17.7 14.3 32 32 32h80v288c0 8.8-7.2 16-16 16H64zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V154.5c0-17-6.7-33.3-18.7-45.3l-90.6-90.5C262.7 6.7 246.5 0 229.5 0H64zm97 289c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0L79 303c-9.4 9.4-9.4 24.6 0 33.9l48 48c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-31-31 31-31zm96-34c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l31 31-31 31c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l48-48c9.4-9.4 9.4-24.6 0-33.9l-48-48z"></path></svg>
+    <a href="https://asu-egr304-2026-f-102.github.io/" target="_blank" rel="noopener" title="Team 102 report website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.6zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32zm8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0zm120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm-80 272c0 16.2 6 31 16 42.3v-84.6c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112z"></path></svg>
     </a>
   
 </div>

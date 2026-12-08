@@ -880,6 +880,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-the-signals-to-the-hub-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the signals to the hub mean
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-since-the-hardware-check-off-version" class="md-nav__link">
     <span class="md-ellipsis">
       What changed since the hardware check-off version
@@ -1161,6 +1170,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-the-signals-to-the-hub-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the signals to the hub mean
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-changed-since-the-hardware-check-off-version" class="md-nav__link">
     <span class="md-ellipsis">
       What changed since the hardware check-off version
@@ -1273,6 +1291,7 @@
 <strong>Last updated:</strong> December 7, 2026 (final program)</p>
 <h2 id="what-this-page-is">What this page is</h2>
 <p>This page has the <strong>final program</strong> that runs on the PIC of my <strong>Storage Environment board</strong>. It reads both sensors, decides if the storage conditions are out of range, tells the team's hub board over the ribbon cable, drives the two LEDs, and prints everything on the computer once a second so each part of the board can be checked.</p>
+<p>The program follows the team's cable table (Cable 3, hub J3 to my J1) on the block diagram page of our <a href="https://asu-egr304-2026-f-102.github.io/">team report</a>: the same signals, the same meanings, the same 3.3 V active-high logic.</p>
 <p>The circuit it runs on is on the <a href="../../04-Schematic/schematic/">Schematics</a> page, and the board is on the <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> page. The full source code is also printed in the <a href="../../Appendix/">Appendix</a>.</p>
 <h2 id="downloads">Downloads</h2>
 <table>
@@ -1285,7 +1304,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><a href="../files/Storage_Environment_Board_SK_MPLABX.zip">Storage_Environment_Board_SK_MPLABX.zip</a></td>
-<td style="text-align: left;">The zipped final MPLAB X project <code>My Subsystem.X</code>: the source file <code>main.c</code>, the project settings (<code>nbproject</code>), the Makefile, and the compiled <code>.hex</code> file</td>
+<td style="text-align: left;">The zipped final MPLAB X project <code>My Subsystem.X</code>: the source file <code>main.c</code>, the project settings (<code>nbproject</code>) and the Makefile</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../files/main.c">main.c</a></td>
@@ -1294,34 +1313,77 @@
 </tbody>
 </table>
 <p>The whole program is one C file. I did not use the MPLAB Code Configurator (MCC); every register is set by hand in <code>main.c</code>, with a comment next to it. The table of the microcontroller modules and pins is on the <a href="../../02-Component-Selection/Component-Selection/#microcontroller-configuration-and-pin-table-final">Component Selection</a> page.</p>
+<h2 id="what-the-signals-to-the-hub-mean">What the signals to the hub mean</h2>
+<p><em>Table 1: What my board sends on the ribbon cable. All signals are active high: 0 V means "no", 3.3 V means "yes".</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">J1 pin</th>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">PIC pin</th>
+<th style="text-align: left;">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">TEMP_ALERT</td>
+<td style="text-align: left;">RF2</td>
+<td style="text-align: left;">High while the temperature is outside the safe range: colder than 15 °C or hotter than 27 °C</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">LIGHT_ALERT</td>
+<td style="text-align: left;">RF3</td>
+<td style="text-align: left;">High while there is too much light: the light signal on RA1 is above 2.5 V</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">HEARTBEAT_D</td>
+<td style="text-align: left;">RD4</td>
+<td style="text-align: left;">A 1 Hz "alive" signal: half a second high, half a second low. If it stops, my board has stopped</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">TEMP_LEVEL</td>
+<td style="text-align: left;">RA2 (DAC1)</td>
+<td style="text-align: left;">The temperature as a voltage: 0 V = 0 °C up to 3.3 V = 50 °C, which is 66 mV per °C</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Ground</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">Common ground with the hub</td>
+</tr>
+</tbody>
+</table>
 <h2 id="what-changed-since-the-hardware-check-off-version">What changed since the hardware check-off version</h2>
-<p>The program for the hardware check-off tested every pin of the PCB one at a time. For the final team system I changed four things:</p>
+<p>The program for the hardware check-off tested every pin of the PCB one at a time. For the final team system I changed these things:</p>
 <ul>
 <li><strong>New pins.</strong> The Curiosity Nano is connected to the board with jumper wires in the final build, and four signals moved: temperature input RA0 → <strong>RA4</strong>, pushbutton RD7 → <strong>RA5</strong>, TEMP_ALERT RD1 → <strong>RF2</strong>, LIGHT_ALERT RD2 → <strong>RF3</strong>.</li>
-<li><strong>Red LED.</strong> It used to follow the pushbutton. Now it is on while the temperature is above 27 °C, so the board shows the warning by itself.</li>
+<li><strong>TEMP_ALERT covers too hot and too cold.</strong> It used to go high only above 27 °C. Now it is high whenever the temperature is outside the safe range of 15 °C to 27 °C, as the team's cable table says ("too hot/cold").</li>
+<li><strong>The red LED shows the same warning.</strong> It used to follow the pushbutton. Now it is on whenever TEMP_ALERT is on, so the board shows the warning by itself.</li>
 <li><strong>LIGHT_ALERT rule.</strong> It used to go high when the photocell was "not dark". Now it goes high while the light signal on RA1 is above <strong>2.5 V</strong>, which means clearly brighter than normal room light.</li>
+<li><strong>TEMP_LEVEL carries the temperature.</strong> It used to step through five fixed test voltages. Now it is the temperature: 0–3.3 V for 0–50 °C.</li>
+<li><strong>The heartbeat is 1 Hz and timed by a hardware timer.</strong> It used to change once every two passes of the main loop. Now Timer0 times it, so it stays at 1 Hz no matter how long the printing takes.</li>
 <li><strong>The read-back of the DAC on RA5 was removed</strong>, because RA5 is now the pushbutton.</li>
 </ul>
 <h2 id="what-the-program-does">What the program does</h2>
-<p>Once a second it does these things, in this order:</p>
+<p>Timer0 is the clock of the program. Once a second the program does these things, in this order:</p>
 <ol>
 <li><strong>Measures its own supply voltage.</strong> The PIC has a built-in 2.048 V reference. The program measures that reference with the ADC and works backwards to the supply voltage. Every other voltage is worked out from this number, so the readings are right on USB power (3.3 V, the final system) and on the 9 V adapter (5 V rail).</li>
 <li><strong>Reads the temperature.</strong> It measures the voltage on RA4, works out the resistance of the thermistor, and looks the temperature up in a table from the thermistor's datasheet.</li>
 <li><strong>Reads the light.</strong> It measures the voltage on RA1, divides by the amplifier gain of 2 to get the photocell voltage, works out the photocell's resistance, and picks a word: dark, dim, room light or bright.</li>
 <li><strong>Reads the pushbutton</strong> on RA5 and prints "PRESSED" or "released". The button is a test input; it does not change any output.</li>
-<li><strong>Steps the DAC</strong> on RA2 through five levels (0, ¼, ½, ¾ and full supply), one step every 3 seconds. This is the TEMP_LEVEL line on ribbon pin 6. It is a known test voltage, so the analog path through the op-amp and the ribbon cable can be checked with a meter or by the hub's ADC.</li>
-<li><strong>Drives the ribbon cable pins:</strong><ul>
-<li><strong>TEMP_ALERT</strong> (pin 2) is high while the temperature is above 27 °C.</li>
-<li><strong>LIGHT_ALERT</strong> (pin 3) is high while the light signal is above 2.5 V.</li>
-<li><strong>HEARTBEAT_D</strong> (pin 5) changes every 2 seconds (2 seconds high, 2 seconds low), so the hub can see that my board is alive.</li>
-</ul>
-</li>
-<li><strong>Drives the LEDs:</strong> the yellow LED changes every second (1 second on, 1 second off), which shows that the program is running. The red LED is on while the temperature is above 27 °C.</li>
+<li><strong>Decides the two alerts</strong> and sets TEMP_ALERT (pin 2) and LIGHT_ALERT (pin 3) with the rules in Table 1.</li>
+<li><strong>Sets TEMP_LEVEL</strong> (pin 6): it turns the temperature into the DAC value for 0–3.3 V = 0–50 °C. Below 0 °C the output stays at 0 V and above 50 °C it stays at 3.3 V. If there is no valid temperature reading, the output is 0 V.</li>
+<li><strong>Drives the LEDs:</strong> the yellow LED changes every second (1 second on, 1 second off), which shows that the program is running. The red LED is on while the temperature is outside the safe range.</li>
 <li><strong>Prints one block of text</strong> over the Nano's USB cable (9600 baud).</li>
+<li><strong>Waits until the second is over.</strong></li>
 </ol>
-<p>All ribbon outputs are <strong>active high</strong>: 0 V means "no" and the supply voltage means "yes". In the final system the supply is 3.3 V, so a high is 3.3 V, the logic level Team 102 uses between all boards.</p>
+<p>The <strong>heartbeat</strong> (pin 5) does not wait for this list. A small function, <code>hb_service</code>, is called from every place where the program waits (while a character is being sent, between ADC readings, and in the wait at the end of the second). It looks at Timer0 and changes the pin every half second. That is how the heartbeat stays at 1 Hz even though printing one block takes about half a second.</p>
 <h2 id="pins-the-program-uses">Pins the program uses</h2>
-<p><em>Table 1: PIC pins used by the final program</em></p>
+<p><em>Table 2: PIC pins used by the final program</em></p>
 <table>
 <thead>
 <tr>
@@ -1348,7 +1410,7 @@
 <td style="text-align: left;">RA2</td>
 <td style="text-align: left;">analog out</td>
 <td style="text-align: left;">DAC1 → U3D buffer → R9 → ribbon pin 6 (TEMP_LEVEL)</td>
-<td style="text-align: left;">steps through five levels</td>
+<td style="text-align: left;">the temperature as 0–3.3 V</td>
 </tr>
 <tr>
 <td style="text-align: left;">RA5</td>
@@ -1360,7 +1422,7 @@
 <td style="text-align: left;">RC5</td>
 <td style="text-align: left;">digital out</td>
 <td style="text-align: left;">red LED D2</td>
-<td style="text-align: left;">on while the temperature is above 27 °C</td>
+<td style="text-align: left;">on while the temperature is outside 15–27 °C</td>
 </tr>
 <tr>
 <td style="text-align: left;">RD5</td>
@@ -1372,7 +1434,7 @@
 <td style="text-align: left;">RF2</td>
 <td style="text-align: left;">digital out</td>
 <td style="text-align: left;">ribbon pin 2, TEMP_ALERT</td>
-<td style="text-align: left;">high above 27 °C</td>
+<td style="text-align: left;">high while the temperature is outside 15–27 °C</td>
 </tr>
 <tr>
 <td style="text-align: left;">RF3</td>
@@ -1384,7 +1446,7 @@
 <td style="text-align: left;">RD4</td>
 <td style="text-align: left;">digital out</td>
 <td style="text-align: left;">ribbon pin 5, HEARTBEAT_D</td>
-<td style="text-align: left;">changes every 2 seconds</td>
+<td style="text-align: left;">1 Hz square wave</td>
 </tr>
 <tr>
 <td style="text-align: left;">RD1, RD2</td>
@@ -1425,7 +1487,7 @@
 </tbody>
 </table>
 <h2 id="how-the-program-is-put-together">How the program is put together</h2>
-<p><em>Table 2: The parts of main.c</em></p>
+<p><em>Table 3: The parts of main.c</em></p>
 <table>
 <thead>
 <tr>
@@ -1439,6 +1501,10 @@
 <td style="text-align: left;">64 MHz internal oscillator, watchdog off, low-voltage programming on (needed for the Nano's debugger)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>timer_init</code>, <code>timer_now</code>, <code>hb_service</code></td>
+<td style="text-align: left;">set up Timer0 as a free-running 16-bit counter (488 counts per second), read it, and change the heartbeat pin every 244 counts (half a second). At start the program checks that 100 ms really is about 49 counts and prints the result in the help text</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>uart_init</code>, <code>uart_putc</code>, <code>uart_puts</code>, <code>uart_put_…</code></td>
 <td style="text-align: left;">set up UART1 on RF0/RF1 and print text and numbers. The program prints numbers itself instead of using <code>printf</code>, which keeps it small</td>
 </tr>
@@ -1448,11 +1514,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>pins_init</code></td>
-<td style="text-align: left;">sets every pin in Table 1 as input or output</td>
+<td style="text-align: left;">sets every pin in Table 2 as input or output</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>dac_init</code></td>
-<td style="text-align: left;">turns on DAC1 with its output on RA2</td>
+<td style="text-align: left;"><code>dac_init</code>, <code>temp_level_code</code></td>
+<td style="text-align: left;">turn on DAC1 with its output on RA2, and work out the DAC value for a temperature</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ntc_temp</code></td>
@@ -1464,41 +1530,45 @@
 </tr>
 </tbody>
 </table>
-<p>The values that depend on the circuit and the two alert limits are in one place at the top of the file, so they are easy to change:</p>
+<p>No interrupts are used. The values that depend on the circuit, the alert limits and the TEMP_LEVEL scale are in one place at the top of the file, so they are easy to change:</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define R_NTC_PULLDOWN   10000.0f   </span><span class="cm">/* R7                                 */</span>
 <span class="cp">#define R_LDR_PULLDOWN   3300.0f    </span><span class="cm">/* R3                                 */</span>
 <span class="cp">#define LIGHT_GAIN       2.0f       </span><span class="cm">/* U3B: 1 + R5/R4 = 1 + 10k/10k       */</span>
-<span class="cp">#define TEMP_ALERT_C     27.0f      </span><span class="cm">/* TEMP_ALERT (J1 pin 2) goes high above */</span>
+<span class="cp">#define TEMP_HIGH_ALERT_C 27.0f     </span><span class="cm">/* TEMP_ALERT (J1 pin 2) is high above this ...   */</span>
+<span class="cp">#define TEMP_LOW_ALERT_C  15.0f     </span><span class="cm">/* ... or below this (safe range = 15 to 27 C)    */</span>
 <span class="cp">#define LIGHT_ALERT_V     2.5f       </span><span class="cm">/* LIGHT_ALERT (J1 pin 3) goes high while the light input (RA1) is above this */</span>
+<span class="cp">#define TEMP_LEVEL_FULL_V 3.3f      </span><span class="cm">/* TEMP_LEVEL (J1 pin 6): this voltage ...        */</span>
+<span class="cp">#define TEMP_LEVEL_FULL_C 50.0f     </span><span class="cm">/* ... means this temperature; 0 V means 0 C      */</span>
 </code></pre></div>
 <h2 id="how-the-numbers-are-worked-out">How the numbers are worked out</h2>
 <ul>
 <li><strong>Supply voltage:</strong> VDD = 2.048 V × 4095 / (ADC reading of the 2.048 V reference).</li>
 <li><strong>Any pin voltage:</strong> V = VDD × (ADC reading) / 4095.</li>
 <li><strong>Thermistor:</strong> the thermistor is on top of the divider and R7 (10 kΩ) is below it, so R_thermistor = 10 kΩ × (VDD − V) / V. The table then gives the temperature. At 25 °C the thermistor is 10 kΩ and the pin sits at half the supply.</li>
-<li><strong>Temperature alert:</strong> TEMP_ALERT and the red LED are on while the temperature is above 27 °C. At 27 °C the thermistor is about 9.1 kΩ.</li>
+<li><strong>Temperature alert:</strong> TEMP_ALERT and the red LED are on while the temperature is below 15 °C or above 27 °C. The thermistor is about 16.2 kΩ at 15 °C and about 9.1 kΩ at 27 °C. The safe range of 15 °C to 27 °C is ordinary room temperature, where most medication is meant to be kept. Both limits are one line each in the code.</li>
 <li><strong>Photocell:</strong> the pin voltage is divided by 2 (the gain of U3B) to get the voltage at the photocell. The photocell is on top and R3 (3.3 kΩ) is below it, so R_photocell = 3.3 kΩ × (VDD − V) / V. More than 100 kΩ is called dark, 20–100 kΩ dim, 4–20 kΩ room light, less than 4 kΩ bright.</li>
 <li><strong>Light alert:</strong> LIGHT_ALERT is on while the light voltage on RA1 is above 2.5 V. On the 3.3 V supply that is a photocell resistance below about 5.4 kΩ. Normal room light on my board is about 12 kΩ, so room light gives no alert and strong direct light does.</li>
-<li><strong>DAC:</strong> the output is VDD × (step) / 256, with the steps 0, 64, 128, 192 and 255. On 3.3 V that is about 0 V, 0.8 V, 1.65 V, 2.5 V and 3.3 V.</li>
+<li><strong>TEMP_LEVEL:</strong> the wanted voltage is 3.3 V × (temperature / 50 °C). The DAC gives VDD × (value) / 256, so value = wanted voltage × 256 / VDD. Because the program uses the VDD it measured, the scale is right on 3.3 V and on 5 V. Examples: 15 °C → 0.99 V, 22.6 °C → 1.49 V, 27 °C → 1.78 V, 50 °C → 3.3 V. One DAC step is about 13 mV, which is 0.2 °C.</li>
+<li><strong>Heartbeat:</strong> Timer0 counts 16 MHz / 32768 = 488.28 times a second. The pin changes every 244 counts, which is 0.4997 s, so the heartbeat is 1.0006 Hz.</li>
 </ul>
 <h2 id="what-it-prints">What it prints</h2>
 <p>The Nano shows up on the computer as a serial (COM) port. With a terminal program such as PuTTY at 9600 baud, a block like the one below appears every second.</p>
 <p>This block is an <strong>example of the format</strong>. I made it by running the same <code>main.c</code> on a PC test program with typical values typed in for my board on USB power in room light (3.28 V supply, 1.55 V on the temperature input, 1.21 V on the light input). It is not a recording from the board.</p>
 <div class="highlight"><pre><span></span><code>=== reading 41 ===
- PIC supply  3.28 V   !! not 5 V - set the Nano target voltage to 5.0
+ PIC supply  3.28 V   (USB power: signals are 0 to 3.3 V)
  ------------------------------------------------
  TEMP    1.55 V    22.6 C      (thermistor 11.2 kOhm)
  LIGHT   1.21 V    room light      (photocell 14.6 kOhm)
  BUTTON  released
- DAC out 2.46 V    (TEMP_LEVEL, ribbon pin 6)
- RED LED off (27 C or cooler)
- RIBBON  pin2 TEMP_ALERT 0   pin3 LIGHT_ALERT 0   pin5 HEARTBEAT 0
+ TEMP_LEVEL 1.50 V  (ribbon pin 6: 0 V = 0 C, 3.3 V = 50 C)
+ RED LED off (safe range 15.0 to 27.0 C)
+ RIBBON  pin2 TEMP_ALERT 0   pin3 LIGHT_ALERT 0   pin5 HEARTBEAT 1 Hz
          pin4 UART out 1     pin1 UART in 1     mode: automatic
  ------------------------------------------------
 </code></pre></div>
-<p>The "not 5 V" note is only a reminder that the board is on USB power and not on the adapter. In the final system 3.3 V is what I want, so the note can be ignored.</p>
+<p>The TEMP_LEVEL line shows 1.50 V and not exactly 1.49 V because the DAC can only make steps of about 13 mV.</p>
 <p>Keys that can be typed in the terminal (the program checks for a key once a second):</p>
-<p><em>Table 3: Keys</em></p>
+<p><em>Table 4: Keys</em></p>
 <table>
 <thead>
 <tr>
@@ -1517,19 +1587,19 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>1</code></td>
-<td style="text-align: left;">force the ribbon outputs high, so each can be measured with a meter</td>
+<td style="text-align: left;">test: hold the ribbon outputs high and TEMP_LEVEL at 3.3 V, so each can be measured with a meter</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">force the ribbon outputs low</td>
+<td style="text-align: left;">test: hold the ribbon outputs low and TEMP_LEVEL at 0 V</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>a</code></td>
-<td style="text-align: left;">back to automatic (the alerts follow the sensors)</td>
+<td style="text-align: left;">back to automatic (the outputs follow the sensors and the heartbeat runs)</td>
 </tr>
 <tr>
 <td style="text-align: left;">any other key</td>
-<td style="text-align: left;">show the help text</td>
+<td style="text-align: left;">show the help text, which also shows the result of the timer check</td>
 </tr>
 </tbody>
 </table>
@@ -1542,7 +1612,7 @@
 <li>Open a terminal on the Nano's COM port at 9600 baud. The blocks start right away.</li>
 </ol>
 <h2 id="how-to-check-the-board-with-it">How to check the board with it</h2>
-<p><em>Table 4: Checks and what the program shows</em></p>
+<p><em>Table 5: Checks and what the program shows</em></p>
 <table>
 <thead>
 <tr>
@@ -1555,7 +1625,12 @@
 <tr>
 <td style="text-align: left;">The Nano can be programmed</td>
 <td style="text-align: left;">Make and Program Device over USB</td>
-<td style="text-align: left;">the yellow LED starts blinking and text appears in the terminal</td>
+<td style="text-align: left;">the yellow LED starts changing every second and text appears in the terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;">The timer is right</td>
+<td style="text-align: left;">read the help text at the start</td>
+<td style="text-align: left;">"Timer check: … counts in 100 ms (ok …)"</td>
 </tr>
 <tr>
 <td style="text-align: left;">Ribbon pin 8 is ground</td>
@@ -1564,13 +1639,13 @@
 </tr>
 <tr>
 <td style="text-align: left;">Ribbon outputs can be written</td>
-<td style="text-align: left;">press <code>1</code>, then <code>0</code>, and measure J1 pins 2, 3 and 5</td>
-<td style="text-align: left;">each pin goes to the supply voltage, then to 0 V</td>
+<td style="text-align: left;">press <code>1</code>, then <code>0</code>, and measure J1 pins 2, 3, 5 and 6</td>
+<td style="text-align: left;">each pin goes to 3.3 V, then to 0 V</td>
 </tr>
 <tr>
-<td style="text-align: left;">Analog output on ribbon pin 6</td>
-<td style="text-align: left;">meter on J1 pin 6</td>
-<td style="text-align: left;">the voltage steps every 3 seconds and matches the "DAC out" line</td>
+<td style="text-align: left;">Temperature level on ribbon pin 6</td>
+<td style="text-align: left;">press <code>a</code>, meter on J1 pin 6</td>
+<td style="text-align: left;">the voltage matches the TEMP_LEVEL line: about 1.5 V at room temperature, and it rises when the thermistor is warmed</td>
 </tr>
 <tr>
 <td style="text-align: left;">Temperature channel and alert</td>
@@ -1589,15 +1664,16 @@
 </tr>
 <tr>
 <td style="text-align: left;">Heartbeat</td>
-<td style="text-align: left;">watch the RIBBON line, or put a meter on J1 pin 5</td>
-<td style="text-align: left;">HEARTBEAT changes between 0 and 1 every 2 seconds</td>
+<td style="text-align: left;">meter or an LED on J1 pin 5</td>
+<td style="text-align: left;">the pin changes every half second: a meter jumps between about 0 V and 3.3 V, and an LED blinks once a second</td>
 </tr>
 </tbody>
 </table>
 <h2 id="sources-i-used">Sources I used</h2>
 <ul>
 <li><a href="https://embedded-systems-design.bitbucket.io/304/individual-assignments/subsystem-verification/">Individual – Subsystem Hardware Verification assignment</a></li>
-<li><a href="https://www.microchip.com/en-us/product/PIC18F57Q43">PIC18F57Q43 product page</a> with the data sheet: ADC, fixed voltage reference, DAC, UART and pin-select registers</li>
+<li>Team 102 block diagram and message structure (cable 3, hub J3 to my J1): signal names and meanings, 1 Hz heartbeat, TEMP_LEVEL scale, 3.3 V active-high logic</li>
+<li><a href="https://www.microchip.com/en-us/product/PIC18F57Q43">PIC18F57Q43 product page</a> with the data sheet: ADC, fixed voltage reference, DAC, Timer0, UART and pin-select registers</li>
 <li><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/UserGuides/PIC18F57Q43-Curiosity-Nano-HW-UserGuide-DS40002186B.pdf">PIC18F57Q43 Curiosity Nano Hardware User Guide</a>: USB serial port pins (RF0, RF1), LED0, SW0, target voltage</li>
 <li><a href="../../03-BOM/datasheets/TDK_B57164K_NTC_thermistor_datasheet.pdf">TDK B57164K NTC thermistor data sheet</a>: resistance table (R/T curve 2904)</li>
 <li>My <a href="../../04-Schematic/schematic/">Schematics</a> and <a href="../../06-PCB-Design/pcb-design/">PCB Design</a> pages</li>

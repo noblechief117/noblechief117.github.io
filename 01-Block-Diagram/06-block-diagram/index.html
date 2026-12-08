@@ -1218,7 +1218,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">PIC18F57Q43 Curiosity Nano, ADC (RA4 and RA1)</td>
-<td style="text-align: left;">Reads both voltages, works out the temperature in °C and the light level, and compares them with the selected safe range (above 27 °C is too warm; a light signal above 2.5 V is too bright)</td>
+<td style="text-align: left;">Reads both voltages, works out the temperature in °C and the light level, and compares them with the selected safe range (colder than 15 °C or warmer than 27 °C is outside the range; a light signal above 2.5 V is too bright)</td>
 <td style="text-align: left;"><strong>SW7</strong>: the "selected safe range" lives here. <strong>SW8</strong>: the decision is made on the board itself, so it works with no internet connection</td>
 </tr>
 <tr>
@@ -1228,17 +1228,17 @@
 </tr>
 <tr>
 <td style="text-align: left;">Digital I/O RD4 → HEARTBEAT_D (ribbon pin 5)</td>
-<td style="text-align: left;">A line that keeps changing while my board is alive</td>
+<td style="text-align: left;">A 1 Hz square wave (half a second high, half a second low) that runs while my board is alive</td>
 <td style="text-align: left;"><strong>UX4</strong>: if the line stops, the hub knows my board has a problem and can show an error instead of trusting old readings. <strong>M4</strong>: it is part of the basic check of the sensors before the final demonstration</td>
 </tr>
 <tr>
 <td style="text-align: left;">DAC1 (RA2) and U3D voltage follower → TEMP_LEVEL (ribbon pin 6)</td>
-<td style="text-align: left;">An analog output for the hub, buffered so the cable cannot disturb the PIC. In the final program it sends a stepping test voltage, which is used to check the analog path to the hub</td>
-<td style="text-align: left;"><strong>SW7</strong>: the hardware path for sending the hub a level, not only a yes/no alert. <strong>M4</strong>: it is part of the basic check before the final demonstration</td>
+<td style="text-align: left;">Sends the temperature to the hub as an analog voltage: 0 V = 0 °C up to 3.3 V = 50 °C. The follower buffers it so the cable cannot disturb the PIC</td>
+<td style="text-align: left;"><strong>SW7</strong>: lets the hub read the actual temperature, not only a yes/no alert</td>
 </tr>
 <tr>
 <td style="text-align: left;">Warning LED D2 (RC5)</td>
-<td style="text-align: left;">Lights on the board itself when it is too warm</td>
+<td style="text-align: left;">Lights on the board itself when the temperature is outside the safe range</td>
 <td style="text-align: left;"><strong>SW7</strong> and <strong>UX4</strong>: a warning that can be seen right at the storage area, even with the cable unplugged</td>
 </tr>
 <tr>
@@ -1282,7 +1282,7 @@
 <td style="text-align: left;">TEMP_ALERT</td>
 <td style="text-align: left;">RF2</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">high = warmer than 27 °C</td>
+<td style="text-align: left;">high = temperature outside 15–27 °C (too cold or too hot)</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
@@ -1306,7 +1306,7 @@
 <td style="text-align: left;">HEARTBEAT_D</td>
 <td style="text-align: left;">RD4</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">keeps changing (every 2 seconds) = board alive</td>
+<td style="text-align: left;">1 Hz square wave = board alive</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
@@ -1314,7 +1314,7 @@
 <td style="text-align: left;">TEMP_LEVEL (DAC through a buffer)</td>
 <td style="text-align: left;">RA2</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">analog level for the hub (a stepping test voltage in the final program)</td>
+<td style="text-align: left;">temperature as a voltage: 0–3.3 V = 0–50 °C</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>

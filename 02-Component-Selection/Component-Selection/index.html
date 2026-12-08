@@ -1674,7 +1674,12 @@
 <tr>
 <td style="text-align: left;">DAC1 (8-bit)</td>
 <td style="text-align: left;">Reference = the supply, output on RA2</td>
-<td style="text-align: left;">TEMP_LEVEL, the analog line to the hub</td>
+<td style="text-align: left;">TEMP_LEVEL, the analog line to the hub (0–3.3 V = 0–50 °C)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Timer0</td>
+<td style="text-align: left;">16-bit, clock = Fosc/4 with the 1:32768 prescaler (488 counts per second), no interrupt</td>
+<td style="text-align: left;">The time base of the program: the 1 Hz heartbeat and the once-a-second loop</td>
 </tr>
 <tr>
 <td style="text-align: left;">UART1</td>
@@ -1732,13 +1737,13 @@
 <td style="text-align: left;">RC5</td>
 <td style="text-align: left;">Digital output</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">Red warning LED D2 through 330 Ω (on above 27 °C)</td>
+<td style="text-align: left;">Red warning LED D2 through 330 Ω (on while the temperature is outside 15–27 °C)</td>
 </tr>
 <tr>
 <td style="text-align: left;">RD5</td>
 <td style="text-align: left;">Digital output</td>
 <td style="text-align: left;">out</td>
-<td style="text-align: left;">Yellow LED D3 through 330 Ω (blinks while the program runs)</td>
+<td style="text-align: left;">Yellow LED D3 through 330 Ω (changes every second while the program runs)</td>
 </tr>
 <tr>
 <td style="text-align: left;">RF2</td>
@@ -1754,7 +1759,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">RD4</td>
-<td style="text-align: left;">Digital output, HEARTBEAT_D</td>
+<td style="text-align: left;">Digital output, HEARTBEAT_D (1 Hz)</td>
 <td style="text-align: left;">out</td>
 <td style="text-align: left;">Ribbon cable J1 pin 5</td>
 </tr>

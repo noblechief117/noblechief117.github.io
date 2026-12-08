@@ -1047,8 +1047,8 @@
 <span class="cm"> *  PIC18F57Q43 Curiosity Nano, MPLAB X + XC8, single file, no MCC</span>
 <span class="cm"> * =====================================================================</span>
 <span class="cm"> *</span>
-<span class="cm"> *  What it does (once per second, printed in PuTTY at 9600 baud over the</span>
-<span class="cm"> *  Nano's USB serial port):</span>
+<span class="cm"> *  What it does (once per second, timed by Timer0, printed in PuTTY at</span>
+<span class="cm"> *  9600 baud over the Nano's USB serial port):</span>
 <span class="cm"> *    - VDD      : the PIC's own supply, measured with the chip's internal</span>
 <span class="cm"> *                 2.048 V reference. 3.3 V on USB (the final system),</span>
 <span class="cm"> *                 5.0 V on the 9 V adapter. Every other voltage is worked</span>
@@ -1062,15 +1062,19 @@
 <span class="cm"> *                 when the gain stage hits the supply rail.</span>
 <span class="cm"> *    - BTN      : pressed / released (SW1 on RA5; the 10k pull-up R12 is on</span>
 <span class="cm"> *                 the board, the PIC's weak pull-up is on too).</span>
-<span class="cm"> *    - TEMP_LEVEL: DAC1 on RA2 steps through 0, 1/4, 1/2, 3/4 and full</span>
-<span class="cm"> *                 supply every 3 s. It goes through op-amp U3D and R9 to</span>
-<span class="cm"> *                 ribbon pin 6.</span>
-<span class="cm"> *    - LEDs     : yellow LED D3 (RD5) blinks once a second. Red LED D2 (RC5)</span>
-<span class="cm"> *                 is on while the temperature is above TEMP_ALERT_C (27 C).</span>
-<span class="cm"> *    - RIBBON   : J1 pin 2 TEMP_ALERT on RF2 (high above 27 C),</span>
+<span class="cm"> *    - TEMP_LEVEL: DAC1 on RA2 sends the temperature as a voltage:</span>
+<span class="cm"> *                 0 V = 0 C up to 3.3 V = 50 C (66 mV per deg C), the scale</span>
+<span class="cm"> *                 in the team's cable table. It goes through op-amp U3D</span>
+<span class="cm"> *                 and R9 to ribbon pin 6.</span>
+<span class="cm"> *    - LEDs     : yellow LED D3 (RD5) changes once a second. Red LED D2 (RC5)</span>
+<span class="cm"> *                 is on while the temperature is outside the safe range:</span>
+<span class="cm"> *                 hotter than TEMP_HIGH_ALERT_C (27 C) or colder than</span>
+<span class="cm"> *                 TEMP_LOW_ALERT_C (15 C).</span>
+<span class="cm"> *    - RIBBON   : J1 pin 2 TEMP_ALERT on RF2 (high while too hot or too cold),</span>
 <span class="cm"> *                 pin 3 LIGHT_ALERT on RF3 (high while the light input on</span>
 <span class="cm"> *                 RA1 is above LIGHT_ALERT_V = 2.5 V),</span>
-<span class="cm"> *                 pin 5 HEARTBEAT_D on RD4 (changes every 2 s).</span>
+<span class="cm"> *                 pin 5 HEARTBEAT_D on RD4 (1 Hz "alive" signal: 0.5 s high,</span>
+<span class="cm"> *                 0.5 s low, timed by Timer0).</span>
 <span class="cm"> *                 RD1 and RD2 (the pins the PCB routes to J1 pins 2 and 3)</span>
 <span class="cm"> *                 carry copies of the two alerts, so the program also works</span>
 <span class="cm"> *                 with the Nano plugged into the PCB sockets.</span>
@@ -1079,7 +1083,8 @@
 <span class="cm"> *</span>
 <span class="cm"> *  Keys in PuTTY (read once a second):</span>
 <span class="cm"> *    p = pause / continue printing      l = block / one-line log mode</span>
-<span class="cm"> *    1 = ribbon outputs high            0 = low        a = automatic</span>
+<span class="cm"> *    1 = ribbon outputs high (TEMP_LEVEL 3.3 V)</span>
+<span class="cm"> *    0 = ribbon outputs low  (TEMP_LEVEL 0 V)      a = automatic</span>
 <span class="cm"> *    any other key, or SW0 on the Nano  = help text</span>
 <span class="cm"> * =====================================================================</span>
 <span class="cm"> */</span>
@@ -1138,8 +1143,11 @@
 <span class="cp">#define R_NTC_PULLDOWN   10000.0f   </span><span class="cm">/* R7                                 */</span>
 <span class="cp">#define R_LDR_PULLDOWN   3300.0f    </span><span class="cm">/* R3                                 */</span>
 <span class="cp">#define LIGHT_GAIN       2.0f       </span><span class="cm">/* U3B: 1 + R5/R4 = 1 + 10k/10k       */</span>
-<span class="cp">#define TEMP_ALERT_C     27.0f      </span><span class="cm">/* TEMP_ALERT (J1 pin 2) goes high above */</span>
+<span class="cp">#define TEMP_HIGH_ALERT_C 27.0f     </span><span class="cm">/* TEMP_ALERT (J1 pin 2) is high above this ...   */</span>
+<span class="cp">#define TEMP_LOW_ALERT_C  15.0f     </span><span class="cm">/* ... or below this (safe range = 15 to 27 C)    */</span>
 <span class="cp">#define LIGHT_ALERT_V     2.5f       </span><span class="cm">/* LIGHT_ALERT (J1 pin 3) goes high while the light input (RA1) is above this */</span>
+<span class="cp">#define TEMP_LEVEL_FULL_V 3.3f      </span><span class="cm">/* TEMP_LEVEL (J1 pin 6): this voltage ...        */</span>
+<span class="cp">#define TEMP_LEVEL_FULL_C 50.0f     </span><span class="cm">/* ... means this temperature; 0 V means 0 C      */</span>
 
 <span class="cm">/* ---- ADC channels (ADPCH codes) ---- */</span>
 <span class="cp">#define CH_TEMP   0x04   </span><span class="cm">/* RA4 / ANA4  TEMP_ADC (was RA0)        */</span>
@@ -1147,6 +1155,60 @@
 <span class="cp">#define CH_FVR    0x3E   </span><span class="cm">/* FVR buffer 1 (2.048 V) -&gt; gives VDD   */</span>
 
 <span class="cp">#define ADC_SAMPLES 16</span>
+
+<span class="cm">/* -------------------------------------------------------------------</span>
+<span class="cm"> *  Timer0 = the clock of the program. 16-bit, free running.</span>
+<span class="cm"> *  Clock = Fosc/4 = 16 MHz, prescaler 1:32768 -&gt; 488.28 counts per second.</span>
+<span class="cm"> *  It times the 1 Hz heartbeat on RD4 and the once-a-second loop.</span>
+<span class="cm"> *  No interrupt is used: hb_service() is called from every wait loop.</span>
+<span class="cm"> * ------------------------------------------------------------------- */</span>
+<span class="cp">#define TICKS_PER_SECOND  488u      </span><span class="cm">/* 0.9994 s */</span>
+<span class="cp">#define TICKS_PER_HALF_S  244u      </span><span class="cm">/* 0.4997 s -&gt; heartbeat 1.0006 Hz */</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">timer_ok</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 1 = Timer0 counts at the expected speed   */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">timer_check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="cm">/* counts seen in 100 ms at start (about 49) */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hb_auto</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 1 = heartbeat runs, 0 = held by the 1 / 0 test keys */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">hb_last</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="cm">/* timer value at the last heartbeat change  */</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="nf">timer_now</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TMR0L</span><span class="p">;</span><span class="w">             </span><span class="cm">/* reading TMR0L also latches the high byte */</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TMR0H</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(((</span><span class="kt">uint16_t</span><span class="p">)</span><span class="n">hi</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">lo</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">timer_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">t0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">T0CON1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4F</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* clock Fosc/4, synchronised, prescaler 1:32768 */</span>
+<span class="w">    </span><span class="n">TMR0H</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                     </span><span class="cm">/* 16-bit write: high byte first             */</span>
+<span class="w">    </span><span class="n">TMR0L</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">T0CON0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x90</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* Timer0 on, 16-bit mode, postscaler 1:1    */</span>
+<span class="w">    </span><span class="cm">/* self-check: 100 ms must be about 49 counts */</span>
+<span class="w">    </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="n">timer_check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">timer_now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">timer_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">timer_check</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">40u</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">timer_check</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">60u</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="cm">/* Heartbeat on RD4 (J1 pin 5): changes every half second = 1 Hz.</span>
+<span class="cm">   Called very often (from every wait loop), does nothing most of the time. */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_service</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hb_auto</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">timer_ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">now</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">late</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">hb_last</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">late</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">TICKS_PER_HALF_S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">late</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2u</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TICKS_PER_HALF_S</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hb_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">;</span><span class="w">          </span><span class="cm">/* far behind (should not happen): start again from now */</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hb_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">hb_last</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TICKS_PER_HALF_S</span><span class="p">);</span><span class="w">   </span><span class="cm">/* keeps the rhythm exact */</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">LATD</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 
 <span class="cm">/* -------------------------------------------------------------------</span>
 <span class="cm"> *  UART1 on RF0 (TX) / RF1 (RX) = the Nano's USB serial port, 9600 baud</span>
@@ -1168,6 +1230,7 @@
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">uart_putc</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">U1FIFObits</span><span class="p">.</span><span class="n">TXBE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hb_service</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">U1TXB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">c</span><span class="p">;</span>
 <span class="p">}</span>
@@ -1281,6 +1344,7 @@
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">ADC_SAMPLES</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">adc_read_once</span><span class="p">(</span><span class="n">ch</span><span class="p">);</span>
+<span class="w">        </span><span class="n">hb_service</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ADC_SAMPLES</span><span class="p">);</span>
 <span class="p">}</span>
@@ -1354,7 +1418,28 @@
 <span class="w">    </span><span class="n">DAC1CON</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA0</span><span class="p">;</span><span class="w">        </span><span class="cm">/* EN=1, OE1=1 (RA2), PSS=VDD, NSS=VSS      */</span>
 <span class="p">}</span>
 
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dac_steps</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">192</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="w"> </span><span class="p">};</span>
+<span class="cm">/* DAC code for TEMP_LEVEL: 0 C -&gt; 0 V ... TEMP_LEVEL_FULL_C (50 C) -&gt; TEMP_LEVEL_FULL_V (3.3 V).</span>
+<span class="cm">   The DAC output is VDD * code / 256, so the code is worked out from the measured</span>
+<span class="cm">   VDD and the voltage is right on 3.3 V and on 5 V. No valid temperature -&gt; 0 V. */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="nf">temp_level_code</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">t_c</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">vdd</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">-98.0f</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">vdd</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">t_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_LEVEL_FULL_C</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">t_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TEMP_LEVEL_FULL_C</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TEMP_LEVEL_FULL_V</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_c</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">TEMP_LEVEL_FULL_C</span><span class="p">;</span>
+<span class="w">    </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">256.0f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vdd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">255.0f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">255.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">code</span><span class="p">;</span>
+<span class="p">}</span>
 
 <span class="cm">/* -------------------------------------------------------------------</span>
 <span class="cm"> *  NTC table: TDK B57164K0103 (10k), R/T curve 2904, B25/100 = 4300 K</span>
@@ -1403,9 +1488,19 @@
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">help</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">=== Board D test ===</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"TEMP = RA4, LIGHT = RA1, BTN = RA5, DAC = RA2 (steps every 3 s)</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"Yellow LED blinks each second, red LED = hotter than 27 C.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"TEMP = RA4, LIGHT = RA1, BTN = RA5, DAC = RA2</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"Yellow LED changes each second. Red LED and TEMP_ALERT (pin 2) =</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"  temperature outside the safe range (colder than "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_LOW_ALERT_C</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" C or hotter than "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_HIGH_ALERT_C</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" C).</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"LIGHT_ALERT (pin 3) = high while the LIGHT voltage is above 2.5 V.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"HEARTBEAT (pin 5) = 1 Hz. TEMP_LEVEL (pin 6) = 0 V at 0 C to 3.3 V at 50 C.</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"Timer check: "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_put_u16</span><span class="p">(</span><span class="n">timer_check</span><span class="p">);</span>
+<span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="n">timer_ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" counts in 100 ms (ok, should be about 49)</span><span class="se">\r\n</span><span class="s">"</span>
+<span class="w">                       </span><span class="o">:</span><span class="w"> </span><span class="s">" counts in 100 ms - NOT ok, should be about 49</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"Ribbon J1: 2 TEMP_ALERT (RF2), 3 LIGHT_ALERT (RF3), 5 HEARTBEAT (RD4),</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"           4 UART out (RC2), 1 UART in (RC3), 6 TEMP_LEVEL (DAC RA2), 8 GND</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"Keys: p = pause/continue printing, l = block/log mode,</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
@@ -1424,8 +1519,9 @@
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">dac_i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">reading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">t_loop</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">temp_bad</span><span class="p">;</span><span class="w">              </span><span class="cm">/* 1 = temperature outside the safe range */</span>
 <span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">vdd</span><span class="p">,</span><span class="w"> </span><span class="n">v_temp</span><span class="p">,</span><span class="w"> </span><span class="n">v_light</span><span class="p">,</span><span class="w"> </span><span class="n">r_ntc</span><span class="p">,</span><span class="w"> </span><span class="n">v_raw</span><span class="p">,</span><span class="w"> </span><span class="n">r_ldr</span><span class="p">,</span><span class="w"> </span><span class="n">t_c</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">a_fvr</span><span class="p">,</span><span class="w"> </span><span class="n">a_temp</span><span class="p">,</span><span class="w"> </span><span class="n">a_light</span><span class="p">;</span>
 
@@ -1433,8 +1529,10 @@
 <span class="w">    </span><span class="n">adc_init</span><span class="p">();</span>
 <span class="w">    </span><span class="n">dac_init</span><span class="p">();</span>
 <span class="w">    </span><span class="n">uart_init</span><span class="p">();</span>
-<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+<span class="w">    </span><span class="n">timer_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
 <span class="w">    </span><span class="n">help</span><span class="p">();</span>
+<span class="w">    </span><span class="n">t_loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
 
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="cm">/* ---- help on key / SW0 ---- */</span>
@@ -1461,12 +1559,6 @@
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 
-<span class="w">        </span><span class="cm">/* ---- DAC: new step every 3 s ---- */</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tick</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">DAC1DATL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dac_steps</span><span class="p">[</span><span class="n">dac_i</span><span class="p">];</span>
-<span class="w">            </span><span class="n">dac_i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">dac_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-
 <span class="w">        </span><span class="cm">/* ---- measure ---- */</span>
 <span class="w">        </span><span class="n">a_fvr</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">adc_read_avg</span><span class="p">(</span><span class="n">CH_FVR</span><span class="p">);</span>
 <span class="w">        </span><span class="n">a_temp</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">adc_read_avg</span><span class="p">(</span><span class="n">CH_TEMP</span><span class="p">);</span>
@@ -1487,18 +1579,30 @@
 <span class="w">            </span><span class="n">r_ldr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R_LDR_PULLDOWN</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">vdd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_raw</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">v_raw</span><span class="p">;</span><span class="w">          </span><span class="cm">/* photocell on top, R3 below */</span>
 <span class="w">        </span><span class="p">}</span>
 
+<span class="w">        </span><span class="cm">/* ---- is the temperature outside the safe range? ---- */</span>
+<span class="w">        </span><span class="n">temp_bad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">-98.0f</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_HIGH_ALERT_C</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">t_c</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TEMP_LOW_ALERT_C</span><span class="p">))</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
 <span class="w">        </span><span class="cm">/* ---- ribbon outputs ---- */</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ta</span><span class="p">,</span><span class="w"> </span><span class="n">la</span><span class="p">,</span><span class="w"> </span><span class="n">hb</span><span class="p">,</span><span class="w"> </span><span class="n">uo</span><span class="p">;</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ribbon_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'1'</span><span class="p">)</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="n">ta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ribbon_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">la</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">ta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">-98.0f</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_ALERT_C</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">                </span><span class="n">la</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">v_light</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LIGHT_ALERT_V</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">                </span><span class="n">hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)((</span><span class="n">tick</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="w">                </span><span class="n">uo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ribbon_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'1'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="cm">/* test: everything high */</span>
+<span class="w">            </span><span class="n">hb_auto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">TEMP_ALERT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">LIGHT_ALERT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">UART_OUT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">DAC1DATL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp_level_code</span><span class="p">(</span><span class="n">TEMP_LEVEL_FULL_C</span><span class="p">,</span><span class="w"> </span><span class="n">vdd</span><span class="p">);</span><span class="w">     </span><span class="cm">/* 3.3 V */</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ribbon_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="cm">/* test: everything low */</span>
+<span class="w">            </span><span class="n">hb_auto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">TEMP_ALERT</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">LIGHT_ALERT</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">UART_OUT</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">DAC1DATL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                                           </span><span class="cm">/* 0 V */</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">                                </span><span class="cm">/* automatic */</span>
+<span class="w">            </span><span class="n">TEMP_ALERT</span><span class="p">(</span><span class="n">temp_bad</span><span class="p">);</span>
+<span class="w">            </span><span class="n">LIGHT_ALERT</span><span class="p">((</span><span class="n">v_light</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LIGHT_ALERT_V</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">UART_OUT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">DAC1DATL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp_level_code</span><span class="p">(</span><span class="n">t_c</span><span class="p">,</span><span class="w"> </span><span class="n">vdd</span><span class="p">);</span><span class="w">                   </span><span class="cm">/* TEMP_LEVEL = temperature */</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">hb_auto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="cm">/* back from a test key: restart the heartbeat */</span>
+<span class="w">                </span><span class="n">hb_last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
+<span class="w">                </span><span class="n">hb_auto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
-<span class="w">            </span><span class="n">TEMP_ALERT</span><span class="p">(</span><span class="n">ta</span><span class="p">);</span><span class="w"> </span><span class="n">LIGHT_ALERT</span><span class="p">(</span><span class="n">la</span><span class="p">);</span><span class="w"> </span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="n">hb</span><span class="p">);</span><span class="w"> </span><span class="n">UART_OUT</span><span class="p">(</span><span class="n">uo</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">timer_ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="cm">/* fallback only: change once per loop */</span>
+<span class="w">                </span><span class="n">LATD</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">paused</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1534,7 +1638,8 @@
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" PIC supply  "</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_put_f2</span><span class="p">(</span><span class="n">vdd</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" V"</span><span class="p">);</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vdd</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4.5f</span><span class="p">)</span><span class="w"> </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"   !! not 5 V - set the Nano target voltage to 5.0"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="n">vdd</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4.0f</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"   (USB power: signals are 0 to 3.3 V)"</span>
+<span class="w">                                 </span><span class="o">:</span><span class="w"> </span><span class="s">"   (5 V supply: signals are 0 to 5 V)"</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s"> ------------------------------------------------</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" TEMP    "</span><span class="p">);</span>
@@ -1564,16 +1669,32 @@
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="n">BTN_PRESSED</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"PRESSED"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"released"</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
-<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" DAC out "</span><span class="p">);</span>
+<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" TEMP_LEVEL "</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_put_f2</span><span class="p">(</span><span class="n">vdd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="n">DAC1DATL</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">256.0f</span><span class="p">);</span>
-<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" V    (TEMP_LEVEL, ribbon pin 6)</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" V  (ribbon pin 6: 0 V = 0 C, 3.3 V = 50 C)</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" RED LED "</span><span class="p">);</span>
-<span class="w">            </span><span class="n">uart_puts</span><span class="p">((</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">-98.0f</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_ALERT_C</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"ON  (hotter than 27 C)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"off (27 C or cooler)"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">temp_bad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"off (safe range "</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_LOW_ALERT_C</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" to "</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_HIGH_ALERT_C</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" C)"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_HIGH_ALERT_C</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"ON  (too hot, above "</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_HIGH_ALERT_C</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" C)"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"ON  (too cold, below "</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_put_f1</span><span class="p">(</span><span class="n">TEMP_LOW_ALERT_C</span><span class="p">);</span>
+<span class="w">                </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" C)"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">timer_ok</span><span class="p">)</span><span class="w"> </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" !! Timer0 check failed - heartbeat is not 1 Hz</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">" RIBBON  pin2 TEMP_ALERT "</span><span class="p">);</span><span class="w">  </span><span class="n">uart_putc</span><span class="p">((</span><span class="n">LATF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x04</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'1'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'0'</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"   pin3 LIGHT_ALERT "</span><span class="p">);</span><span class="w">      </span><span class="n">uart_putc</span><span class="p">((</span><span class="n">LATF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x08</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'1'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'0'</span><span class="p">);</span>
-<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"   pin5 HEARTBEAT "</span><span class="p">);</span><span class="w">        </span><span class="n">uart_putc</span><span class="p">((</span><span class="n">LATD</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x10</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'1'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'0'</span><span class="p">);</span>
+<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"   pin5 HEARTBEAT "</span><span class="p">);</span>
+<span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="n">ribbon_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'a'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"1 Hz"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">((</span><span class="n">LATD</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x10</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"1"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"0"</span><span class="p">));</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"</span><span class="se">\r\n</span><span class="s">         pin4 UART out "</span><span class="p">);</span><span class="w">   </span><span class="n">uart_putc</span><span class="p">((</span><span class="n">LATC</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x04</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'1'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'0'</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"     pin1 UART in "</span><span class="p">);</span><span class="w">        </span><span class="n">uart_putc</span><span class="p">(</span><span class="n">UART_IN</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'1'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'0'</span><span class="p">);</span>
 <span class="w">            </span><span class="n">uart_puts</span><span class="p">(</span><span class="s">"     mode: "</span><span class="p">);</span>
@@ -1583,15 +1704,23 @@
 
 <span class="w">        </span><span class="cm">/* ---- LEDs ---- */</span>
 <span class="w">        </span><span class="n">YELLOW_TOGGLE</span><span class="p">();</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">-98.0f</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_c</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">TEMP_ALERT_C</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* red = too hot (real temperature, */</span>
-<span class="w">            </span><span class="n">RED_ON</span><span class="p">();</span><span class="w">                               </span><span class="cm">/* not the 1 / 0 test keys)         */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp_bad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="cm">/* red = too hot or too cold (real temperature, */</span>
+<span class="w">            </span><span class="n">RED_ON</span><span class="p">();</span><span class="w">                   </span><span class="cm">/* not the 1 / 0 test keys)                     */</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">RED_OFF</span><span class="p">();</span>
 <span class="w">        </span><span class="p">}</span>
 
-<span class="w">        </span><span class="n">tick</span><span class="o">++</span><span class="p">;</span>
 <span class="w">        </span><span class="n">reading</span><span class="o">++</span><span class="p">;</span>
-<span class="w">        </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">900</span><span class="p">);</span>
+
+<span class="w">        </span><span class="cm">/* ---- wait for the rest of the second (the heartbeat keeps running) ---- */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">timer_ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">timer_now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t_loop</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TICKS_PER_SECOND</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hb_service</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">t_loop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timer_now</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">delay_ms</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w">              </span><span class="cm">/* fallback if Timer0 did not pass its check */</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>

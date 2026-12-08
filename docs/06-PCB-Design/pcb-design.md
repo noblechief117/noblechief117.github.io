@@ -8,20 +8,20 @@ title: PCB Design
 **Team:** Team 102 – Project Aurora<br>
 **Subsystem:** Storage Environment (Board D: Temperature & Light)<br>
 **ECAD tool:** KiCad 10<br>
-**PCB revision:** 1, as manufactured (schematic revision 5 = as built)<br>
-**Last updated:** November 30, 2026
+**PCB revision:** 1, as manufactured (schematic revision 6 = final, as built)<br>
+**Last updated:** December 7, 2026
 
 ## What this page is
 
-This page has the printed circuit board layout of my **Storage Environment board**. It is the second step of the subsystem design: the [Schematics](../04-Schematic/schematic.md) page says *what* is connected, this page shows *where* every part sits on the board and how the copper traces connect them. I laid the board out for the Peralta 109 PCB mill, so it follows the Peralta mill rules (two copper layers, 15 mil signal traces, 40 mil power traces, standard drill sizes). In the end the mill could not make the boards, and the board was **manufactured by JLCPCB** as part of the Team 102 order, from exactly the Gerber files on this page. Everything here shows the board **as manufactured**. What I changed while building and testing it is listed in [The board as manufactured and built](#the-board-as-manufactured-and-built).
+This page has the printed circuit board layout of my **Storage Environment board**. It is the second step of the subsystem design: the [Schematics](../04-Schematic/schematic.md) page says *what* is connected, this page shows *where* every part sits on the board and how the copper traces connect them. I laid the board out for the Peralta 109 PCB mill, so it follows the Peralta mill rules (two copper layers, 15 mil signal traces, 40 mil power traces, standard drill sizes). In the end the mill could not make the boards, and the board was **manufactured by JLCPCB** as part of the Team 102 order, from exactly the Gerber files on this page. Everything here shows the board **as manufactured**: the layout images from KiCad, photos of the bare and the finished board, and the design and manufacturing files. What I changed while building, testing and connecting it to the team system is listed in [The board as manufactured and built](#the-board-as-manufactured-and-built).
 
 ## Downloads
 
 | File | What it is |
 |:--|:--|
 | [Storage_Environment_Board_SK_pcb.pdf](files/Storage_Environment_Board_SK_pcb.pdf) | PDF of the layout, page 1 = top copper, page 2 = bottom copper (seen from the bottom, so the text reads normally). Plotted 1:1, so it can be printed at 100 % to check the footprints against the real parts |
-| [Storage_Environment_Board_SK_KiCad.zip](files/Storage_Environment_Board_SK_KiCad.zip) | The whole KiCad project: schematic (rev 5, as built), PCB (rev 1, as manufactured), my symbol library `EGR304_Sam.kicad_sym`, my footprint library `EGR304_SK.pretty`, the library tables and the Gerber folder |
-| [SamKholmuminov102.zip](files/SamKholmuminov102.zip) | The manufacturing files only (Gerber layers + Excellon drill files). This set was first submitted to Peralta 109 and is the set JLCPCB made the board from |
+| [Storage_Environment_Board_SK_KiCad.zip](files/Storage_Environment_Board_SK_KiCad.zip) | **Final ECAD project (zip).** The whole KiCad project: schematic (rev 6, final), PCB (rev 1, as manufactured), my symbol library `EGR304_Sam.kicad_sym`, my footprint library `EGR304_SK.pretty`, the library tables and the Gerber folder |
+| [SamKholmuminov102.zip](files/SamKholmuminov102.zip) | **Gerber files (zip).** The manufacturing files only (Gerber layers + Excellon drill files). This set was first submitted to Peralta 109 and is the set JLCPCB made the board from |
 | [Storage_Environment_Board_SK_DFM_report.pdf](files/Storage_Environment_Board_SK_DFM_report.pdf) | The DFM (design for manufacturing) analysis report of the Gerber set from the free JLCPCB online tool, jlcdfm.com |
 | [Storage_Environment_Board_SK_pcb_top.png](images/Storage_Environment_Board_SK_pcb_top.png) | Top copper layer as an image (Figure 1) |
 | [Storage_Environment_Board_SK_pcb_bottom.png](images/Storage_Environment_Board_SK_pcb_bottom.png) | Bottom copper layer as an image, mirrored so it looks the way the real board looks when you turn it over (Figure 2) |
@@ -33,6 +33,22 @@ This page has the printed circuit board layout of my **Storage Environment board
 
 ![Bottom copper layer of the Storage Environment board, mirrored](images/Storage_Environment_Board_SK_pcb_bottom.png)
 **Figure 2:** Bottom copper layer, shown from the bottom side. The text (BOTTOM / TEAM 102 / AURORA / SK) reads normally from this side.
+
+## Photos of the real board
+
+The four photos below show the board made by JLCPCB from the Gerber files on this page: first the bare board as it arrived, then the same board with every part soldered.
+
+![Photo of the bare PCB, top side](images/Storage_Environment_Board_SK_photo_raw_top.jpg)
+**Figure 3:** Bare PCB, top (front) side, before soldering. The white silkscreen shows where each part goes. The Curiosity Nano goes in the two long rows on the left. "SK" and "TOP / TEAM 102 / AURORA" are cut into the copper on the right.
+
+![Photo of the bare PCB, bottom side](images/Storage_Environment_Board_SK_photo_raw_bottom.jpg)
+**Figure 4:** Bare PCB, bottom (back) side, before soldering. "TEAM 102 / AURORA / BOTTOM / SK" is in the copper on the left.
+
+![Photo of the finished PCB, top side](images/Storage_Environment_Board_SK_photo_final_top.jpg)
+**Figure 5:** Finished PCB, top (front) side, with all parts soldered and the Curiosity Nano plugged in, as at the hardware check-off. The barrel jack J2 is not on the board itself: it hangs on the two black wires in the top right corner (Table 6). In the final team system the Nano was moved to a breadboard next to the board and connected with jumper wires (Table 6); the board itself is the same.
+
+![Photo of the finished PCB, bottom side](images/Storage_Environment_Board_SK_photo_final_bottom.jpg)
+**Figure 6:** Finished PCB, bottom (back) side, with all solder joints. No trace was cut and no wire was added on the copper.
 
 ## The board in numbers
 
@@ -57,7 +73,7 @@ I placed the parts section by section, the same way the schematic is drawn, and 
 
 * **Curiosity Nano (U1)** runs top to bottom on the left of the board, USB connector at the top edge so the cable can be plugged in without touching anything else. It plugs into two 1×28 female headers (my `Curiosity_Nano_2x28_P2.54mm_SK` footprint), so the Nano can be pulled off and used elsewhere. Nothing is mounted under it; only traces run there.
 * **All connectors on the left edge:** J1 (team ribbon cable, top), J3 (spare GPIO) and J4 (power / analog spare) below it. The ten J3 traces come straight across from the Nano's left row without crossing each other. J4 is turned so its +5 V pin is at the bottom, next to the 40 mil +5 V trace that comes along the bottom edge.
-* **Power input in the top right corner:** barrel jack J2 near the top edge, then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.3 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.
+* **Power input in the top right corner:** barrel jack J2 near the top edge, then the fuse clips F1, then the L7805 regulator U2 with C1, C3 on its input and C2 on its output, in that order, so the 9 V current takes the shortest path. The regulator tab faces the top edge so a clip-on heat sink would still fit (it is not needed, the dissipation is 0.26 W). TP1 (VIN), TP2 (+5V) and TP3 (Earth) sit next to the regulator.
 * **Nano power jumpers JP1, JP2 and C4** are directly beside the Nano's VTG, VOFF and GND pins (top of the right row) so the bypass capacitor is as close to VTG as possible.
 * **Op-amp U3** sits in the middle of the right half. Its bypass capacitor C8 is right at pin 4 (VDD). The light channel parts (R4, R5, R6, C5, TP4) are on the left of U3, between U3 and the Nano, because that signal goes to the Nano. The temperature channel parts (R8, C7, TP5) are below and left of U3 for the same reason. The DAC buffer resistor R9 is above U3, where the TEMP_LEVEL trace leaves for the ribbon cable.
 * **Sensors on the right edge:** the photocell R2 with its divider resistor R3, and the thermistor RT1 with R7, are on the outer edge so they see the light and the air in the storage area and are not shaded by the Nano or the regulator.
@@ -127,7 +143,7 @@ The board setup in KiCad uses the values from the course page *PCB design rules 
 |:--|:--|
 | All components have footprints | 40 of 40, all from `EGR304_SK.pretty` (Table 2) |
 | Bypass capacitors close to the regulator and the IC power pins | C1/C3 at the regulator input, C2 at its output, C4 at the Nano VTG pin, C8 at the MCP6004 pin 4 |
-| Power and ground traces ≥ 40 mil, sized with a trace width calculator | 40 mil; at 75 mA (0.5 A fuse worst case) a 40 mil trace stays below 10 °C rise even in 0.5 oz copper (the manufactured board has 1 oz) |
+| Power and ground traces ≥ 40 mil, sized with a trace width calculator | 40 mil; at 65 mA (0.5 A fuse worst case) a 40 mil trace stays below 10 °C rise even in 0.5 oz copper (the manufactured board has 1 oz) |
 | Board space for mechanical constraints | the Nano, the ribbon header and the button are all at the edges; the USB cable leaves the board at the top and the ribbon cable at the left. The jack is the exception in revision 1 (see Table 6) |
 | Top and bottom copper labeled with "top", "bottom" and the group name | TOP / BOTTOM, TEAM 102 AURORA, SK in copper on both sides |
 | Few vias, no vias under components | 3 vias, none under a part |
@@ -159,7 +175,7 @@ The first order request went to the Peralta site (fultonapps.asu.edu/polylab): o
 
 ## The board as manufactured and built
 
-The copper, the holes and the outline of the finished board are exactly the files above (PCB revision 1). Nothing was cut or re-routed. Two things are different on the built board, and both are also on the [Schematics](../04-Schematic/schematic.md) page:
+The copper, the holes and the outline of the finished board are exactly the files above (PCB revision 1). Nothing was cut or re-routed. Five things are different on the final hardware. They are also on the [Schematics](../04-Schematic/schematic.md) page:
 
 *Table 6: Differences between the design files and the built board*
 
@@ -167,12 +183,15 @@ The copper, the holes and the outline of the finished board are exactly the file
 |:--|:--|:--|:--|
 | Barrel jack J2 | Soldered flat on the board | Mounted **on two short wires**: the square pad (pad 1) goes to the jack's center pin (+), the round pad next to it (pad 2) goes to the sleeve pin (−). The third hole is empty | In revision 1 the jack footprint is turned the wrong way: the plug opening faces into the board, and R1 and D1 sit in front of it, so a plug cannot go in. Turning the jack around is not possible because that would swap + and − |
 | R5 (light gain stage) | 33 kΩ, gain 4.3 | **10 kΩ, gain 2** (same footprint) | With the real photocell the gain of 4.3 hit the top of the range in normal room light |
+| Curiosity Nano U1 | Plugged into the two 1×28 sockets on the board | In the final team system: **on a breadboard next to the board, connected with jumper wires** | With the Nano in the sockets some pins did not make reliable contact. On wires every connection is solid |
+| Four signals | TEMP_ADC on RA0, BTN on RD7, TEMP_ALERT on RD1, LIGHT_ALERT on RD2 | **TEMP_ADC on RA4, BTN on RA5, TEMP_ALERT on RF2, LIGHT_ALERT on RF3** | Moved while rewiring the Nano with jumper wires. The firmware uses the new pins. The copper traces to the old socket pins are still there, they are just not used |
+| Power in the final system | 9 V adapter → fuse → L7805 → 5 V rail | **USB cable of the Nano, 3.3 V.** The Nano's regulator feeds the board, the adapter is unplugged | Team 102 uses 3.3 V logic for every board-to-board signal. The adapter and regulator were tested at the hardware check-off and work |
 
-Everything else is built as drawn: the Curiosity Nano plugs into its two 1×28 sockets, the MCP6004 sits in its DIP socket, and the fuse sits in its clips.
+Everything else is built as drawn: the MCP6004 sits in its DIP socket, the fuse sits in its clips, and every other part is soldered where the silkscreen shows it.
 
-**What a revision 2 would change:** rotate J2 by 180° so the plug opening points off the top edge of the board, and print 10 kΩ for R5. No other change is needed.
+**What I would change on a next board** is on its own page: [Hardware V2.0](../08-Hardware-V2.0/hardware-v2.md).
 
-**How it was checked:** before the Nano and the op-amp were plugged in, I checked that +5 V and Earth were not shorted and that the regulator gives 5 V at TP2. The board then went through the hardware check-off: regulated power, programming the Nano over USB, the ribbon cable pins, and both sensor channels before and after the amplifier. The program used for this is on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page.
+**How it was checked:** before the Nano and the op-amp were plugged in, I checked that +5 V and Earth were not shorted and that the regulator gives 5 V at TP2. The board then went through the hardware check-off: regulated power, programming the Nano over USB, the ribbon cable pins, and both sensor channels before and after the amplifier. After the check-off the board was connected to the team hub through the ribbon cable with the wiring in Table 6. The final program is on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page.
 
 
 ## Sources I used

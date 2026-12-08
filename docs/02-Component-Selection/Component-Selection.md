@@ -7,11 +7,13 @@ title: Component Selection
 **Name:** Sam Kholmuminov<br>
 **Team:** Team 102 – Project Aurora<br>
 **Subsystem:** Storage Environment (Board D: Temperature & Light)<br>
-**Last updated:** October 13, 2026
+**Last updated:** December 7, 2026 (final design)
 
 ## What this page is
 
-My board is the **Storage Environment** board in Project Aurora. It watches the temperature and the light level inside the storage area, cleans up the sensor signals with an op-amp, converts them with the ADC on the PIC18F57Q43 Curiosity Nano, and sends alerts to my teammates over the team's 8-wire ribbon cable.
+My board is the **Storage Environment** board in Project Aurora. It watches the temperature and the light level inside the storage area, cleans up the sensor signals with an op-amp, converts them with the ADC on the PIC18F57Q43 Curiosity Nano, and sends alerts to the team's hub board over the 8-wire ribbon cable.
+
+This is the final version of the page. The parts I chose in October are the parts on the finished board; nothing had to be replaced by a different part. What changed after building and testing is small and is marked where it applies: the gain of the light amplifier went from 4.3 to 2, the current estimate was redone in the course power budget template (about 52 mA, 65 mA with margin), and the pin table at the end shows the pins the final board really uses.
 
 For every major block in my [block diagram](../01-Block-Diagram/06-block-diagram.md) I looked at at least three real parts, listed the good and bad points of each, and then picked one.
 
@@ -23,15 +25,22 @@ How I chose (the rules I had to follow):
 * My board needs a **5 V linear regulator**, a **barrel jack** for a 9 V wall adapter, and a **removable fuse**.
 * No daughter boards or breakout boards.
 
-## Major components on my board
+## Final major components
 
-| Block in my block diagram | Part type | Why it is "major" |
-|:--|:--|:--|
-| Light sensor | Resistive light sensor + amplifier | Sensor (the main analog sensor of my subsystem) |
-| Temperature sensor | Resistive temperature sensor + buffer | Sensor |
-| Signal conditioning | Op-amp IC | Integrated circuit on the board |
-| 5 V regulator | Linear regulator IC | Power |
-| External power | 9 V wall adapter | Power source |
+*Table A: Major components of the final board (no passive parts)*
+
+| Block in my block diagram | Final part | Manufacturer and part number | Why this part | Product requirement it serves |
+|:--|:--|:--|:--|:--|
+| Light sensor | CdS photocell (light-dependent resistor) | Advanced Photonix NSL-19M51 | Largest signal with the simplest circuit; a divider and a small gain are enough | SW7: measures the light in the storage area |
+| Temperature sensor | 10 kΩ NTC thermistor | TDK B57164K0103J000 | About 58 mV per °C from a plain divider, so no gain stage is needed | SW7: measures the temperature in the storage area |
+| Signal conditioning | Quad rail-to-rail op-amp, 14-pin DIP | Microchip MCP6004-I/P | Four amplifiers in one chip, outputs reach both supply rails, works from 1.8 V to 6 V | SW7: clean, full-range signals for a reliable warning |
+| Microcontroller | PIC18F57Q43 Curiosity Nano | Microchip DM164150 | Required by the course; has the 12-bit ADC and the DAC the board needs | SW7, SW8: reads the sensors and decides on the board itself; UX4: heartbeat to the hub |
+| 5 V regulator | 5 V linear regulator, TO-220 | STMicroelectronics L7805CV | More than 20 times the current the board needs, stays cool without a heat sink | M4: a power system that passes the basic check |
+| External power | 9 V, 670 mA regulated wall adapter | Bel Power Solutions SWI6-9-N-P5 | A storage monitor runs all day, so a wall supply and not a battery | SW7: monitoring that never runs out |
+
+The requirement numbers are from the Product Requirements page of our [team report](https://asu-egr304-2026-f-102.github.io/). The main one for my board is **SW7**: *"The device should measure temperature and light conditions and warn the user when the storage conditions are outside the selected safe range."* The sections below show the options I compared for each block and how I decided.
+
+In the final system the board was powered from the Curiosity Nano's USB supply at 3.3 V, because the team's boards use 3.3 V signals. All the parts above work at 3.3 V: the op-amp is rated from 1.8 V, the PIC from 1.8 V, and both sensors are plain resistors.
 
 ---
 
@@ -49,7 +58,7 @@ How I chose (the rules I had to follow):
 
 **Choice:** Option 1, the NSL-19M51 CdS photocell.
 
-**Rationale:** My job is a simple one: "is the storage area lit or dark, and roughly how bright is it." The photocell gives the biggest signal with the simplest circuit. In the dark its resistance is in the megaohms; under room light it drops to tens of kilohms. That means the divider output (photocell from 5 V, 3.3 kΩ to ground) moves by volts, not millivolts, so the op-amp stage only needs a small gain (about 4) to spread the interesting part of the range across the full 0–5 V ADC input. The photodiode (Option 2) is the more precise sensor, but it would force me to build a transimpedance amplifier with a megaohm feedback resistor, and a circuit like that is sensitive to board leakage, noise and layout mistakes, which is a real risk on a first PCB. The phototransistor (Option 3) is a good middle ground, but its 6 V rating leaves no margin on a 5 V rail and its part-to-part spread is large, so I would have to calibrate every board anyway. The photocell is also the part I already breadboarded and drew in my Sensor Design schematic, so choosing it keeps my schematic, symbol library and footprint library unchanged.
+**Rationale:** My job is a simple one: "is the storage area lit or dark, and roughly how bright is it." The photocell gives the biggest signal with the simplest circuit. In the dark its resistance is in the megaohms; under room light it drops to tens of kilohms. That means the divider output (photocell from 5 V, 3.3 kΩ to ground) moves by volts, not millivolts, so the op-amp stage only needs a small gain (2 on the final board; I first planned about 4, which turned out to be too much for normal room light) to spread the interesting part of the range across the full 0–5 V ADC input. The photodiode (Option 2) is the more precise sensor, but it would force me to build a transimpedance amplifier with a megaohm feedback resistor, and a circuit like that is sensitive to board leakage, noise and layout mistakes, which is a real risk on a first PCB. The phototransistor (Option 3) is a good middle ground, but its 6 V rating leaves no margin on a 5 V rail and its part-to-part spread is large, so I would have to calibrate every board anyway. The photocell is also the part I already breadboarded and drew in my Sensor Design schematic, so choosing it keeps my schematic, symbol library and footprint library unchanged.
 
 ---
 
@@ -67,7 +76,7 @@ How I chose (the rules I had to follow):
 
 **Choice:** Option 1, the TDK B57164K0103J000 10 kΩ NTC thermistor.
 
-**Rationale:** The thermistor wins on signal size and on price. With a plain 10 kΩ divider on the 5 V rail, its output changes about 58 mV for every degree, which is almost six times more than the 10 mV per degree from the two IC sensors. That big swing means I do not need any gain for this channel, just one op-amp wired as a unity-gain buffer plus an RC low-pass filter, and the PIC's ADC still gets good resolution (about 0.02 °C per ADC step with the 12-bit ADC). The thermistor's non-linear curve is handled by the B-equation in software (B = 4300 K from the datasheet), which is a few lines of C. Its ±5 % tolerance gives roughly ±1–2 °C of error; that is fine for an alert that triggers when a storage area gets too warm or too cold, and I can calibrate the offset once against a thermometer. Because it is a plain resistor it also cannot be damaged by reversed power and does not need a supply pin or a bypass capacitor.
+**Rationale:** The thermistor wins on signal size and on price. With a plain 10 kΩ divider on the 5 V rail, its output changes about 58 mV for every degree, which is almost six times more than the 10 mV per degree from the two IC sensors. That big swing means I do not need any gain for this channel, just one op-amp wired as a unity-gain buffer plus an RC low-pass filter, and the PIC's ADC still gets good resolution (about 0.02 °C per ADC step with the 12-bit ADC). The thermistor's non-linear curve is handled in software with the resistance table from the datasheet (B = 4300 K), which is a few lines of C. Its ±5 % tolerance gives roughly ±1–2 °C of error; that is fine for an alert that triggers when a storage area gets too warm or too cold, and I can calibrate the offset once against a thermometer. Because it is a plain resistor it also cannot be damaged by reversed power and does not need a supply pin or a bypass capacitor.
 
 ---
 
@@ -94,19 +103,19 @@ How I chose (the rules I had to follow):
 
 **What it has to do:** take 9 V (up to 12 V) from the barrel jack and make a clean 5 V rail for the Curiosity Nano, the op-amp, the sensors and the LEDs. The course requires a linear regulator, through-hole, that accepts 9–12 V in and gives 5 V out.
 
-How much current does my board need? Worst case, everything on: Curiosity Nano with the PIC running at full speed about 25 mA, three LEDs on at once about 30 mA, op-amp 0.4 mA, sensor dividers under 1 mA. That is about 60 mA; with the 25 % safety margin the course asks for, I plan for **75 mA**. The regulator will then dissipate (9 V − 5 V) × 0.075 A = 0.3 W from the 9 V adapter, or about 0.5 W if a 12 V adapter is used. A TO-220 package in free air rises roughly 50–65 °C per watt (datasheet junction-to-ambient figure), so that is a 15–35 °C rise and no heat sink is needed.
+How much current does my board need? Worst case, everything on: Curiosity Nano with the PIC running at full speed about 25 mA, three LEDs on at once about 23 mA, op-amp under 1 mA, sensor dividers and other small loads about 3 mA. That is about 52 mA; with the 25 % safety margin the course asks for, I plan for **65 mA** (the full list is on the [Power Budget](../05-Power-Budget/Power-Budget.md) page). The regulator then dissipates (9 V − 5 V) × 0.065 A = 0.26 W from the 9 V adapter, or about 0.45 W if a 12 V adapter is used. A TO-220 package in free air rises roughly 50–65 °C per watt (datasheet junction-to-ambient figure), so that is a 13–30 °C rise and no heat sink is needed.
 
 *Table 4: Voltage regulator options*
 
 | **Solution** | **Pros** | **Cons** |
 |:--|:--|:--|
-| ![](images/l7805cv.jpg)<br>**Option 1.**<br>L7805CV 5 V linear regulator, TO-220<br>STMicroelectronics<br>**$1.08 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964) · [Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf) | \* 1.5 A rating, about 20 times my 75 mA need, so it runs cool and I can add features later<br>\* Accepts up to 35 V in, so 9 V or 12 V adapters both work with margin<br>\* Built-in thermal shutdown and short-circuit protection<br>\* Needs only two capacitors<br>\* TO-220 tab can take a heat sink if ever needed | \* Needs at least 7 V in (2 V dropout), so it could not run from a tired 9 V battery<br>\* Wastes the extra voltage as heat (all linear regulators do) |
+| ![](images/l7805cv.jpg)<br>**Option 1.**<br>L7805CV 5 V linear regulator, TO-220<br>STMicroelectronics<br>**$1.08 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964) · [Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf) | \* 1.5 A rating, more than 20 times my 65 mA need, so it runs cool and I can add features later<br>\* Accepts up to 35 V in, so 9 V or 12 V adapters both work with margin<br>\* Built-in thermal shutdown and short-circuit protection<br>\* Needs only two capacitors<br>\* TO-220 tab can take a heat sink if ever needed | \* Needs at least 7 V in (2 V dropout), so it could not run from a tired 9 V battery<br>\* Wastes the extra voltage as heat (all linear regulators do) |
 | ![](images/lm2940ct.jpg)<br>**Option 2.**<br>LM2940CT-5.0 low-dropout 5 V regulator, TO-220<br>Texas Instruments<br>**$2.00 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/texas-instruments/LM2940CT-5-0-NOPB/32575) · [Datasheet](https://www.ti.com/lit/gpn/lm2940-n) | \* Low dropout (about 0.5–1 V), so it keeps regulating even when the input sags to 6 V, which is good for batteries<br>\* 1 A rating, thermal, short-circuit and reverse-polarity protection<br>\* Same TO-220 footprint and pinout as the L7805 | \* Almost twice the price for a benefit (low dropout) that a 9 V wall adapter does not need<br>\* Needs a larger output capacitor (22 µF or more) with a specific ESR range or it can oscillate |
-| ![](images/l78l05acz.jpg)<br>**Option 3.**<br>L78L05ACZ 5 V linear regulator, TO-92<br>STMicroelectronics<br>**$0.27 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/stmicroelectronics/L78L05ACZ/634716) · [Datasheet](https://www.st.com/resource/en/datasheet/l78l.pdf) | \* Least expensive and tiny<br>\* Same protections as the L7805 and up to 30 V input | \* Only 100 mA maximum, so my 75 mA plan leaves almost no margin and any new feature would overload it<br>\* TO-92 package has no tab and heats up fast: 0.3 W gives roughly a 50 °C rise with no way to add a heat sink |
+| ![](images/l78l05acz.jpg)<br>**Option 3.**<br>L78L05ACZ 5 V linear regulator, TO-92<br>STMicroelectronics<br>**$0.27 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/stmicroelectronics/L78L05ACZ/634716) · [Datasheet](https://www.st.com/resource/en/datasheet/l78l.pdf) | \* Least expensive and tiny<br>\* Same protections as the L7805 and up to 30 V input | \* Only 100 mA maximum, so my 65 mA plan leaves little margin and any new feature would overload it<br>\* TO-92 package has no tab and heats up fast: 0.26 W gives roughly a 50 °C rise with no way to add a heat sink |
 
 **Choice:** Option 1, the L7805CV.
 
-**Rationale:** The L7805CV is the safe, boring choice, and for a power supply that is exactly what I want. It can deliver 20 times the current my board needs, so it never gets near its limit, and the TO-220 tab lets me bolt on a heat sink if I ever add a motor or a bigger load. Its 2 V dropout is not a problem because the course requires a 9 V (or 12 V) wall adapter, which always leaves at least 2 V of headroom; the low-dropout LM2940 would cost twice as much to solve a problem I do not have, and it is pickier about its output capacitor. The small L78L05 is tempting at 27 cents, but 100 mA is too close to my 75 mA plan, and the TO-92 package would run hot with nothing to cool it. The 7805 circuit is also the one shown in the course examples, so it is easy to review and debug.
+**Rationale:** The L7805CV is the safe, boring choice, and for a power supply that is exactly what I want. It can deliver 20 times the current my board needs, so it never gets near its limit, and the TO-220 tab lets me bolt on a heat sink if I ever add a motor or a bigger load. Its 2 V dropout is not a problem because the course requires a 9 V (or 12 V) wall adapter, which always leaves at least 2 V of headroom; the low-dropout LM2940 would cost twice as much to solve a problem I do not have, and it is pickier about its output capacitor. The small L78L05 is tempting at 27 cents, but 100 mA is too close to my 65 mA plan, and the TO-92 package would run hot with nothing to cool it. The 7805 circuit is also the one shown in the course examples, so it is easy to review and debug.
 
 ---
 
@@ -119,12 +128,12 @@ How much current does my board need? Worst case, everything on: Curiosity Nano w
 | **Solution** | **Pros** | **Cons** |
 |:--|:--|:--|
 | ![](images/swi6_9.jpg)<br>**Option 1.**<br>SWI6-9-N-P5 9 V, 670 mA regulated wall adapter, 2.1 × 5.5 mm center-positive plug<br>Bel Power Solutions (CUI)<br>**$16.13 each (I already have one from the course supply kit, so $0 from my budget)**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/bel-power-solutions/SWI6-9-N-P5/5415074) · [Datasheet](https://belfuse.com/media/datasheets/products/power-supplies/SWI6-N.pdf) | \* Regulated output, so the regulator always sees a steady 9 V (unregulated "wall warts" can read 12–14 V at light load)<br>\* 670 mA is about nine times what my board draws<br>\* Runs forever from the wall; no battery to replace<br>\* 9 V means the L7805 only drops 4 V, so it stays cooler than with 12 V<br>\* UL/CSA listed, standard 2.1 mm barrel plug fits the PJ-102A jack<br>\* I already own it | \* Ties the board to a wall outlet<br>\* Expensive if it had to be bought new<br>\* Needs the barrel jack and a fuse on the board |
-| ![](images/swi6_9.jpg)<br>**Option 2.**<br>SWI6-12-N-P5 12 V, 600 mA regulated wall adapter, same plug<br>Bel Power Solutions (CUI)<br>**$15.21 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/bel-power-solutions/SWI6-12-N-P5/5415068) · [Datasheet](https://belfuse.com/media/datasheets/products/power-supplies/SWI6-N.pdf) | \* Also regulated and within the 9–12 V range the course allows<br>\* Extra headroom if a teammate's board or a future actuator needs 12 V<br>\* Slightly less expensive than the 9 V unit | \* The regulator must drop 7 V instead of 4 V, so it dissipates 70 % more heat for the same load (about 0.5 W at 75 mA)<br>\* No benefit for my board, which only needs 5 V<br>\* Would be a new purchase ($15.21 of the $60 budget) |
-| ![](images/battery9v.jpg)<br>**Option 3.**<br>6LR61-1B 9 V alkaline battery (about 480 mAh) with a snap connector<br>PKCELL<br>**$2.00 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/pkcell/6LR61-1B/11629991) · [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2393/6LR61%209V%20%281%29.pdf) | \* Portable, no outlet needed<br>\* Very inexpensive[^1] to try<br>\* Nominal 9 V matches the regulator input | \* Runs out fast: 480 mAh ÷ 60 mA is only about 8 hours, so it would die during one day of use<br>\* Voltage sags from 9 V to about 7 V as it drains, which is right at the 7 V minimum the L7805 needs, so the 5 V rail would start to droop near end of life<br>\* Ongoing cost and waste; needs a holder or snap<br>\* Does not fit a "monitor that runs all the time" |
+| ![](images/swi6_9.jpg)<br>**Option 2.**<br>SWI6-12-N-P5 12 V, 600 mA regulated wall adapter, same plug<br>Bel Power Solutions (CUI)<br>**$15.21 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/bel-power-solutions/SWI6-12-N-P5/5415068) · [Datasheet](https://belfuse.com/media/datasheets/products/power-supplies/SWI6-N.pdf) | \* Also regulated and within the 9–12 V range the course allows<br>\* Extra headroom if a teammate's board or a future actuator needs 12 V<br>\* Slightly less expensive than the 9 V unit | \* The regulator must drop 7 V instead of 4 V, so it dissipates 75 % more heat for the same load (about 0.45 W at 65 mA)<br>\* No benefit for my board, which only needs 5 V<br>\* Would be a new purchase ($15.21 of the $60 budget) |
+| ![](images/battery9v.jpg)<br>**Option 3.**<br>6LR61-1B 9 V alkaline battery (about 480 mAh) with a snap connector<br>PKCELL<br>**$2.00 each**<br>[Product page at Digi-Key](https://www.digikey.com/en/products/detail/pkcell/6LR61-1B/11629991) · [Datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2393/6LR61%209V%20%281%29.pdf) | \* Portable, no outlet needed<br>\* Very inexpensive[^1] to try<br>\* Nominal 9 V matches the regulator input | \* Runs out fast: 480 mAh ÷ 73 mA is only about 6.5 hours, so it would die during one day of use<br>\* Voltage sags from 9 V to about 7 V as it drains, which is right at the 7 V minimum the L7805 needs, so the 5 V rail would start to droop near end of life<br>\* Ongoing cost and waste; needs a holder or snap<br>\* Does not fit a "monitor that runs all the time" |
 
 **Choice:** Option 1, the 9 V regulated wall adapter (already owned).
 
-**Rationale:** My subsystem is a monitor that should run continuously, so a wall adapter is the only option that makes sense; the 9 V battery would last about 8 hours and its voltage would sag below the regulator's 7 V minimum before it is even empty. Between 9 V and 12 V, 9 V is better for my board because the L7805 has to burn the difference between the input and 5 V as heat, and 4 V of difference makes 0.3 W while 7 V makes 0.5 W at the same 75 mA. Either would work, but cooler is better and there is nothing on my board that needs 12 V. I already have a 9 V adapter from the course supply kit, so this choice costs $0 of my $60 budget, and it plugs straight into the PJ-102A barrel jack with a fuse in series as the schematic assignment requires.
+**Rationale:** My subsystem is a monitor that should run continuously, so a wall adapter is the only option that makes sense; the 9 V battery would last about 6.5 hours and its voltage would sag below the regulator's 7 V minimum before it is even empty. Between 9 V and 12 V, 9 V is better for my board because the L7805 has to burn the difference between the input and 5 V as heat, and 4 V of difference makes 0.26 W while 7 V makes 0.45 W at the same 65 mA. Either would work, but cooler is better and there is nothing on my board that needs 12 V. I already have a 9 V adapter from the course supply kit, so this choice costs $0 of my $60 budget, and it plugs straight into the PJ-102A barrel jack with a fuse in series as the schematic assignment requires.
 
 ---
 
@@ -151,45 +160,69 @@ Everything below is from Digi-Key. Parts I already have from the course supply k
 | **Budget** | | | | $60.00 | |
 | **Left for mistakes, spares and changes** | | | | **about $42.04** | |
 
+This was the plan in October. The order I actually placed (four of each main part, $29.23 with shipping) is on the [Bill of Materials](../03-BOM/BOM.md) page.
+
 ---
 
-## Pin table
+## Microcontroller configuration and pin table (final)
 
-How my board connects to the Curiosity Nano and to the team ribbon cable (from my block diagram). The Curiosity Nano has a 56-pin edge connector (two rows of 28, 0.1 in pitch), which is why it needs two female header strips (already on hand).
+This section replaces the pin table from my first submission. It lists every part of the PIC18F57Q43 that the final program uses and every pin, as the board was finally wired.
 
-*Table 7: Pin assignments*
+I did not use the MPLAB Code Configurator (MCC). The program sets every register by hand in one file, `main.c`, so the configuration below is taken straight from the code on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page. The table has the same information an MCC pin and peripheral setup would show.
 
-| PIC18F57Q43 pin | Function | Direction | Connected to |
+*Table 7: PIC18F57Q43 modules used*
+
+| Module | Setting | Used for |
+|:--|:--|:--|
+| Oscillator | Internal high-frequency oscillator, 64 MHz | System clock |
+| Configuration bits | Watchdog timer off, low-voltage programming on, external MCLR | Needed for programming through the Curiosity Nano's on-board debugger |
+| ADC (12-bit) | Reference = the supply (VDD), 16 readings averaged per measurement | Channels ANA4 (temperature), ANA1 (light) and the internal 2.048 V reference |
+| Fixed voltage reference (FVR) | 2.048 V to the ADC | Measuring the PIC's own supply, so the readings are right at 3.3 V and at 5 V |
+| DAC1 (8-bit) | Reference = the supply, output on RA2 | TEMP_LEVEL, the analog line to the hub |
+| UART1 | 9600 baud, 8 data bits, no parity; TX on RF0 and RX on RF1 through pin select (PPS) | Text to the computer through the Curiosity Nano's USB serial port |
+| Digital I/O | Five outputs and one input in use (Table 8) | Alerts, heartbeat, LEDs, button |
+| Weak pull-ups | On RA5, RC3 and RB4 | The button input, the unused ribbon input and the Nano's own button never float |
+
+*Table 8: Pin table of the final board*
+
+| PIC pin | Function | Direction | Connected to |
 |:--|:--|:--|:--|
-| RA0 | ADC input, temperature | in | Thermistor divider through buffer U1C |
-| RA1 | ADC input, light | in | Photocell divider through buffer U1A and gain stage U1B |
-| RA2 | DAC1 output, TEMP_LEVEL | out | Buffer U1D, then ribbon cable J1 pin 6 (analog) |
-| RC5 | Digital output | out | Red warning LED through 330 Ω |
-| RD1 | Digital output, TEMP_ALERT | out | Ribbon cable J1 pin 2 |
-| RD2 | Digital output, LIGHT_ALERT | out | Ribbon cable J1 pin 3 |
+| RA4 | ADC input (ANA4), TEMP_ADC | in | Thermistor divider through buffer U3C and its filter |
+| RA1 | ADC input (ANA1), LIGHT_ADC | in | Photocell divider through buffer U3A, gain stage U3B and its filter |
+| RA2 | DAC1 output, TEMP_LEVEL | out | Buffer U3D, then ribbon cable J1 pin 6 |
+| RA5 | Digital input, button | in | Pushbutton SW1 with its 10 kΩ pull-up |
+| RC5 | Digital output | out | Red warning LED D2 through 330 Ω (on above 27 °C) |
+| RD5 | Digital output | out | Yellow LED D3 through 330 Ω (blinks while the program runs) |
+| RF2 | Digital output, TEMP_ALERT | out | Ribbon cable J1 pin 2 |
+| RF3 | Digital output, LIGHT_ALERT | out | Ribbon cable J1 pin 3 |
 | RD4 | Digital output, HEARTBEAT_D | out | Ribbon cable J1 pin 5 |
-| Spare GPIO (one each) | Debug LED, debug pushbutton | out / in | Debug LED through 330 Ω; pushbutton with 10 kΩ pull-up |
-| UART TX / RX | Team upstream / downstream UART | out / in | To be assigned on the team block diagram, brought to spare header pins for now |
-| VTG (5 V) and GND | Power to the Nano | in | 5 V rail from the L7805; VOFF tied low so the Nano's own regulator is off |
+| RF0, RF1 | UART1 TX and RX | out / in | The Curiosity Nano's own USB serial port (not on my PCB) |
+| VTG and GND | Power | in | The board's supply rail and ground |
+| RD1, RD2, RC2, RC3 | Set up by the program, not wired in the final build | out / in | RD1 and RD2 repeat the two alerts, RC2 is held high and RC3 is read with a pull-up. These are the pins the PCB routes to ribbon pins 2, 3, 4 and 1, so the same program also works with the Nano plugged into the PCB sockets |
+| RB4 | Digital input | in | Button SW0 on the Curiosity Nano itself (shows the help text) |
 
-*Table 8: Team ribbon cable J1 (2×4 IDC, course standard)*
+Four of these pins are different from my PCB layout. The PCB routes the temperature signal to RA0, the button to RD7 and the two alerts to RD1 and RD2. In the final build the Curiosity Nano is connected to the board with jumper wires, and these four signals go to RA4, RA5, RF2 and RF3. The [Schematics](../04-Schematic/schematic.md) page has the full wiring table.
+
+*Table 9: Team ribbon cable J1 (2×4 IDC, course standard), final use*
 
 | J1 pin | Course standard | My use |
 |:--|:--|:--|
-| 1 | Digital I/O | spare (team can assign) |
+| 1 | Digital I/O | spare |
 | 2 | Digital I/O | TEMP_ALERT out |
 | 3 | Digital I/O | LIGHT_ALERT out |
-| 4 | Digital I/O | spare (team can assign) |
+| 4 | Digital I/O | spare |
 | 5 | Digital I/O | HEARTBEAT_D out |
-| 6 | Analog I/O | TEMP_LEVEL out (0–5 V, buffered) |
+| 6 | Analog I/O | TEMP_LEVEL out (buffered) |
 | 7 | Analog I/O | spare |
 | 8 | Ground | GND |
+
+All signals on the cable are 0–3.3 V in the final system.
 
 ---
 
 ## Power budget
 
-The full power budget (course Excel template) is on the [Power Budget](../05-Power-Budget/Power-Budget.md) page. Short version: one 5 V rail, about 60 mA worst case, 75 mA with the 25 % margin, supplied by the L7805CV from the 9 V wall adapter, which can source 670 mA.
+The full power budget (course Excel template) is on the [Power Budget](../05-Power-Budget/Power-Budget.md) page. Short version: one 5 V rail, about 52 mA worst case, 65 mA with the 25 % margin, supplied by the L7805CV from the 9 V wall adapter, which can source 670 mA.
 
 ## Sources I used
 

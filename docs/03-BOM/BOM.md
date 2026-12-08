@@ -7,18 +7,22 @@ title: Bill of Materials
 **Name:** Sam Kholmuminov<br>
 **Team:** Team 102 – Project Aurora<br>
 **Subsystem:** Storage Environment (Board D: Temperature & Light)<br>
-**Schematic revision:** 3 (40 reference designators)<br>
+**Schematic revision:** 6, final as built (40 reference designators)<br>
 **Prices and stock checked:** October 30, 2026 (Digi-Key)<br>
-**Last updated:** October 30, 2026
+**Last updated:** December 7, 2026 (final bill of materials)
 
 ## What this page is
 
-This page lists every part on my **Storage Environment board**, where each one comes from, and what it costs. The list comes straight from the Rev 3 KiCad schematic on my [Schematics](../04-Schematic/schematic.md) page (all 40 reference designators), plus the things the schematic does not show as separate symbols: the fuse clips that hold F1, the shunts that go on JP1 and JP2, the female headers the Curiosity Nano plugs into, and the wall adapter that plugs into J2.
+This page lists every part on my **Storage Environment board**, where each one comes from, and what it costs. This is the final bill of materials: it matches the finished board and the final schematic (revision 6) on my [Schematics](../04-Schematic/schematic.md) page, all 40 reference designators, plus the things the schematic does not show as separate symbols: the fuse clips that hold F1, the shunts that go on JP1 and JP2, the female headers the Curiosity Nano plugs into, and the wall adapter that plugs into J2.
+
+The list did not change between the order in October and the finished board, with one exception: **R5 is 10 kΩ** on the final board (it was 33 kΩ in the first design), which lowered the gain of the light amplifier from 4.3 to 2. Both values were already in my resistor kit, so the cost did not change.
+
+Two things on my bench are not in the BOM because they are not parts of the board design: the bare PCB itself (ordered from JLCPCB in the team order, paid by the course) and the jumper wires that connect the Curiosity Nano to the board in the final build (lab stock).
 
 The parts fall into three groups:
 
 * **Buy from Digi-Key** – the sensors, the op-amp, the regulator, the ribbon-cable header, the fuse clips and the jumper shunts. These are the only parts that cost money from my $60 budget.
-* **Peralta 109 general stock** – the 500 mA fuse and the 14-pin DIP socket. The lab keeps both in stock, so I do not need to order them.
+* **Peralta 109 general stock** – the 500 mA fuse and the 14-pin DIP socket. The lab keeps both in stock, so I did not need to order them.
 * **Already on hand** – the Curiosity Nano (issued by the course), the wall adapter, the barrel jack, resistors, capacitors, LEDs, headers and the pushbutton, which I have from the course supply kit and my own stock.
 
 ## Downloads
@@ -42,9 +46,9 @@ The parts fall into three groups:
 | **Budget** | | $60.00 |
 | **Left for changes and mistakes** | | **$30.77** |
 
-Digi-Key notes on its product pages that a tariff may be added at checkout for some parts; if that happens the business office will see it in the cart. Even if it added a few dollars, the order stays far below the budget.
+These are the prices on my purchase request of October 30, 2026. Digi-Key notes on its product pages that a tariff may be added at checkout for some parts. Even with a few dollars added, the order stays far below the budget.
 
-## Parts to buy (Digi-Key)
+## Parts bought from Digi-Key
 
 *Table 2: Purchase list. "Qty on board" is how many one board uses; "Order qty" is what is on the purchase request.*
 
@@ -59,7 +63,7 @@ Digi-Key notes on its product pages that a tariff may be added at checkout for s
 | JP1, JP2 (shunts) | Jumper shunt, 2 position, 2.54 mm, closed top, black | 2 | **10** | Sullins Connector Solutions | SPC02SYAN | [S9001-ND](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375) | $0.029 | $0.29 | [Datasheet (PDF)](datasheets/Sullins_SPC02SYAN_shunt_drawing.pdf) |
 | **Total** | | | **40 pieces** | | | | | **$24.24** | |
 
-The unit prices are Digi-Key's prices on October 30, 2026 for the quantity I am ordering. The fuse clips and the shunts hit a price break at 10 pieces, so 10 of each is cheaper than 8 (clips: 10 for $2.87 instead of 8 for $3.04; shunts: 10 for $0.29 instead of 8 for $0.80).
+The unit prices are Digi-Key's prices on October 30, 2026 for the quantity I ordered. The fuse clips and the shunts hit a price break at 10 pieces, so 10 of each is cheaper than 8 (clips: 10 for $2.87 instead of 8 for $3.04; shunts: 10 for $0.29 instead of 8 for $0.80).
 
 ## Parts from Peralta 109
 
@@ -107,7 +111,7 @@ The assignment says to order one of each part for a breadboard prototype, one fo
 * **4 of each main part** (photocell, thermistor, MCP6004, L7805, Molex header): 1 for the breadboard, 1 for the PCB and 2 spares. The sensors are the parts most likely to be bent, overheated or lost, so two spares is cheap insurance.
 * **10 fuse clips** (2 per board) and **10 shunts** (2 per board): 10 is the first price break on both, and it costs less than ordering 8.
 * **Fuse and DIP socket from Peralta 109**: the lab has a selection of 5 × 20 mm fuses and 14-pin DIP sockets, so ordering them would only add cost and shipping weight.
-* **Everything else on hand**: resistors, capacitors, LEDs, headers, the pushbutton, the barrel jack and the wall adapter came with the course supply kit or are in my parts box, so I am not ordering them. If one of the less common values (3.3 kΩ, 33 kΩ, 100 Ω, 0.33 µF, 1 µF, 10 µF) turns out to be missing, it is a cheap add-on to a later order and the $30 left in the budget covers it.
+* **Everything else on hand**: resistors, capacitors, LEDs, headers, the pushbutton, the barrel jack and the wall adapter came with the course supply kit or are in my parts box, so I did not order them.
 
 Headers come from 1 × 40 strips: the 1 × 10, 1 × 8 and 1 × 2 male headers and the two 1 × 28 female headers for the Nano are snapped or cut to length. All of them are 2.54 mm (0.1 in) pitch, the same as a breadboard.
 
@@ -130,11 +134,12 @@ The assignment asks for hardware that makes the board easy to test and hard to d
 
 * **Vendor:** everything comes from Digi-Key, so there is one purchase request (course template, one vendor per form). It has 7 lines, so no shopping-cart link is needed (that is only required above 10 lines).
 * **Sent to:** Zane Reynolds (10:30 AM section) for approval on October 30, 2026. The business office needs about five business days to place and receive the order, so I sent it as soon as the BOM was done.
-* **Stock:** every part was in stock at Digi-Key on October 30, 2026 (Table 6), so nothing is on back order and the order should ship the same day it is placed.
+* **Stock:** every part was in stock at Digi-Key on October 30, 2026 (Table 6), so nothing was on back order.
+* **Received:** the parts arrived, and they are the parts soldered on the finished board (photos on the [PCB Design](../06-PCB-Design/pcb-design.md) page).
 
 *Table 6: Digi-Key stock on October 30, 2026*
 
-| Part | Digi-Key stock (October 30, 2026) | I am ordering |
+| Part | Digi-Key stock (October 30, 2026) | Ordered |
 |:--|:--|:--:|
 | NSL-19M51 | 11,468 in stock | 4 |
 | B57164K0103J000 | 16,765 in stock | 4 |
@@ -146,7 +151,7 @@ The assignment asks for hardware that makes the board easy to test and hard to d
 
 ## Datasheets
 
-The datasheet of every part I am buying is saved in this repository (folder `docs/03-BOM/datasheets/`), so the links keep working even if a manufacturer moves its files. Table 7 lists the copies and where they came from.
+The datasheet of every part I bought is saved in this repository (folder `docs/03-BOM/datasheets/`), so the links keep working even if a manufacturer moves its files. Table 7 lists the copies and where they came from.
 
 *Table 7: Datasheets stored in the repository*
 

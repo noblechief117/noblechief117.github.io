@@ -59,11 +59,11 @@ extra_javascript:
 not_in_nav: |
   static
   
-copyright: "Copyright &copy; 2025 team-name-here"
+copyright: "Copyright &copy; 2026 Sam Kholmuminov, EGR 304 Team 102 (Project Aurora)"
 
 extra:
   generator: false
   social:
-    - icon: fontawesome/regular/file-code
-      link: /2025_fall
-      name: 2023 Site    
+    - icon: fontawesome/solid/people-group
+      link: https://asu-egr304-2026-f-102.github.io/
+      name: Team 102 report website

@@ -7,57 +7,55 @@ title: Power Budget
 **Name:** Sam Kholmuminov<br>
 **Team:** Team 102 – Project Aurora<br>
 **Subsystem:** Storage Environment (Board D: Temperature & Light)<br>
-**Status:** Draft for the initial Component Selection submission. The course says the power budget is optional for the first submission but required for the external design review, so the numbers below will be moved into the course Excel template (and the finished sheet pasted here as images) before the design review.
+**Last updated:** December 7, 2026 (final design)
 
 ## Overview
 
 The power budget checks one simple thing: can my power source and my regulator supply every part on the board at the same time, with a 25 % safety margin? My board has one power rail (5 V) fed by one linear regulator (L7805CV) from one external source (9 V wall adapter). The parts and the reasons for choosing them are on the [Component Selection](../02-Component-Selection/Component-Selection.md) page.
 
-## Section A – Parts that use power (worst-case current)
+The budget below is the course power budget template, filled in for my final board.
 
-| Part | Rail | Max current | Where the number comes from |
-|:--|:--|:--|:--|
-| PIC18F57Q43 Curiosity Nano (PIC at 64 MHz, debugger off when no USB) | 5 V | 25 mA | PIC18F57Q43 datasheet run current plus margin |
-| MCP6004-I/P quad op-amp | 5 V | 0.4 mA | 100 µA per amplifier × 4 (datasheet) |
-| Red warning LED (RC5) | 5 V | 10 mA | 330 Ω series resistor on 5 V |
-| Debug LED | 5 V | 10 mA | 330 Ω series resistor on 5 V |
-| Heartbeat / spare LED | 5 V | 10 mA | 330 Ω series resistor on 5 V |
-| Photocell divider (NSL-19M51 + 3.3 kΩ) | 5 V | 1.5 mA | 5 V ÷ 3.3 kΩ worst case (photocell near 0 Ω in bright light) |
-| Thermistor divider (10 kΩ NTC + 10 kΩ) | 5 V | 0.5 mA | 5 V ÷ 10 kΩ worst case |
-| Vref divider for the gain stage (10 kΩ + 10 kΩ) | 5 V | 0.25 mA | 5 V ÷ 20 kΩ |
-| Pull-up resistor on the debug button (10 kΩ) | 5 V | 0.5 mA | only while the button is pressed |
-| **Total on the 5 V rail** | | **about 58 mA** | |
+## The power budget
 
-## Section B – Rails
+![Power budget of the Storage Environment board, course template](images/Storage_Environment_Board_SK_Power_Budget.png)
+**Figure 1:** Power budget of my board in the course template (final design).
 
-| Rail | Parts | Current needed | With 25 % safety margin |
-|:--|:--|:--|:--|
-| 5 V (logic + sensors) | everything above | 58 mA | **73 mA** |
+| File | What it is |
+|:--|:--|
+| [Storage_Environment_Board_SK_Power_Budget.xlsx](files/Storage_Environment_Board_SK_Power_Budget.xlsx) | The spreadsheet, with the totals as formulas |
+| [Storage_Environment_Board_SK_Power_Budget.pdf](files/Storage_Environment_Board_SK_Power_Budget.pdf) | The same sheet as a PDF |
 
-The board has only one rail, which keeps the design simple and matches the course requirement for a single 5 V linear regulator.
+The template has sections for a +12 V rail, a +3.3 V rail, a second power source and a battery. My board has none of these, so those sections are left out.
 
-## Section C – Regulator
+## Where the numbers come from
 
-| Rail | Regulator chosen | Max output current | Input needed | Heat at 73 mA |
-|:--|:--|:--|:--|:--|
-| 5 V | L7805CV (STMicroelectronics, TO-220) | 1.5 A | 7 V to 35 V | (9 V − 5 V) × 0.073 A = 0.29 W → no heat sink needed |
+*Table 1: Worst-case current of every load on the 5 V rail*
 
-Why the L7805CV and not the alternatives is explained in Table 4 on the Component Selection page.
+| Load | Current | Where the number comes from |
+|:--|--:|:--|
+| PIC18F57Q43 Curiosity Nano | 25 mA | my estimate for the PIC running at 64 MHz, with margin |
+| MCP6004 quad op-amp | 0.68 mA | 170 µA maximum per amplifier × 4 (datasheet) |
+| Green power LED D1 | 3 mA | (5 V − 2 V) ÷ 1 kΩ |
+| Red LED D2 and yellow LED D3 | 2 × 10 mA | (5 V − 1.7 V) ÷ 330 Ω each, with the lowest LED voltage |
+| Photocell divider | 1.5 mA | 5 V ÷ 3.3 kΩ, as if the photocell were 0 Ω in very bright light |
+| Thermistor divider | 0.5 mA | 5 V ÷ 10 kΩ, as if the thermistor were 0 Ω |
+| Other small loads | 0.95 mA | gain-stage feedback 5 V ÷ 20 kΩ = 0.25 mA, button pull-up 5 V ÷ 10 kΩ = 0.5 mA while pressed, four ribbon lines into the hub's 100 kΩ pull-downs = 0.2 mA |
+| **Subtotal** | **51.6 mA** | |
+| **With the 25 % safety margin** | **64.5 mA** | 51.63 mA × 1.25 |
 
-## Section D – External power source
+## How I used the power budget
 
-| Source | Output | Can supply | Regulators connected | Remaining current |
-|:--|:--|:--|:--|:--|
-| SWI6-9-N-P5 9 V regulated wall adapter | 9 V DC | 670 mA | L7805CV (draws 73 mA + 8 mA quiescent = 81 mA) | 670 − 81 = **589 mA left (positive, OK)** |
+I used the budget in four steps, and each step answered one design question.
 
-## Section E – Battery life
-
-Not applicable: the board runs from a wall adapter. For comparison, a 9 V alkaline battery (about 480 mAh) would last only 480 mAh ÷ 81 mA ≈ 6 hours, which is one reason a battery was rejected.
+1. **How much current does the board need?** I listed every part that draws current and took its worst case, not its typical value. The sum is about 52 mA. With the 25 % margin the course asks for, I designed for **about 65 mA**.
+2. **Is the regulator big enough, and does it need a heat sink?** The L7805CV can supply 1500 mA, so more than 1400 mA is left over. A linear regulator turns the extra voltage into heat: (9 V − 5 V) × 0.065 A = **0.26 W**. A bare TO-220 package rises roughly 50 °C per watt in free air, so that is about 13 °C. No heat sink is needed. With a 12 V adapter it would be 0.45 W, still fine.
+3. **Is the wall adapter big enough?** The regulator passes the 64.5 mA on and uses up to 8 mA itself, so the adapter must give about 73 mA. It is rated for 670 mA, so about **597 mA is left over**.
+4. **What size fuse?** The fuse has to be well above the 65 mA the board needs, so it never blows in normal use, and well below the 670 mA the adapter can push into a short circuit. That is why F1 is 500 mA.
 
 ## Conclusions
 
-One 5 V rail, about 58 mA worst case (73 mA with margin), a regulator rated for 1.5 A and an adapter rated for 670 mA: the supply has more than eight times the current the board needs, and the regulator stays cool without a heat sink.
-
-## Resources
-
-The course power budget template is available as a PDF [here](PowerBudgetExample.pdf) and as an Excel sheet [here](PowerBudgetExample.xlsx). The completed template will replace the tables above before the design review.
+* One 5 V rail is enough for the whole board. The supply has about nine times the current the board needs, so nothing on the power side is close to a limit.
+* The regulator stays cool without a heat sink, which kept the board simple.
+* Almost half of the budget is the Curiosity Nano and about 40 % is the two indicator LEDs. The sensors and the op-amp together use less than 3 mA. If the board ever had to run from a battery, dimming the LEDs would be the first thing to change.
+* A battery is not practical: a 9 V alkaline battery (about 480 mAh) would last only about 480 mAh ÷ 73 mA ≈ 6.5 hours, and a storage monitor has to run all the time. That is why the board uses a wall adapter.
+* **In the final system the board was powered from the Curiosity Nano's USB cable at 3.3 V**, because the team's boards talk to each other with 3.3 V signals. Every load in the budget is smaller at 3.3 V than at 5 V (the resistor and LED currents fall with the voltage), so the 5 V budget above is the worst case and covers the USB case too. What this taught me for a next version is on the [Hardware V2.0](../08-Hardware-V2.0/hardware-v2.md) page.

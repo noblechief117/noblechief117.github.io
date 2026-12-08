@@ -93,17 +93,17 @@ J1 is the Molex 0702460801 2×4 shrouded box header for the course-standard 8-wi
 | J1 pin | Course standard | Signal in the final system | PIC pin on the sheet / PCB | PIC pin on the final hardware |
 |:--|:--|:--|:--|:--|
 | 1 | Digital | not used by the team (UART in on the sheet) | RC3 (RX) | RC3, not used |
-| 2 | Digital | **TEMP_ALERT** out: high while the temperature is above 27 °C | RD1 | **RF2** |
+| 2 | Digital | **TEMP_ALERT** out: high while the temperature is outside the safe range (colder than 15 °C or hotter than 27 °C) | RD1 | **RF2** |
 | 3 | Digital | **LIGHT_ALERT** out: high while there is too much light (light signal above 2.5 V) | RD2 | **RF3** |
 | 4 | Digital | not used by the team (UART out on the sheet) | RC2 (TX) | RC2, not used |
-| 5 | Digital | **HEARTBEAT_D** out: keeps changing while the program runs | RD4 | RD4 |
-| 6 | Analog | **TEMP_LEVEL** out: analog voltage from the DAC, 0 V to the supply voltage, buffered | RA2 (DAC) via U3D | RA2 (DAC) via U3D |
+| 5 | Digital | **HEARTBEAT_D** out: a 1 Hz square wave while the program runs | RD4 | RD4 |
+| 6 | Analog | **TEMP_LEVEL** out: the temperature as an analog voltage from the DAC, 0 V = 0 °C up to 3.3 V = 50 °C, buffered | RA2 (DAC) via U3D | RA2 (DAC) via U3D |
 | 7 | Analog | spare, brought out on J4 pin 6 | – | – |
 | 8 | Ground | Earth (common ground with the hub) | Earth | Earth |
 
 ### 4. Debug LEDs and pushbutton
 
-* **D2 (red)** on RC5 is the warning LED: the final firmware turns it on while the temperature is above 27 °C, the same rule as TEMP_ALERT. **D3 (yellow)** on RD5 is the debug LED; the firmware switches it on and off once a second so I can see the PIC is alive. Each LED has a 330 Ω resistor: (5 V − 2 V) / 330 Ω ≈ 9 mA, which the PIC pins can drive easily and which uses 27 mW in the resistor (a 1/4 W resistor has about 9× margin). On the 3.3 V USB supply the current is about 4 mA and the LEDs are still easy to see.
+* **D2 (red)** on RC5 is the warning LED: the final firmware turns it on while the temperature is outside the safe range (colder than 15 °C or hotter than 27 °C), the same rule as TEMP_ALERT. **D3 (yellow)** on RD5 is the debug LED; the firmware changes it once a second so I can see the PIC is alive. Each LED has a 330 Ω resistor: (5 V − 2 V) / 330 Ω ≈ 9 mA, which the PIC pins can drive easily and which uses 27 mW in the resistor (a 1/4 W resistor has about 9× margin). On the 3.3 V USB supply the current is about 4 mA and the LEDs are still easy to see.
 * **SW1** is a 6 mm tactile button on RD7 (RA5 on the final hardware) with a **10 kΩ pull-up (R12)** and a **0.1 µF capacitor (C6)** across it. The RC pair debounces the switch in hardware: the time constant 10 kΩ × 0.1 µF = 1 ms is longer than the contact bounce, so the PIC sees one clean edge. The final firmware reads the button and prints "pressed" or "released" in the serial monitor; it is a test input and does not change the outputs.
 
 ### 5. Light sensor: photocell, buffer, gain stage and low-pass filter
@@ -123,7 +123,7 @@ J1 is the Molex 0702460801 2×4 shrouded box header for the course-standard 8-wi
 
 ### 7. DAC output buffer and op-amp power
 
-* The PIC's DAC1 output (RA2) is an analog level between 0 V and the supply voltage (0–5 V on the adapter, 0–3.3 V in the final system) that the hub can read on ribbon pin 6 with its own ADC. The final firmware steps this output through five fixed levels so the analog path can be checked with a meter (see [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)). The DAC pin can only drive a few microamps, so **U3D** buffers it (unity gain) and **R9 = 100 Ω** protects the op-amp output if the ribbon cable is ever shorted.
+* The PIC's DAC1 output (RA2) is an analog voltage that the hub can read on ribbon pin 6 with its own ADC. The final firmware puts the temperature on this line with the scale from the team's cable table: 0 V = 0 °C up to 3.3 V = 50 °C, which is 66 mV per °C. The firmware works the DAC value out from the supply voltage it measures, so the scale is the same on the 3.3 V USB supply and on the 5 V rail (see [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)). The DAC pin can only drive a few microamps, so **U3D** buffers it (unity gain) and **R9 = 100 Ω** protects the op-amp output if the ribbon cable is ever shorted.
 * **U3E** is the power part of the MCP6004 symbol: pin 4 = VDD to +5 V with its 0.1 µF bypass **C8**, pin 11 = VSS to Earth. The MCP6004 is rail-to-rail and works from 1.8 V to 6 V, so on a single 5 V supply the outputs really reach about 0 V and 5 V, and on the 3.3 V USB supply about 0 V and 3.3 V. All four amplifiers in the package are used, so there are no unused inputs to tie off.
 
 ### 8. Spare header and power header

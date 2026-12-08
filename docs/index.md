@@ -35,8 +35,8 @@ I designed, built and programmed the **Storage Environment board** (Board D). It
 | Sensors | 10 kΩ NTC thermistor (temperature) and CdS photocell (light) |
 | Signal conditioning | MCP6004 quad op-amp: buffers, a gain-of-2 stage for the light signal, low-pass filters |
 | Microcontroller | PIC18F57Q43 Curiosity Nano |
-| Signals to the hub (ribbon cable) | TEMP_ALERT (pin 2), LIGHT_ALERT (pin 3), HEARTBEAT_D (pin 5), TEMP_LEVEL (pin 6), ground (pin 8) |
-| Alert rules | TEMP_ALERT above 27 °C; LIGHT_ALERT when the light signal is above 2.5 V |
+| Signals to the hub (ribbon cable) | TEMP_ALERT (pin 2), LIGHT_ALERT (pin 3), HEARTBEAT_D (pin 5, 1 Hz), TEMP_LEVEL (pin 6, 0–3.3 V = 0–50 °C), ground (pin 8) |
+| Alert rules | TEMP_ALERT when the temperature is outside the safe range of 15 °C to 27 °C (too cold or too hot); LIGHT_ALERT when the light signal is above 2.5 V |
 | Power | Designed for a 9 V wall adapter and a 5 V linear regulator; the final system ran from the Curiosity Nano's USB supply at 3.3 V, the team's logic level |
 
 ## Where to find things

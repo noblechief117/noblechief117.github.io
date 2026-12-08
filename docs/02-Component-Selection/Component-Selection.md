@@ -178,7 +178,8 @@ I did not use the MPLAB Code Configurator (MCC). The program sets every register
 | Configuration bits | Watchdog timer off, low-voltage programming on, external MCLR | Needed for programming through the Curiosity Nano's on-board debugger |
 | ADC (12-bit) | Reference = the supply (VDD), 16 readings averaged per measurement | Channels ANA4 (temperature), ANA1 (light) and the internal 2.048 V reference |
 | Fixed voltage reference (FVR) | 2.048 V to the ADC | Measuring the PIC's own supply, so the readings are right at 3.3 V and at 5 V |
-| DAC1 (8-bit) | Reference = the supply, output on RA2 | TEMP_LEVEL, the analog line to the hub |
+| DAC1 (8-bit) | Reference = the supply, output on RA2 | TEMP_LEVEL, the analog line to the hub (0–3.3 V = 0–50 °C) |
+| Timer0 | 16-bit, clock = Fosc/4 with the 1:32768 prescaler (488 counts per second), no interrupt | The time base of the program: the 1 Hz heartbeat and the once-a-second loop |
 | UART1 | 9600 baud, 8 data bits, no parity; TX on RF0 and RX on RF1 through pin select (PPS) | Text to the computer through the Curiosity Nano's USB serial port |
 | Digital I/O | Five outputs and one input in use (Table 8) | Alerts, heartbeat, LEDs, button |
 | Weak pull-ups | On RA5, RC3 and RB4 | The button input, the unused ribbon input and the Nano's own button never float |
@@ -191,11 +192,11 @@ I did not use the MPLAB Code Configurator (MCC). The program sets every register
 | RA1 | ADC input (ANA1), LIGHT_ADC | in | Photocell divider through buffer U3A, gain stage U3B and its filter |
 | RA2 | DAC1 output, TEMP_LEVEL | out | Buffer U3D, then ribbon cable J1 pin 6 |
 | RA5 | Digital input, button | in | Pushbutton SW1 with its 10 kΩ pull-up |
-| RC5 | Digital output | out | Red warning LED D2 through 330 Ω (on above 27 °C) |
-| RD5 | Digital output | out | Yellow LED D3 through 330 Ω (blinks while the program runs) |
+| RC5 | Digital output | out | Red warning LED D2 through 330 Ω (on while the temperature is outside 15–27 °C) |
+| RD5 | Digital output | out | Yellow LED D3 through 330 Ω (changes every second while the program runs) |
 | RF2 | Digital output, TEMP_ALERT | out | Ribbon cable J1 pin 2 |
 | RF3 | Digital output, LIGHT_ALERT | out | Ribbon cable J1 pin 3 |
-| RD4 | Digital output, HEARTBEAT_D | out | Ribbon cable J1 pin 5 |
+| RD4 | Digital output, HEARTBEAT_D (1 Hz) | out | Ribbon cable J1 pin 5 |
 | RF0, RF1 | UART1 TX and RX | out / in | The Curiosity Nano's own USB serial port (not on my PCB) |
 | VTG and GND | Power | in | The board's supply rail and ground |
 | RD1, RD2, RC2, RC3 | Set up by the program, not wired in the final build | out / in | RD1 and RD2 repeat the two alerts, RC2 is held high and RC3 is read with a pull-up. These are the pins the PCB routes to ribbon pins 2, 3, 4 and 1, so the same program also works with the Nano plugged into the PCB sockets |

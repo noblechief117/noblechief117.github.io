@@ -5,8 +5,8 @@
  *  PIC18F57Q43 Curiosity Nano, MPLAB X + XC8, single file, no MCC
  * =====================================================================
  *
- *  What it does (once per second, printed in PuTTY at 9600 baud over the
- *  Nano's USB serial port):
+ *  What it does (once per second, timed by Timer0, printed in PuTTY at
+ *  9600 baud over the Nano's USB serial port):
  *    - VDD      : the PIC's own supply, measured with the chip's internal
  *                 2.048 V reference. 3.3 V on USB (the final system),
  *                 5.0 V on the 9 V adapter. Every other voltage is worked
@@ -20,15 +20,19 @@
  *                 when the gain stage hits the supply rail.
  *    - BTN      : pressed / released (SW1 on RA5; the 10k pull-up R12 is on
  *                 the board, the PIC's weak pull-up is on too).
- *    - TEMP_LEVEL: DAC1 on RA2 steps through 0, 1/4, 1/2, 3/4 and full
- *                 supply every 3 s. It goes through op-amp U3D and R9 to
- *                 ribbon pin 6.
- *    - LEDs     : yellow LED D3 (RD5) blinks once a second. Red LED D2 (RC5)
- *                 is on while the temperature is above TEMP_ALERT_C (27 C).
- *    - RIBBON   : J1 pin 2 TEMP_ALERT on RF2 (high above 27 C),
+ *    - TEMP_LEVEL: DAC1 on RA2 sends the temperature as a voltage:
+ *                 0 V = 0 C up to 3.3 V = 50 C (66 mV per deg C), the scale
+ *                 in the team's cable table. It goes through op-amp U3D
+ *                 and R9 to ribbon pin 6.
+ *    - LEDs     : yellow LED D3 (RD5) changes once a second. Red LED D2 (RC5)
+ *                 is on while the temperature is outside the safe range:
+ *                 hotter than TEMP_HIGH_ALERT_C (27 C) or colder than
+ *                 TEMP_LOW_ALERT_C (15 C).
+ *    - RIBBON   : J1 pin 2 TEMP_ALERT on RF2 (high while too hot or too cold),
  *                 pin 3 LIGHT_ALERT on RF3 (high while the light input on
  *                 RA1 is above LIGHT_ALERT_V = 2.5 V),
- *                 pin 5 HEARTBEAT_D on RD4 (changes every 2 s).
+ *                 pin 5 HEARTBEAT_D on RD4 (1 Hz "alive" signal: 0.5 s high,
+ *                 0.5 s low, timed by Timer0).
  *                 RD1 and RD2 (the pins the PCB routes to J1 pins 2 and 3)
  *                 carry copies of the two alerts, so the program also works
  *                 with the Nano plugged into the PCB sockets.
@@ -37,7 +41,8 @@
  *
  *  Keys in PuTTY (read once a second):
  *    p = pause / continue printing      l = block / one-line log mode
- *    1 = ribbon outputs high            0 = low        a = automatic
+ *    1 = ribbon outputs high (TEMP_LEVEL 3.3 V)
+ *    0 = ribbon outputs low  (TEMP_LEVEL 0 V)      a = automatic
  *    any other key, or SW0 on the Nano  = help text
  * =====================================================================
  */
@@ -96,8 +101,11 @@ static void delay_ms(uint16_t ms)
 #define R_NTC_PULLDOWN   10000.0f   /* R7                                 */
 #define R_LDR_PULLDOWN   3300.0f    /* R3                                 */
 #define LIGHT_GAIN       2.0f       /* U3B: 1 + R5/R4 = 1 + 10k/10k       */
-#define TEMP_ALERT_C     27.0f      /* TEMP_ALERT (J1 pin 2) goes high above */
+#define TEMP_HIGH_ALERT_C 27.0f     /* TEMP_ALERT (J1 pin 2) is high above this ...   */
+#define TEMP_LOW_ALERT_C  15.0f     /* ... or below this (safe range = 15 to 27 C)    */
 #define LIGHT_ALERT_V     2.5f       /* LIGHT_ALERT (J1 pin 3) goes high while the light input (RA1) is above this */
+#define TEMP_LEVEL_FULL_V 3.3f      /* TEMP_LEVEL (J1 pin 6): this voltage ...        */
+#define TEMP_LEVEL_FULL_C 50.0f     /* ... means this temperature; 0 V means 0 C      */
 
 /* ---- ADC channels (ADPCH codes) ---- */
 #define CH_TEMP   0x04   /* RA4 / ANA4  TEMP_ADC (was RA0)        */
@@ -105,6 +113,60 @@ static void delay_ms(uint16_t ms)
 #define CH_FVR    0x3E   /* FVR buffer 1 (2.048 V) -> gives VDD   */
 
 #define ADC_SAMPLES 16
+
+/* -------------------------------------------------------------------
+ *  Timer0 = the clock of the program. 16-bit, free running.
+ *  Clock = Fosc/4 = 16 MHz, prescaler 1:32768 -> 488.28 counts per second.
+ *  It times the 1 Hz heartbeat on RD4 and the once-a-second loop.
+ *  No interrupt is used: hb_service() is called from every wait loop.
+ * ------------------------------------------------------------------- */
+#define TICKS_PER_SECOND  488u      /* 0.9994 s */
+#define TICKS_PER_HALF_S  244u      /* 0.4997 s -> heartbeat 1.0006 Hz */
+
+static uint8_t  timer_ok    = 0;    /* 1 = Timer0 counts at the expected speed   */
+static uint16_t timer_check = 0;    /* counts seen in 100 ms at start (about 49) */
+static uint8_t  hb_auto     = 1;    /* 1 = heartbeat runs, 0 = held by the 1 / 0 test keys */
+static uint16_t hb_last     = 0;    /* timer value at the last heartbeat change  */
+
+static uint16_t timer_now(void)
+{
+    uint8_t lo = TMR0L;             /* reading TMR0L also latches the high byte */
+    uint8_t hi = TMR0H;
+    return (uint16_t)(((uint16_t)hi << 8) | lo);
+}
+
+static void timer_init(void)
+{
+    uint16_t t0;
+    T0CON1 = 0x4F;                  /* clock Fosc/4, synchronised, prescaler 1:32768 */
+    TMR0H  = 0;                     /* 16-bit write: high byte first             */
+    TMR0L  = 0;
+    T0CON0 = 0x90;                  /* Timer0 on, 16-bit mode, postscaler 1:1    */
+    /* self-check: 100 ms must be about 49 counts */
+    t0 = timer_now();
+    delay_ms(100);
+    timer_check = (uint16_t)(timer_now() - t0);
+    timer_ok = (timer_check >= 40u && timer_check <= 60u) ? 1 : 0;
+    hb_last = timer_now();
+}
+
+/* Heartbeat on RD4 (J1 pin 5): changes every half second = 1 Hz.
+   Called very often (from every wait loop), does nothing most of the time. */
+static void hb_service(void)
+{
+    if (hb_auto && timer_ok) {
+        uint16_t now  = timer_now();
+        uint16_t late = (uint16_t)(now - hb_last);
+        if (late >= TICKS_PER_HALF_S) {
+            if (late >= 2u * TICKS_PER_HALF_S) {
+                hb_last = now;          /* far behind (should not happen): start again from now */
+            } else {
+                hb_last = (uint16_t)(hb_last + TICKS_PER_HALF_S);   /* keeps the rhythm exact */
+            }
+            LATD ^= 0x10;
+        }
+    }
+}
 
 /* -------------------------------------------------------------------
  *  UART1 on RF0 (TX) / RF1 (RX) = the Nano's USB serial port, 9600 baud
@@ -126,6 +188,7 @@ static void uart_init(void)
 static void uart_putc(char c)
 {
     while (!U1FIFObits.TXBE) {
+        hb_service();
     }
     U1TXB = (uint8_t)c;
 }
@@ -239,6 +302,7 @@ static uint16_t adc_read_avg(uint8_t ch)
     uint8_t i;
     for (i = 0; i < ADC_SAMPLES; i++) {
         sum += adc_read_once(ch);
+        hb_service();
     }
     return (uint16_t)(sum / ADC_SAMPLES);
 }
@@ -312,7 +376,28 @@ static void dac_init(void)
     DAC1CON  = 0xA0;        /* EN=1, OE1=1 (RA2), PSS=VDD, NSS=VSS      */
 }
 
-static const uint8_t dac_steps[5] = { 0, 64, 128, 192, 255 };
+/* DAC code for TEMP_LEVEL: 0 C -> 0 V ... TEMP_LEVEL_FULL_C (50 C) -> TEMP_LEVEL_FULL_V (3.3 V).
+   The DAC output is VDD * code / 256, so the code is worked out from the measured
+   VDD and the voltage is right on 3.3 V and on 5 V. No valid temperature -> 0 V. */
+static uint8_t temp_level_code(float t_c, float vdd)
+{
+    float v, code;
+    if (t_c < -98.0f || vdd < 1.0f) {
+        return 0;
+    }
+    if (t_c < 0.0f) {
+        t_c = 0.0f;
+    }
+    if (t_c > TEMP_LEVEL_FULL_C) {
+        t_c = TEMP_LEVEL_FULL_C;
+    }
+    v = TEMP_LEVEL_FULL_V * t_c / TEMP_LEVEL_FULL_C;
+    code = v * 256.0f / vdd + 0.5f;
+    if (code > 255.0f) {
+        code = 255.0f;
+    }
+    return (uint8_t)code;
+}
 
 /* -------------------------------------------------------------------
  *  NTC table: TDK B57164K0103 (10k), R/T curve 2904, B25/100 = 4300 K
@@ -361,9 +446,19 @@ static uint8_t paused = 0;          /* 'p': stop printing, keep measuring */
 static void help(void)
 {
     uart_puts("\r\n=== Board D test ===\r\n");
-    uart_puts("TEMP = RA4, LIGHT = RA1, BTN = RA5, DAC = RA2 (steps every 3 s)\r\n");
-    uart_puts("Yellow LED blinks each second, red LED = hotter than 27 C.\r\n");
+    uart_puts("TEMP = RA4, LIGHT = RA1, BTN = RA5, DAC = RA2\r\n");
+    uart_puts("Yellow LED changes each second. Red LED and TEMP_ALERT (pin 2) =\r\n");
+    uart_puts("  temperature outside the safe range (colder than ");
+    uart_put_f1(TEMP_LOW_ALERT_C);
+    uart_puts(" C or hotter than ");
+    uart_put_f1(TEMP_HIGH_ALERT_C);
+    uart_puts(" C).\r\n");
     uart_puts("LIGHT_ALERT (pin 3) = high while the LIGHT voltage is above 2.5 V.\r\n");
+    uart_puts("HEARTBEAT (pin 5) = 1 Hz. TEMP_LEVEL (pin 6) = 0 V at 0 C to 3.3 V at 50 C.\r\n");
+    uart_puts("Timer check: ");
+    uart_put_u16(timer_check);
+    uart_puts(timer_ok ? " counts in 100 ms (ok, should be about 49)\r\n"
+                       : " counts in 100 ms - NOT ok, should be about 49\r\n");
     uart_puts("Ribbon J1: 2 TEMP_ALERT (RF2), 3 LIGHT_ALERT (RF3), 5 HEARTBEAT (RD4),\r\n");
     uart_puts("           4 UART out (RC2), 1 UART in (RC3), 6 TEMP_LEVEL (DAC RA2), 8 GND\r\n");
     uart_puts("Keys: p = pause/continue printing, l = block/log mode,\r\n");
@@ -382,8 +477,9 @@ static const char *light_word(float r_ldr)
 
 void main(void)
 {
-    uint8_t  tick = 0, dac_i = 0;
     uint16_t reading = 0;
+    uint16_t t_loop;
+    uint8_t  temp_bad;              /* 1 = temperature outside the safe range */
     float    vdd, v_temp, v_light, r_ntc, v_raw, r_ldr, t_c;
     uint16_t a_fvr, a_temp, a_light;
 
@@ -391,8 +487,10 @@ void main(void)
     adc_init();
     dac_init();
     uart_init();
-    delay_ms(200);
+    timer_init();
+    delay_ms(100);
     help();
+    t_loop = timer_now();
 
     while (1) {
         /* ---- help on key / SW0 ---- */
@@ -419,12 +517,6 @@ void main(void)
             }
         }
 
-        /* ---- DAC: new step every 3 s ---- */
-        if (tick % 3 == 0) {
-            DAC1DATL = dac_steps[dac_i];
-            dac_i = (uint8_t)((dac_i + 1) % 5);
-        }
-
         /* ---- measure ---- */
         a_fvr   = adc_read_avg(CH_FVR);
         a_temp  = adc_read_avg(CH_TEMP);
@@ -445,18 +537,30 @@ void main(void)
             r_ldr = R_LDR_PULLDOWN * (vdd - v_raw) / v_raw;          /* photocell on top, R3 below */
         }
 
+        /* ---- is the temperature outside the safe range? ---- */
+        temp_bad = (t_c > -98.0f && (t_c > TEMP_HIGH_ALERT_C || t_c < TEMP_LOW_ALERT_C)) ? 1 : 0;
+
         /* ---- ribbon outputs ---- */
-        {
-            uint8_t ta, la, hb, uo;
-            if (ribbon_mode == '1')      { ta = la = hb = uo = 1; }
-            else if (ribbon_mode == '0') { ta = la = hb = uo = 0; }
-            else {
-                ta = (t_c > -98.0f && t_c > TEMP_ALERT_C) ? 1 : 0;
-                la = (v_light > LIGHT_ALERT_V) ? 1 : 0;
-                hb = (uint8_t)((tick / 2) & 1);
-                uo = 1;
+        if (ribbon_mode == '1') {               /* test: everything high */
+            hb_auto = 0;
+            TEMP_ALERT(1); LIGHT_ALERT(1); HEARTBEAT(1); UART_OUT(1);
+            DAC1DATL = temp_level_code(TEMP_LEVEL_FULL_C, vdd);     /* 3.3 V */
+        } else if (ribbon_mode == '0') {        /* test: everything low */
+            hb_auto = 0;
+            TEMP_ALERT(0); LIGHT_ALERT(0); HEARTBEAT(0); UART_OUT(0);
+            DAC1DATL = 0;                                           /* 0 V */
+        } else {                                /* automatic */
+            TEMP_ALERT(temp_bad);
+            LIGHT_ALERT((v_light > LIGHT_ALERT_V) ? 1 : 0);
+            UART_OUT(1);
+            DAC1DATL = temp_level_code(t_c, vdd);                   /* TEMP_LEVEL = temperature */
+            if (!hb_auto) {                     /* back from a test key: restart the heartbeat */
+                hb_last = timer_now();
+                hb_auto = 1;
             }
-            TEMP_ALERT(ta); LIGHT_ALERT(la); HEARTBEAT(hb); UART_OUT(uo);
+            if (!timer_ok) {                    /* fallback only: change once per loop */
+                LATD ^= 0x10;
+            }
         }
 
         if (paused) {
@@ -492,7 +596,8 @@ void main(void)
             uart_puts(" PIC supply  ");
             uart_put_f2(vdd);
             uart_puts(" V");
-            if (vdd < 4.5f) uart_puts("   !! not 5 V - set the Nano target voltage to 5.0");
+            uart_puts(vdd < 4.0f ? "   (USB power: signals are 0 to 3.3 V)"
+                                 : "   (5 V supply: signals are 0 to 5 V)");
             uart_puts("\r\n ------------------------------------------------\r\n");
 
             uart_puts(" TEMP    ");
@@ -522,16 +627,32 @@ void main(void)
             uart_puts(BTN_PRESSED() ? "PRESSED" : "released");
             uart_puts("\r\n");
 
-            uart_puts(" DAC out ");
+            uart_puts(" TEMP_LEVEL ");
             uart_put_f2(vdd * (float)DAC1DATL / 256.0f);
-            uart_puts(" V    (TEMP_LEVEL, ribbon pin 6)\r\n");
+            uart_puts(" V  (ribbon pin 6: 0 V = 0 C, 3.3 V = 50 C)\r\n");
 
             uart_puts(" RED LED ");
-            uart_puts((t_c > -98.0f && t_c > TEMP_ALERT_C) ? "ON  (hotter than 27 C)" : "off (27 C or cooler)");
+            if (!temp_bad) {
+                uart_puts("off (safe range ");
+                uart_put_f1(TEMP_LOW_ALERT_C);
+                uart_puts(" to ");
+                uart_put_f1(TEMP_HIGH_ALERT_C);
+                uart_puts(" C)");
+            } else if (t_c > TEMP_HIGH_ALERT_C) {
+                uart_puts("ON  (too hot, above ");
+                uart_put_f1(TEMP_HIGH_ALERT_C);
+                uart_puts(" C)");
+            } else {
+                uart_puts("ON  (too cold, below ");
+                uart_put_f1(TEMP_LOW_ALERT_C);
+                uart_puts(" C)");
+            }
             uart_puts("\r\n");
+            if (!timer_ok) uart_puts(" !! Timer0 check failed - heartbeat is not 1 Hz\r\n");
             uart_puts(" RIBBON  pin2 TEMP_ALERT ");  uart_putc((LATF & 0x04) ? '1' : '0');
             uart_puts("   pin3 LIGHT_ALERT ");      uart_putc((LATF & 0x08) ? '1' : '0');
-            uart_puts("   pin5 HEARTBEAT ");        uart_putc((LATD & 0x10) ? '1' : '0');
+            uart_puts("   pin5 HEARTBEAT ");
+            uart_puts(ribbon_mode == 'a' ? "1 Hz" : ((LATD & 0x10) ? "1" : "0"));
             uart_puts("\r\n         pin4 UART out ");   uart_putc((LATC & 0x04) ? '1' : '0');
             uart_puts("     pin1 UART in ");        uart_putc(UART_IN() ? '1' : '0');
             uart_puts("     mode: ");
@@ -541,14 +662,22 @@ void main(void)
 
         /* ---- LEDs ---- */
         YELLOW_TOGGLE();
-        if (t_c > -98.0f && t_c > TEMP_ALERT_C) {   /* red = too hot (real temperature, */
-            RED_ON();                               /* not the 1 / 0 test keys)         */
+        if (temp_bad) {                 /* red = too hot or too cold (real temperature, */
+            RED_ON();                   /* not the 1 / 0 test keys)                     */
         } else {
             RED_OFF();
         }
 
-        tick++;
         reading++;
-        delay_ms(900);
+
+        /* ---- wait for the rest of the second (the heartbeat keeps running) ---- */
+        if (timer_ok) {
+            while ((uint16_t)(timer_now() - t_loop) < TICKS_PER_SECOND) {
+                hb_service();
+            }
+            t_loop = timer_now();
+        } else {
+            delay_ms(500);              /* fallback if Timer0 did not pass its check */
+        }
     }
 }

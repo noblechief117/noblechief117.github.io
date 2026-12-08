@@ -30,9 +30,8 @@ This page collects the final project files of my subsystem in one place: the cod
 | `My Subsystem.X/main.c` | The whole program. It is one C file that I wrote; the MPLAB Code Configurator (MCC) is not used, so there are no generated files |
 | `My Subsystem.X/nbproject/configurations.xml`, `project.xml` | The MPLAB X project settings: device PIC18F57Q43, XC8 compiler v3.10, device pack PIC18F-Q_DFP 1.30.487 |
 | `My Subsystem.X/Makefile` | The makefile MPLAB X uses to build the project |
-| `My Subsystem.X/dist/default/production/My_Subsystem.X.production.hex` | The compiled program, ready to load on the Curiosity Nano |
 
-To use it: unzip the file, open MPLAB X, choose File → Open Project and pick the folder `My Subsystem.X`. Then plug in the Curiosity Nano and click Make and Program Device. What the program does, the pins it uses and what it prints are explained on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page, and the full listing is in the [Appendix](../Appendix/index.md).
+To use it: unzip the file, open MPLAB X, choose File → Open Project and pick the folder `My Subsystem.X`. Then plug in the Curiosity Nano and click Make and Program Device. MPLAB X compiles the program (it creates the `.hex` file in a new `dist` folder) and loads it on the board. What the program does, the pins it uses and what it prints are explained on the [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md) page, and the full listing is in the [Appendix](../Appendix/index.md).
 
 ## CAD files for 3D-printed parts
 
